@@ -2884,6 +2884,20 @@ static BOOL ov5_021E51B4(UnkStruct_ov5_021E5128 *param0)
 
 static String *EncounterEffect_GetGymLeaderName(u32 trainerID, enum HeapID heapID)
 {
+#ifdef CFRU
+    const CfruMugshot *mugshot = CfruMugshot_Active();
+    if ((mugshot->style == CFRU_MUGSHOT_PORTRAIT || mugshot->style == CFRU_MUGSHOT_VERSUS)
+        && mugshot->trainerID == trainerID) {
+        // Trainer records can store packed 9-bit glyphs, while the rival
+        // and generated trainers can supply ordinary saved character codes.
+        String *source = String_Init(TRAINER_NAME_LEN + 1, heapID);
+        String *name = String_Init(32, heapID);
+        String_CopyNumChars(source, mugshot->trainerName, TRAINER_NAME_LEN + 1);
+        String_ConcatTrainerName(name, source);
+        String_Free(source);
+        return name;
+    }
+#endif
     StringTemplate *template;
     MessageLoader *messageLoader;
     String *result;

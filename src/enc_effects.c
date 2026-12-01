@@ -289,6 +289,11 @@ static u32 SelectMugshot(u32 stock, const FieldBattleDTO *dto)
         return stock;
     }
     if (sActive.style == CFRU_MUGSHOT_DEFAULT) {
+        // Route 201 calls StartFirstBattle after the starter choice. Platinum
+        // opens that scripted battle with the local trainer transition.
+        if (dto->battleStatusMask & BATTLE_STATUS_FIRST_BATTLE) {
+            return stock;
+        }
         if (stock >= ENCEFF_CUTIN_LEADER_ROARK && stock <= ENCEFF_CUTIN_CHAMPION_CYNTHIA) {
             return stock;
         }
@@ -310,6 +315,9 @@ static u32 SelectMugshot(u32 stock, const FieldBattleDTO *dto)
     if (!sActive.color) {
         sActive.color = 1 + sActive.trainerClass % 5;
     }
+    // The DTO already holds the name chosen at the start of this save, or
+    // the actual facility opponent's name, independent of the selected art.
+    memcpy(sActive.trainerName, dto->trainer[BATTLER_ENEMY_1].name, sizeof(sActive.trainerName));
     return ENCEFF_CUTIN_CFRU_MUGSHOT;
 }
 #endif

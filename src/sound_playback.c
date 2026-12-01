@@ -340,7 +340,7 @@ BOOL Sound_PlayPokemonCry(u16 species, u8 form)
     }
 
 #ifdef CFRU
-    waveID = CfruCry_GetBank(waveID);
+    waveID = CfruCry_ResolveBank(CfruCry_GetBank(waveID));
 #else
     if (waveID != shaymin_forms_sky_cry_swar) {
         if (waveID > MAX_SPECIES || waveID == SPECIES_NONE) {

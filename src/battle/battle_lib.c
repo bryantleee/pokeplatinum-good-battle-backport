@@ -1,4 +1,7 @@
 #include "battle/cfru/battle.h"
+#ifdef CFRU
+#include "battle/cfru/ability_popup.h"
+#endif
 #include "battle/battle_lib.h"
 
 #include <nitro.h>
@@ -4450,8 +4453,7 @@ BOOL BattleSystem_TriggerAbilityOnHit(BattleSystem *battleSys, BattleContext *ba
     }
 
 #ifdef CFRU
-    if (Cfru_HitAbility(battleCtx, Battler_Ability(battleCtx, battleCtx->defender), subscript)
-        || Cfru_TryCursedBody(battleCtx, (u32 *)subscript)) {
+    if (Cfru_HitAbility(battleCtx, Battler_Ability(battleCtx, battleCtx->defender), subscript)) {
         *subscript = Cfru_Subscript(*subscript);
         return TRUE;
     }
@@ -4460,6 +4462,22 @@ BOOL BattleSystem_TriggerAbilityOnHit(BattleSystem *battleSys, BattleContext *ba
     switch (Cfru_ContactAbility(battleCtx, Battler_Ability(battleCtx, battleCtx->defender))) {
 #else
     switch (Battler_Ability(battleCtx, battleCtx->defender)) {
+#endif
+#ifdef CFRU
+    case ABILITY_CURSED_BODY:
+        if (battleCtx->attacker != battleCtx->defender && ATTACKING_MON.curHP
+            && !(battleCtx->moveStatusFlags & MOVE_STATUS_NO_EFFECTS)
+            && (DEFENDER_SELF_TURN_FLAGS.physicalDamageTaken || DEFENDER_SELF_TURN_FLAGS.specialDamageTaken)
+            && battleCtx->moveCur != MOVE_FUTURE_SIGHT && battleCtx->moveCur != MOVE_DOOM_DESIRE
+            && !BattleSystem_CountAbility(battleSys, battleCtx, COUNT_ALIVE_BATTLERS_OUR_SIDE, battleCtx->attacker, ABILITY_AROMA_VEIL)
+            && BattleSystem_RandNext(battleSys) % 3 == 0
+            && Cfru_TryDisableMove(battleCtx, battleCtx->attacker, battleCtx->moveCur)) {
+            battleCtx->aiContext.battlerAbilities[battleCtx->defender] = ABILITY_CURSED_BODY;
+            Cfru_QueueAbilityPopup(battleCtx, battleCtx->defender, ABILITY_CURSED_BODY);
+            *subscript = Cfru_Subscript(293);
+            result = TRUE;
+        }
+        break;
 #endif
     case ABILITY_STATIC:
         if (ATTACKING_MON.curHP

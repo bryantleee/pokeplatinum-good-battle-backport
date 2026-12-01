@@ -32,7 +32,6 @@ int Cfru_GorillaAttack(void *ctx,int battler,int attack);
 int Cfru_EndTurnAbility(void *ctx,int battler,int ability);
 int Cfru_SwitchTerrain(void *ctx,int battler,int ability);
 BOOL Cfru_HitAbility(void *ctx,int ability,int *script);
-BOOL Cfru_TryCursedBody(void *ctx,u32 *script);
 BOOL Cfru_TrySturdy(void *ctx);
 BOOL Cfru_VestBlocks(void *ctx,int battler,int move);
 BOOL Cfru_BasicTypeMulApplies(void *ctx,int attacker,int target,int index);

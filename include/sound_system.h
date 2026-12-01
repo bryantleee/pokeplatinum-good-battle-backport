@@ -8,7 +8,13 @@
 #include "game_options.h"
 #include "sys_task.h"
 
-#define SOUND_SYSTEM_HEAP_SIZE           0xBBC00 // ~750kB
+#ifdef CFRU
+// NitroSDK keeps the SDAT INFO and FAT resident in this heap. Reserve the
+// aligned growth of both tables so battle banks retain the retail sound budget.
+#define SOUND_SYSTEM_HEAP_SIZE (0xBBC00 + 0xE0)
+#else
+#define SOUND_SYSTEM_HEAP_SIZE 0xBBC00
+#endif
 #define SOUND_SYSTEM_CAPTURE_BUFFER_SIZE 0x1000
 #define SOUND_HEAP_STATE_INVALID         -1
 #define SOUND_FILTER_MAX_SIZE            8

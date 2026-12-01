@@ -45,6 +45,8 @@ For map authors, land cell 306 includes an editable three-layer prop placement m
 
 The tests run the compiled Platinum ARM9 and battle overlay in Unicorn and inspect archives from the built ROM. They require Python with ndspy and Unicorn, plus `arm-none-eabi-nm` on PATH.
 
+Run `make check-first-battle` to build the cartridges and check the Route 201 rival intro, saved rival name, starter abilities and battle music against retail. To use a separate test environment, pass its interpreter as `PYTHON=/path/to/venv/bin/python`.
+
 ```sh
 python3 tools/cfru/test_battle.py
 python3 tools/cfru/test_battle_presentation.py

@@ -125,7 +125,6 @@ int Battler_SlotForMove(CfruBattleMon *mon, u16 move);
 int Battler_Ability(CfruBattleContext *ctx, int battler);
 struct Pokemon *BattleSystem_GetPartyPokemon(void *battleSystem, int battler, int slot);
 BOOL Cfru_TryDisableMove(CfruBattleContext *ctx, int battler, u16 move);
-BOOL Cfru_TryCursedBody(CfruBattleContext *ctx, u32 *script);
 void Cfru_OnSwitchOut(void *battleSystem, CfruBattleContext *ctx, int battler);
 
 BOOL Battler_IgnorableAbility(CfruBattleContext *ctx, int attacker, int target, int ability);
@@ -1714,18 +1713,5 @@ BOOL Cfru_TryDisableMove(CfruBattleContext *ctx, int battler, u16 move) {
     return TRUE;
 }
 
-BOOL Cfru_TryCursedBody(CfruBattleContext *ctx, u32 *script) {
-    CfruTurnDamage *hit = &ctx->damage[ctx->defender];
-    // Ignore moves Diamond marked unsuccessful, even if an earlier hit dealt damage.
-    if ((ctx->moveStatus & 0x801FDA49) || ctx->attacker == ctx->defender
-        || !ctx->mons[ctx->attacker].hp || (!hit->physicalDamage && !hit->specialDamage)
-        || ctx->currentMove == MOVE_FUTURE_SIGHT || ctx->currentMove == MOVE_DOOM_DESIRE) {
-        return FALSE;
-    }
-    if (LCRandom() % 3 || !Cfru_TryDisableMove(ctx, ctx->attacker, (u16)ctx->currentMove)) {
-        return FALSE;
-    }
-    *script = 293;
-    return TRUE;
-}
+
 #endif

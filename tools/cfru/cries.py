@@ -1,4 +1,4 @@
-"""Append Gen V–VIII cry banks and wave archives to Platinum's native SDAT."""
+"""Stream later cries through four spare Platinum SDAT bank numbers."""
 
 import io
 import struct
@@ -8,7 +8,8 @@ import wave
 from pathlib import Path
 from zipfile import ZipFile
 
-FIRST_BANK = 1024
+FIRST_SLOT = 495
+SLOT_COUNT = 4
 FIRST_DEX = 494
 LAST_DEX = 905
 CRIES = Path(__file__).resolve().parents[2] / "res/cfru_data/cries.zip"
@@ -37,19 +38,6 @@ def make_wave(data):
     )
 
 
-def extend_table(block, category):
-    field = 8 + 4 * category
-    original = word(block, field)
-    count = word(block, original)
-    assert count <= FIRST_BANK
-    copy = block[original + 4 : original + 4 + count * 4]
-    size = FIRST_BANK + LAST_DEX - FIRST_DEX + 1
-    start = len(block)
-    put(block, field, start)
-    block.extend(struct.pack("<I", size) + copy + bytes(4 * (size - count)))
-    return start + 4
-
-
 def build(base, output):
     source = base.read_bytes()
     header = bytearray(source[:64])
@@ -57,43 +45,51 @@ def build(base, output):
     sym, info, fat, files = [bytearray(source[o : o + n]) for o, n in offsets]
     assert [part[:4] for part in (sym, info, fat, files)] == [b"SYMB", b"INFO", b"FAT ", b"FILE"]
     count = word(fat, 8)
-    bank = extend_table(info, 2)
-    wave_table = extend_table(info, 3)
-    bank_names = extend_table(sym, 2)
-    wave_names = extend_table(sym, 3)
-    native = info[word(info, bank + 4) :][:4]
-    entries = []
+    bank_table, wave_table = word(info, 16), word(info, 20)
+    native_bank = word(info, word(info, bank_table + 8))
+    native_wave = word(info, word(info, wave_table + 8))
+
+    # The runtime only needs an INFO and FAT record for a sound currently playing.
+    # Each slot gets a distinct native instrument-file ID so its live sample bank
+    # can coexist with a second cry and with Bulbasaur's original instrument.
+    extra_files = 2 * SLOT_COUNT + 1
+    for i in range(SLOT_COUNT):
+        slot = FIRST_SLOT + i
+        bank = bank_table + 4 + slot * 4
+        wave_entry = wave_table + 4 + slot * 4
+        assert word(info, bank) == word(info, wave_entry) == 0
+        put(info, bank, len(info))
+        info.extend(struct.pack("<I4H", count + 2 * i, slot, 65535, 65535, 65535))
+        put(info, wave_entry, len(info))
+        info.extend(struct.pack("<I", count + 2 * i + 1))
+    extra_fat_bytes = (16 * extra_files + 31) & ~31
+    file_offset = offsets[3][0] + len(info) - offsets[1][1] + extra_fat_bytes
+
+    # Preserve every original file byte, ID and 32-byte DMA alignment.
+    for i in range(count):
+        offset = 12 + 16 * i
+        put(fat, offset, word(fat, offset) + file_offset - offsets[3][0])
+    def file_info(file_id):
+        offset = 12 + 16 * file_id
+        return bytes(fat[offset:offset + 16])
+
+    extra = (file_info(native_bank) + file_info(native_wave)) * SLOT_COUNT
+    index = bytearray()
     with ZipFile(CRIES) as archive:
         expected = {f"{dex}.wav" for dex in range(FIRST_DEX, LAST_DEX + 1)}
         if set(archive.namelist()) != expected:
             raise ValueError("incomplete set of new cry wave files")
         for dex in range(FIRST_DEX, LAST_DEX + 1):
-            index = FIRST_BANK + dex - FIRST_DEX
-            put(info, bank + index * 4, len(info))
-            info.extend(native + struct.pack("<4H", index, 65535, 65535, 65535))
-            put(info, wave_table + index * 4, len(info))
-            info.extend(struct.pack("<I", count + len(entries)))
-            for table, prefix in ((bank_names, "BANK"), (wave_names, "WAVE")):
-                put(sym, table + index * 4, len(sym))
-                sym.extend(f"{prefix}_CFRU_CRY_{dex:03}\0".encode("ascii"))
-            entries.append(make_wave(archive.read(f"{dex}.wav")))
-
-    sym.extend(bytes(-len(sym) % 4))
-    # Existing FILE records keep their alignment and remain byte-identical.
-    advance = len(sym) - offsets[0][1] + len(info) - offsets[1][1] + 16 * len(entries)
-    padding = -advance % 32
-    info.extend(bytes(padding))
-    advance += padding
-    for i in range(count):
-        at = 12 + 16 * i
-        put(fat, at, word(fat, at) + advance)
-    for wave_file in entries:
-        absolute = offsets[3][0] + advance + len(files)
-        files.extend(bytes(-absolute % 32))
-        fat.extend(struct.pack("<4I", offsets[3][0] + advance + len(files), len(wave_file), 0, 0))
-        files.extend(wave_file)
-    put(fat, 8, count + len(entries))
-    put(files, 8, count + len(entries))
+            sample = make_wave(archive.read(f"{dex}.wav"))
+            files.extend(bytes(-(file_offset + len(files)) % 32))
+            index.extend(struct.pack("<II", file_offset + len(files), len(sample)))
+            files.extend(sample)
+    files.extend(bytes(-(file_offset + len(files)) % 32))
+    extra += struct.pack("<4I", file_offset + len(files), len(index), 0, 0)
+    files.extend(index)
+    fat.extend(extra + bytes(extra_fat_bytes - len(extra)))
+    put(fat, 8, count + extra_files)
+    put(files, 8, count + extra_files)
     position = len(header)
     for i, block in enumerate((sym, info, fat, files)):
         put(block, 4, len(block))

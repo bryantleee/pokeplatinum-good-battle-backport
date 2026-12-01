@@ -863,6 +863,9 @@ BOOL Sound_PlayWaveOutReversed(u16 waveArcID, int volume, int pan, enum WaveOutC
         GF_ASSERT(FALSE);
     }
 
+#ifdef CFRU
+    waveArcID = CfruCry_ResolveBank(waveArcID);
+#endif
     const NNSSndArcWaveArcInfo *info = NNS_SndArcGetWaveArcInfo(waveArcID);
     if (info == NULL) {
         GF_ASSERT(FALSE);
@@ -1103,6 +1106,44 @@ static void Sound_Impl_FadeToBGM(u8 unused1, u16 bgmID, int fadeOutFrames, int f
     Sound_SetFieldBGMBankState(bankState);
 }
 
+#ifdef CFRU
+int CfruCry_ResolveBank(int bank)
+{
+    static u16 loaded[CFRU_CRY_SLOT_COUNT];
+    static u8 nextSlot;
+    if (bank < CFRU_FIRST_CRY_BANK || bank > CFRU_LAST_CRY_BANK) {
+        return bank;
+    }
+
+    NNSSndArc *arc = NNS_SndArcGetCurrent();
+    for (int i = 0; i < CFRU_CRY_SLOT_COUNT; i++) {
+        if (loaded[i] == bank) {
+            return CFRU_CRY_FIRST_SLOT + i;
+        }
+    }
+
+    // The last SDAT file indexes the on-cartridge SWARs. The SDK subsequently
+    // streams this sample through its normal cry player, wave and Pokédex APIs.
+    u32 location[2];
+    int index = bank - CFRU_FIRST_CRY_BANK;
+    if (NNS_SndArcReadFile(arc->fat->count - 1, location, sizeof(location), index * sizeof(location)) != sizeof(location)) {
+        return SPECIES_BULBASAUR;
+    }
+    int slot = CFRU_CRY_FIRST_SLOT + nextSlot;
+    u32 instrument = NNS_SndArcGetBankInfo(slot)->fileId;
+    u32 wave = NNS_SndArcGetWaveArcInfo(slot)->fileId;
+    // Existing voices retain their allocations. Nitro's dispose callback checks
+    // the original pointer before unregistering a voice from a reused file ID.
+    NNS_SndArcSetFileAddress(instrument, NULL);
+    NNS_SndArcSetFileAddress(wave, NULL);
+    arc->fat->files[wave].offset = location[0];
+    arc->fat->files[wave].size = location[1];
+    loaded[nextSlot] = bank;
+    nextSlot = (nextSlot + 1) % CFRU_CRY_SLOT_COUNT;
+    return slot;
+}
+#endif
+
 const u8 *Sound_WaveData_GetSamples(const SNDWaveData *data)
 {
     if (data == NULL) {
@@ -1137,7 +1178,11 @@ const SNDWaveData *Sound_LoadPokedexDataForSpecies(int species)
     }
 #endif
 
+#ifdef CFRU
+    SoundSystem_LoadWaveArc(CfruCry_ResolveBank(waveArcID));
+#else
     SoundSystem_LoadWaveArc(waveArcID);
+#endif
 
     return Sound_Impl_GetWaveDataForSpecies(waveArcID);
 }
@@ -1157,6 +1202,9 @@ static const SNDWaveData *Sound_Impl_GetWaveDataForSpecies(int species)
     }
 #endif
 
+#ifdef CFRU
+    waveArcID = CfruCry_ResolveBank(waveArcID);
+#endif
     const NNSSndArcWaveArcInfo *info = NNS_SndArcGetWaveArcInfo(waveArcID);
     if (info == NULL) {
         GF_ASSERT(FALSE);
