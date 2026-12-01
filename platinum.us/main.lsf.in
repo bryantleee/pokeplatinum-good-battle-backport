@@ -1338,6 +1338,9 @@ Overlay journal_display
 	After main
 	Object src/applications/journal_display/journal_controller.c
 	Object src/applications/journal_display/journal_printer.c
+	Object src/applications/pokemon_creator/adapter.c
+	Object src/applications/pokemon_creator/editor.c
+	Object src/applications/pokemon_creator/backend.c
 }
 
 Overlay poffin_berry_selection

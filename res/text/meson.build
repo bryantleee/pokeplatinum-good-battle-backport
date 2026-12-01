@@ -83,6 +83,7 @@ foreach text_bank : text_bank_consts
         if get_option('cfru_followers')
             cfru_messages += files('../../backport/field/follower_settings.json', '../../backport/field/follower_messages.json')
         endif
+        cfru_messages += files('../../backport/creator/menu.json')
         text_bank_files += custom_target('cfru_field_messages',
             input: files(text_bank_name) + cfru_messages, output: text_bank_name,
             command: [find_program('python3'), files('../../backport/field/merge_messages.py'), '@INPUT@', '@OUTPUT@'])

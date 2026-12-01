@@ -19,6 +19,7 @@ The optional Unbound profile enables Evaporate, Drill Beak, Grass Dash, Slippery
 | Feature | Controls and availability |
 | --- | --- |
 | PokéTools | Hold **L** and press **X** in the field. Field Options can swap this shortcut with the standard X menu. |
+| Pokémon Creator | Open **PokéTools → Pokémon Creator** to design and add a Pokémon to your party. [Controls and editable fields](creator/README.md) |
 | Mega Evolution and Ultra Burst | Carry the required gear, equip the matching item and hold **L** when selecting a move. The Red and Blue Orbs trigger Primal Reversion. |
 | Z-Moves | Carry a Z-Ring, give the Pokémon the appropriate crystal and hold **R** when selecting a compatible move. |
 | Dynamax and Gigantamax | Carry a Dynamax Band and hold **Select** when choosing a move. Use **R + Select** for an eligible Pokémon with the Gigantamax factor. Max Powder changes the factor. |

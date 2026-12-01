@@ -9,6 +9,9 @@
 #include "battle/cfru/engine.h"
 #include "battle_tower_save.h"
 #include "cfru_field.h"
+#include "cfru_creator.h"
+#include "field_system.h"
+#include "scrcmd.h"
 #include "cfru_species.h"
 #include "cfru_storage.h"
 #include "cfru_tools.h"
@@ -193,6 +196,15 @@ BOOL ScrCmd_CfruTools(ScriptContext *ctx)
     }
     case 10: return ScrCmd_CfruBoxSelection(ctx);
     case 11: return Cfru_RegionalOptions(ctx);
+    case 15: {
+        FS_EXTERN_OVERLAY(journal_display);
+        const ApplicationManagerTemplate editor = {
+            PokemonCreator_Init, PokemonCreator_Main, PokemonCreator_Exit, FS_OVERLAY_ID(journal_display)
+        };
+        FieldSystem_StartChildProcess(ctx->fieldSystem, &editor, ctx->fieldSystem->saveData);
+        ScriptContext_Pause(ctx, ScriptContext_WaitForApplicationExit);
+        return TRUE;
+    }
     case 13: {
         FieldMenuManager *menu = *(FieldMenuManager **)FieldSystem_GetScriptMemberPtr(ctx->fieldSystem, SCRIPT_MANAGER_FIELD_MENU_MANAGER);
         Bag *bag = SaveData_GetBag(ctx->fieldSystem->saveData);
