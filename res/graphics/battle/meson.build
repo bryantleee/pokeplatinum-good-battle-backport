@@ -18,7 +18,8 @@ battle_sprites_narc = custom_target(
   output: [ 'sprites.narc', 'sprites.naix', 'sprites.recs' ],
   input: battle_sprites,
 
-  command: [
+  depend_files: cfru_resource_sources,
+  command: (get_option('cfru') ? cfru_resource_driver + ['battleicons','@OUTDIR@'] : []) + [
     nitroarc_exe,
     '--create',
     '--index',

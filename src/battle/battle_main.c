@@ -1,3 +1,7 @@
+#ifdef CFRU
+#include "battle/cfru/display.h"
+#endif
+#include "battle/cfru/battle.h"
 #include "battle/battle_main.h"
 
 #include <dwc.h>
@@ -448,6 +452,9 @@ void BattleSystem_SetupBattleScreen(BattleSystem *battleSys)
     PaletteData_LoadBufferFromFileStart(battleSys->paletteData, NARC_INDEX_GRAPHIC__PL_WINFRAME, GetMessageBoxPaletteNARCMember(frame), HEAP_ID_BATTLE, PLTTBUF_MAIN_BG, PALETTE_SIZE_BYTES, PLTT_DEST(10));
     PaletteData_LoadBufferFromFileStart(battleSys->paletteData, NARC_INDEX_GRAPHIC__PL_FONT, 7, HEAP_ID_BATTLE, PLTTBUF_MAIN_BG, PALETTE_SIZE_BYTES, PLTT_DEST(11));
     Graphics_LoadTilemapToBgLayer(NARC_INDEX_BATTLE__GRAPHIC__PL_BATT_BG, 2, battleSys->bgConfig, 3, 0, 0, 1, HEAP_ID_BATTLE);
+#ifdef CFRU
+    Cfru_RenderTerrain(battleSys, TRUE);
+#endif
 
     GX_SetVisibleWnd(GX_WNDMASK_NONE);
     GXS_SetVisibleWnd(GX_WNDMASK_NONE);
@@ -744,6 +751,9 @@ static void BattleMain_CopyBattleSysToDTOAndFree(ApplicationManager *appMan)
     ParticleSystem_FreeAll();
 
     BattleAnimSystem_Delete(battleSys->battleAnimSys);
+#ifdef CFRU
+    Cfru_FinishRaid(battleSys, (u8 *)battleSys->battleCtx);
+#endif
     BattleContext_Free(battleSys->battleCtx);
 
     for (battlerId = 0; battlerId < battleSys->maxBattlers; battlerId++) {

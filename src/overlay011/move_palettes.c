@@ -417,6 +417,13 @@ const u16 *GetMoveTypePalette(int moveType)
 {
     const u16 *paletteSourceAdr;
 
+#ifdef CFRU
+    if (moveType == TYPE_FAIRY) {
+        static const u16 fairy[16] = { 0x75cd,0x7fff,0x73df,0x6f5f,0x62dd,0x567a,0x49f5,0x3590,
+            0x292b,0x775f,0x2108,0,0x318c,0x56b5,0x53bb,0x390a };
+        return fairy;
+    }
+#endif
     if (moveType != -1) {
         paletteSourceAdr = sMovePaletteTable[moveType];
     } else {

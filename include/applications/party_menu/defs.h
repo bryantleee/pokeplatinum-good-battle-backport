@@ -393,6 +393,9 @@ struct PartyMenuApplication {
     HeightWeightData *heightWeight;
     PartyMenuFormChange *formChanger;
     G3DPipelineBuffers *formChange3DPipeline;
+#ifdef CFRU
+    BOOL choosingItemRecipient;
+#endif
 };
 
 #endif // POKEPLATINUM_PARTY_MENU_DEFS_H

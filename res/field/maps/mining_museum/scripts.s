@@ -1,3 +1,4 @@
+#include "cfru_profile.h"
 #include "macros/scrcmd.inc"
 #include "res/text/bank/mining_museum.h"
 #include "res/text/bank/menu_entries.h"
@@ -57,6 +58,14 @@ MiningMuseum_FossilResearcher:
     GoToIfEq VAR_0x8001, 1, MiningMuseum_SingleFossilRevival
     SetVar VAR_0x8004, 0
     SetVar VAR_0x8005, 0
+#ifdef CFRU
+    InitLocalTextListMenu 1, 1, 0, VAR_0x8003
+    .short SCRCMD_CFRUTOOLS, 13
+    ShowListMenu
+    GoToIfEq VAR_0x8003, 0xFFFE, MiningMuseum_DeclinedRevival
+    GoToIfEq VAR_0x8003, 0xFF, MiningMuseum_DeclinedRevival
+    .short SCRCMD_CFRUTOOLS, 14, VAR_0x8003, VAR_0x8002
+#else
     InitGlobalTextMenu 1, 1, 0, VAR_0x8003
 MiningMuseum_FossilMenuLoop:
     CallIfEq VAR_0x8005, 0, MiningMuseum_CheckHasOldAmber
@@ -98,6 +107,7 @@ MiningMuseum_FossilMenuContinue:
     CallIfEq VAR_0x8003, 4, MiningMuseum_GetClawFossilVar
     CallIfEq VAR_0x8003, 5, MiningMuseum_GetArmorFossilVar
     CallIfEq VAR_0x8003, 6, MiningMuseum_GetSkullFossilVar
+#endif
     GetSpeciesFromFossil VAR_REVIVED_POKEMON_SPECIES, VAR_0x8002
     GoToIfEq VAR_REVIVED_POKEMON_SPECIES, 0, MiningMuseum_DeclinedRevival
     RemoveItem VAR_0x8002, 1, VAR_RESULT

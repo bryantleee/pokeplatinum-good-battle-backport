@@ -195,6 +195,9 @@ static void SendMessage(BattleSystem *battleSys, int recipient, int battler, voi
 {
     u8 *data = message;
 
+#ifdef CFRU
+    if (recipient == COMM_RECIPIENT_CLIENT) Cfru_IllusionPacket(battleSys, recipient, battler, message);
+#endif
     if (battleSys->battleType & BATTLE_TYPE_LINK && (battleSys->battleStatusMask & BATTLE_TYPE_TAG) == FALSE) {
         if (recipient == COMM_RECIPIENT_CLIENT) {
             for (int i = 0; i < CommSys_ConnectedCount(); i++) {
@@ -1468,6 +1471,9 @@ void BattleController_EmitUpdatePartyMon(BattleSystem *battleSys, BattleContext 
     message.partySlot = battleCtx->selectedPartySlot[battler];
     message.mimickedMoveSlot = battleCtx->battleMons[battler].moveEffectsData.mimickedMoveSlot;
     message.curHP = battleCtx->battleMons[battler].curHP;
+#ifdef CFRU
+    Cfru_GimmickPartyHP((u8 *)battleCtx,battler,(u8 *)&message);
+#endif
     message.heldItem = battleCtx->battleMons[battler].heldItem;
     message.knockedOffItemsMask = battleCtx->sideConditions[BattleSystem_GetBattlerSide(battleSys, battler)].knockedOffItemsMask;
     message.formNum = battleCtx->battleMons[battler].formNum;

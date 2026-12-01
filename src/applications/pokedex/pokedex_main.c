@@ -638,7 +638,11 @@ Window *PokedexMain_DisplayNameNumber(PokedexGraphicData *pokedexgraphicData, co
 Window *PokedexMain_DisplayNameNumberNational(PokedexTextManager *textMan, enum HeapID heapID, int species)
 {
     Window *window = PokedexTextManager_NewWindow(textMan, 15, 2);
+#ifdef CFRU
+    PokedexMain_DisplayNameNumberText(window,species >= CFRU_FIRST_SPECIES ? species-8 : species,species,heapID);
+#else
     PokedexMain_DisplayNameNumberText(window, species, species, heapID);
+#endif
 
     return window;
 }

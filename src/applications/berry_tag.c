@@ -844,11 +844,17 @@ static void BerryTag_LoadBerryGraphics(BerryTag *berryTag, NARC *narc)
 
 static u32 BerryTag_GetTiles(u32 berryID)
 {
+#ifdef CFRU
+    if (berryID >= 64) berryID = berryID == 64 ? BERRY_ID(CHILAN) : berryID == 65 ? BERRY_ID(JABOCA) : BERRY_ID(ROWAP);
+#endif
     return cheri_NCGR + berryID;
 }
 
 static u32 BerryTag_GetPalette(u32 berryID)
 {
+#ifdef CFRU
+    if (berryID >= 64) berryID = berryID == 64 ? BERRY_ID(CHILAN) : berryID == 65 ? BERRY_ID(JABOCA) : BERRY_ID(ROWAP);
+#endif
     return cheri_NCLR + berryID;
 }
 

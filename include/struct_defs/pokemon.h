@@ -122,7 +122,15 @@ typedef struct BoxPokemon {
     /* 0x004 */ u16 partyDecrypted : 1;
                 u16 boxDecrypted : 1;
                 u16 checksumFailed : 1;
+#ifdef CFRU
+                u16 hiddenAbility : 1;
+                u16 abilitySlotFlipped : 1;
+                u16 gigantamax : 1;
+                u16 hisuiProgress : 9;
+                u16 unused : 1;
+#else
                 u16 unused : 13;
+#endif
     /* 0x006 */ u16 checksum;
     /* 0x008 */ PokemonDataBlock dataBlocks[4];
 } BoxPokemon;

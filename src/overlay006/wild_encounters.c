@@ -1,5 +1,9 @@
 #include "overlay006/wild_encounters.h"
 
+#ifdef CFRU
+#include "cfru_field_graphics.h"
+#endif
+
 #include <nitro.h>
 #include <string.h>
 
@@ -94,6 +98,47 @@ static BOOL FirstMonAbilityPreventsEncounter(const WildEncounters_FieldParams *e
 static int GetGrassEncounterRate(FieldSystem *fieldSystem);
 static int GetSurfEncounterRate(FieldSystem *fieldSystem);
 static int GetFishingEncounterRate(FieldSystem *fieldSystem, const int rodType);
+#ifdef CFRU
+#include "cfru_field.h"
+#include "cfru_species.h"
+#include "cfru_storage.h"
+void Cfru_RadarAbility(struct Party *party, BOOL sparkling) {
+    int count = Party_GetCurrentCount(party);
+    if (!count) return;
+    Pokemon *mon = Party_GetPokemonBySlotIndex(party, count - 1);
+    u16 species = (u16)Pokemon_GetValue(mon, MON_DATA_SPECIES, NULL);
+    u8 abilityChance = 5;
+    if (species && species == Cfru_RadarTarget()) {
+        /* CFRU's search-level thresholds and one/two/three-star potential odds. */
+        static const u8 bonuses[][5] = {
+            {0, 0, 0, 0, 0}, {5, 14, 1, 0, 0}, {10, 17, 9, 1, 5},
+            {25, 17, 16, 7, 15}, {50, 15, 17, 6, 20}, {100, 8, 24, 12, 23}
+        };
+        int level = Cfru_RadarSearchLevel(species, TRUE);
+        int row = NELEMS(bonuses) - 1;
+        while (level < bonuses[row][0]) --row;
+        int roll = LCRNG_Next() % 100;
+        int perfect = 0;
+        for (int i = 1; i <= 3; ++i) {
+            roll -= bonuses[row][i];
+            if (roll < 0) { perfect = i; break; }
+        }
+        int ivValue = 31;
+        u8 remaining[] = {0, 1, 2, 3, 4, 5};
+        for (int i = 0; i < perfect; ++i) {
+            int index = LCRNG_Next() % (6 - i);
+            Pokemon_SetValue(mon, MON_DATA_HP_IV + remaining[index], &ivValue);
+            remaining[index] = remaining[5 - i];
+        }
+        if (perfect) Pokemon_CalcStats(mon);
+        if (bonuses[row][4] > abilityChance) abilityChance = bonuses[row][4];
+    }
+    if (sparkling || LCRNG_Next() % 100 < abilityChance) {
+        Cfru_SetHiddenAbility(&mon->box);
+    }
+}
+#endif
+
 static BOOL TryGenerateGrassEncounter_WithRadar(FieldSystem *fieldSystem, Pokemon *firstMon, FieldBattleDTO *battleParams, WildEncounters *encounterData, EncounterSlot *encounterTable, const WildEncounters_FieldParams *fieldParams, const RadarEncounterData *radarData);
 static BOOL TryGenerateGrassEncounter_DoubleBattle(FieldSystem *fieldSystem, Pokemon *firstMon, FieldBattleDTO *battleParams, EncounterSlot *encounterTable, const WildEncounters_FieldParams *fieldParams);
 static BOOL TryGenerateSurfEncounter(FieldSystem *fieldSystem, Pokemon *param1, FieldBattleDTO *param2, EncounterSlot *param3, const WildEncounters_FieldParams *param4);
@@ -288,7 +333,11 @@ BOOL WildEncounters_TryWildEncounter(FieldSystem *fieldSystem)
         return FALSE;
     }
 
+#ifdef CFRU
+    if (CfruVisual_TravelTrainer(fieldSystem)) {
+#else
     if (SystemFlag_CheckHasPartner(SaveData_GetVarsFlags(fieldSystem->saveData))) {
+#endif
         withPartner = TRUE;
     } else {
         withPartner = FALSE;
@@ -341,7 +390,11 @@ BOOL WildEncounters_TryWildEncounter(FieldSystem *fieldSystem)
 
             encounterSuccess = TryGenerateGrassEncounter_WithRadar(fieldSystem, firstPartyMon, battleParams, encounterData, encounterTable, &encounterFieldParams, &radarData);
         } else {
+#ifdef CFRU
+            battleParams->trainerIDs[BATTLER_PLAYER_2] = CfruVisual_TravelTrainer(fieldSystem);
+#else
             battleParams->trainerIDs[BATTLER_PLAYER_2] = SystemVars_GetPartnerTrainerID(SaveData_GetVarsFlags(fieldSystem->saveData));
+#endif
             Trainer_Encounter(battleParams, fieldSystem->saveData, HEAP_ID_FIELD2);
             encounterSuccess = TryGenerateGrassEncounter_DoubleBattle(fieldSystem, firstPartyMon, battleParams, encounterTable, &encounterFieldParams);
         }
@@ -480,7 +533,11 @@ BOOL WildEncounters_TrySweetScentEncounter(FieldSystem *fieldSystem, FieldTask *
 
     memset(&radarData, 0, sizeof(RadarEncounterData));
 
+#ifdef CFRU
+    if (CfruVisual_TravelTrainer(fieldSystem)) {
+#else
     if (SystemFlag_CheckHasPartner(SaveData_GetVarsFlags(fieldSystem->saveData))) {
+#endif
         withPartner = TRUE;
     } else {
         withPartner = FALSE;
@@ -528,7 +585,11 @@ BOOL WildEncounters_TrySweetScentEncounter(FieldSystem *fieldSystem, FieldTask *
 
             encounterSuccess = TryGenerateGrassEncounter_WithRadar(fieldSystem, firstPartyMon, battleParams, encounterData, encounterTable, &encounterFieldParams, &radarData);
         } else {
+#ifdef CFRU
+            battleParams->trainerIDs[BATTLER_PLAYER_2] = CfruVisual_TravelTrainer(fieldSystem);
+#else
             battleParams->trainerIDs[BATTLER_PLAYER_2] = SystemVars_GetPartnerTrainerID(SaveData_GetVarsFlags(fieldSystem->saveData));
+#endif
             Trainer_Encounter(battleParams, fieldSystem->saveData, HEAP_ID_FIELD2);
             encounterSuccess = TryGenerateGrassEncounter_DoubleBattle(fieldSystem, firstPartyMon, battleParams, encounterTable, &encounterFieldParams);
         }
@@ -607,7 +668,11 @@ BOOL WildEncounters_TryMudEncounter(FieldSystem *fieldSystem, FieldBattleDTO **b
     memset(&radarData, 0, sizeof(RadarEncounterData));
     radarData.isRadarEncounter = FALSE;
 
+#ifdef CFRU
+    if (CfruVisual_TravelTrainer(fieldSystem)) {
+#else
     if (SystemFlag_CheckHasPartner(SaveData_GetVarsFlags(fieldSystem->saveData))) {
+#endif
         withPartner = TRUE;
     } else {
         withPartner = FALSE;
@@ -658,7 +723,11 @@ BOOL WildEncounters_TryMudEncounter(FieldSystem *fieldSystem, FieldBattleDTO **b
 
             encounterSuccess = TryGenerateGrassEncounter_WithRadar(fieldSystem, firstPartyMon, *battleParams, encounterData, encounterTable, &encounterFieldParams, &radarData);
         } else {
+#ifdef CFRU
+            (*battleParams)->trainerIDs[BATTLER_PLAYER_2] = CfruVisual_TravelTrainer(fieldSystem);
+#else
             (*battleParams)->trainerIDs[BATTLER_PLAYER_2] = SystemVars_GetPartnerTrainerID(SaveData_GetVarsFlags(fieldSystem->saveData));
+#endif
             Trainer_Encounter(*battleParams, fieldSystem->saveData, HEAP_ID_FIELD2);
             encounterSuccess = TryGenerateGrassEncounter_DoubleBattle(fieldSystem, firstPartyMon, *battleParams, encounterTable, &encounterFieldParams);
         }
@@ -709,6 +778,9 @@ static BOOL TryGenerateGrassEncounter_WithRadar(FieldSystem *fieldSystem, Pokemo
         }
 
         if (encounterSuccess) {
+#ifdef CFRU
+            Cfru_RadarAbility(battleParams->parties[BATTLER_ENEMY_1], radarData->isShiny);
+#endif
             {
                 int playerX = PlayerAvatar_GetXPos(fieldSystem->playerAvatar);
                 int playerZ = PlayerAvatar_GetZPos(fieldSystem->playerAvatar);
@@ -720,6 +792,20 @@ static BOOL TryGenerateGrassEncounter_WithRadar(FieldSystem *fieldSystem, Pokemo
         encounterSuccess = TryGenerateWildMon(firstPartyMon, 0xff, encounterFieldParams, encounterTable, ENCOUNTER_TYPE_GRASS, 1, battleParams);
 
         if (encounterSuccess) {
+#ifdef CFRU
+            if (battleParams->battleType == BATTLE_TYPE_WILD_MON && CfruField_Option(fieldSystem->saveData, CFRU_WILD_DOUBLES)
+                && LCRNG_Next() % 100 < 30) {
+                int available = 0;
+                Party *party = battleParams->parties[BATTLER_PLAYER_1];
+                for (int i = 0; i < Party_GetCurrentCount(party); ++i) {
+                    Pokemon *member = Party_GetPokemonBySlotIndex(party, i);
+                    if (!Pokemon_GetValue(member, MON_DATA_IS_EGG, NULL) && Pokemon_GetValue(member, MON_DATA_HP, NULL)) ++available;
+                }
+                if (available >= 2 && TryGenerateWildMon(firstPartyMon, 0xff, encounterFieldParams, encounterTable, ENCOUNTER_TYPE_GRASS, BATTLER_ENEMY_1, battleParams)) {
+                    battleParams->battleType |= BATTLE_TYPE_DOUBLES;
+                }
+            }
+#endif
             RadarChain_Clear(fieldSystem->chain);
         }
     }
@@ -1046,6 +1132,9 @@ static void CreateWildMonShinyWithGenderOrNature(const u16 species, const u8 lev
 
 static void CreateWildMon(u16 species, u8 level, const int partyDest, const WildEncounters_FieldParams *encounterFieldParams, Pokemon *firstPartyMon, FieldBattleDTO *battleParams)
 {
+#ifdef CFRU
+    level = CfruField_ScaledLevel(SaveData_Ptr(), CFRU_WILD_SCALE, level);
+#endif
     Pokemon *newEncounter = Pokemon_New(HEAP_ID_FIELD2);
     Pokemon_Init(newEncounter);
     BOOL hasRandomGender = TRUE;
@@ -1177,6 +1266,13 @@ static BOOL CreateWildMon_FromRadarNoChain(FieldSystem *fieldSystem, Pokemon *mo
 
     u8 newLevel = encounterTable[encounterSlot].maxLevel;
     int newSpecies = encounterTable[encounterSlot].species;
+#ifdef CFRU
+    u16 target = Cfru_RadarTarget();
+    if (target && Pokedex_IsNationalDexObtained(SaveData_GetPokedex(fieldSystem->saveData))) {
+        if (Cfru_HasExpandedSpecies(target)) newSpecies = target;
+        else for (int i = 0; i < MAX_GRASS_ENCOUNTERS; ++i) if (encounterTable[i].species == target) newSpecies = target;
+    }
+#endif
 
     if (species == 0) {
         SetRadarMon(fieldSystem->chain, newSpecies, newLevel);
@@ -1451,8 +1547,37 @@ static BOOL TryEncounterRoamer(FieldSystem *fieldSystem, Roamer **encounteredRoa
     return TRUE;
 }
 
+#ifdef CFRU
+static void RerollWildShinyCharm(Pokemon *mon, Bag *bag)
+{
+    u32 ot = Pokemon_GetValue(mon, MON_DATA_OT_ID, NULL);
+    u32 original = mon->box.personality;
+    if (Pokemon_IsPersonalityShiny(ot, original) || !Bag_CanRemoveItem(bag, ITEM_SHINY_CHARM, 1, HEAP_ID_FIELD1)) {
+        return;
+    }
+    for (int i = 0; i < 2; i++) {
+        u32 roll = LCRNG_Next();
+        roll |= (u32)LCRNG_Next() << 16;
+        if (Pokemon_IsPersonalityShiny(ot, roll)) {
+            int species = Pokemon_GetValue(mon, MON_DATA_SPECIES, NULL);
+            int gender = Pokemon_GetGenderOf(species, original);
+            u8 nature = Pokemon_GetNatureOf(original);
+            u32 shiny;
+            do {
+                shiny = Pokemon_FindShinyPersonality(ot);
+            } while (((shiny ^ original) & 1) || Pokemon_GetNatureOf(shiny) != nature || Pokemon_GetGenderOf(species, shiny) != gender);
+            sub_020780C4(mon, shiny);
+            break;
+        }
+    }
+}
+#endif
+
 static BOOL AddWildMonToParty(const int partySlot, const WildEncounters_FieldParams *encounterFieldParams, Pokemon *mon, FieldBattleDTO *battleParams)
 {
+#ifdef CFRU
+    RerollWildShinyCharm(mon, battleParams->bag);
+#endif
     int hasCompoundEyes = 0;
 
     if (encounterFieldParams->isFirstMonEgg == FALSE && encounterFieldParams->firstMonAbility == ABILITY_COMPOUND_EYES) {

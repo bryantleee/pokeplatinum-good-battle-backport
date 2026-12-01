@@ -162,7 +162,7 @@ BOOL BagContext_FormatUsageMessage(SaveData *saveData, String *dstString, u16 it
         StringTemplate_SetNumber(template, 1, GetNumBackdrops(saveData), 2, PADDING_MODE_NONE, CHARSET_MODE_EN);
     } else if (item == ITEM_COIN_CASE) {
         templateString = MessageLoader_GetNewString(msgLoader, Bag_Text_CoinCaseMessage);
-        StringTemplate_SetNumber(template, 0, GetNumCoins(saveData), 5, PADDING_MODE_NONE, CHARSET_MODE_EN);
+        StringTemplate_SetNumber(template, 0, GetNumCoins(saveData), sizeof(CoinBalance) == 4 ? 9 : 5, PADDING_MODE_NONE, CHARSET_MODE_EN);
     } else {
         StringTemplate_Free(template);
         MessageLoader_Free(msgLoader);

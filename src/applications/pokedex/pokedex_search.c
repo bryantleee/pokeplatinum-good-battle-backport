@@ -918,6 +918,11 @@ static void FilterTypeMessage(PokedexGraphicData **param0, int typeFilter, enum 
     case FT_DRAGON:
         entryID = pl_msg_pokedex_dragon;
         break;
+#ifdef CFRU
+    case FT_FAIRY:
+        entryID = 128;
+        break;
+#endif
     case FT_DARK:
         entryID = pl_msg_pokedex_dark;
         break;

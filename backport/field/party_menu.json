@@ -1,0 +1,46 @@
+[
+  {
+    "id": "PartyMenu_Text_CfruMoveItem",
+    "en_US": "Move"
+  },
+  {
+    "id": "PartyMenu_Text_CfruChooseRecipient",
+    "en_US": "Move the held item to which Pokémon?"
+  },
+  {
+    "id": "PartyMenu_Text_CfruInvalid",
+    "en_US": "Choose two different Pokémon."
+  },
+  {
+    "id": "PartyMenu_Text_CfruNoItem",
+    "en_US": "That Pokémon has no held item."
+  },
+  {
+    "id": "PartyMenu_Text_CfruMail",
+    "en_US": "Please remove the Mail first."
+  },
+  {
+    "id": "PartyMenu_Text_CfruMoved",
+    "en_US": "The held item was moved."
+  },
+  {
+    "id": "PartyMenu_Text_CfruSwapped",
+    "en_US": "The held items were swapped."
+  },
+  {
+    "id": "PartyMenu_Text_CfruAbilityChanged",
+    "en_US": "{STRVAR_1 1, 0, 0}’s Ability changed!"
+  },
+  {
+    "id": "PartyMenu_Text_CfruGmaxOn",
+    "en_US": "{STRVAR_1 1, 0, 0} gained the\nGigantamax factor!"
+  },
+  {
+    "id": "PartyMenu_Text_CfruGmaxOff",
+    "en_US": "{STRVAR_1 1, 0, 0} lost the\nGigantamax factor."
+  },
+  {
+    "id": "PartyMenu_Text_CfruNectar",
+    "en_US": "{STRVAR_1 1, 0, 0} changed its\ndancing style!"
+  }
+]

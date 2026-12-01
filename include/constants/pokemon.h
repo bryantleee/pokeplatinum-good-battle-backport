@@ -12,7 +12,11 @@
 #define NUM_BOOSTABLE_STATS 8
 
 #define MAX_IVS_SINGLE_STAT 31
+#ifdef CFRU
+#define MAX_EVS_SINGLE_STAT 252
+#else
 #define MAX_EVS_SINGLE_STAT 255
+#endif
 #define MAX_EVS_ALL_STATS   510
 
 #define MAX_CONTEST_STAT 255

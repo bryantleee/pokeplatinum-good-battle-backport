@@ -41,6 +41,9 @@ enum EncEffectCutIn {
 
     ENCEFF_CUTIN_FRONTIER,
     ENCEFF_CUTIN_DOUBLE,
+#ifdef CFRU
+    ENCEFF_CUTIN_CFRU_MUGSHOT,
+#endif
 
     ENCEFF_CUTIN_USE_LOCAL = 0xFFFF,
 };

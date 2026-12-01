@@ -1,4 +1,7 @@
 #include "scrcmd_shop.h"
+#ifdef CFRU
+#include "cfru_tools.h"
+#endif
 
 #include <nitro.h>
 #include <string.h>
@@ -68,6 +71,10 @@ BOOL ScrCmd_PokeMartCommon(ScriptContext *ctx)
         }
     }
 
+#ifdef CFRU
+    SaveData *save = ctx->fieldSystem->saveData;
+    i = Cfru_StockMegaStones(shopItems, i, NELEMS(shopItems) - 1, SaveData_GetParty(save), SaveData_GetBag(save));
+#endif
     shopItems[i] = SHOP_ITEM_END;
 
     Shop_Start(ctx->task, ctx->fieldSystem, shopItems, MART_TYPE_NORMAL, FALSE);

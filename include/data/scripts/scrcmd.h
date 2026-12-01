@@ -846,6 +846,15 @@ ScriptCommand(SCRCMD_BUFFERBALLSEALNAMEPLURAL,                             ScrCm
 ScriptCommand(SCRCMD_CAPITALIZEFIRSTLETTER,                                ScrCmd_CapitalizeFirstLetter)
 ScriptCommand(SCRCMD_BUFFERFLOORNUMBER,                                    ScrCmd_BufferFloorNumber)
 
+#ifdef CFRU
+ScriptCommand(SCRCMD_CFRUTOOLS, ScrCmd_CfruTools)
+ScriptCommand(SCRCMD_CFRURESERVEDFOLLOWER, ScrCmd_Noop)
+ScriptCommand(SCRCMD_CFRUMUGSHOT, ScrCmd_CfruMugshot)
+ScriptCommand(SCRCMD_CFRUBATTLEMUSIC, ScrCmd_CfruBattleMusic)
+ScriptCommand(SCRCMD_CFRUWILDPRESET, ScrCmd_CfruWildPreset)
+ScriptCommand(SCRCMD_CFRUMARSHCOUNTER, ScrCmd_CfruMarshCounter)
+#endif
+
 // clang-format on
 
 #endif // POKEPLATINUM_DATA_SCRIPTS_SCRCMD_H

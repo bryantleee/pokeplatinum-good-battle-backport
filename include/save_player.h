@@ -12,7 +12,11 @@ typedef struct PlayerSave {
     TrainerInfo info;
     u16 coins;
     PlayTime playTime;
+#ifdef CFRU
+    u16 coinsHigh;
+#else
     u8 padding_2A[2];
+#endif
 } PlayerSave;
 
 int Player_SaveSize(void);

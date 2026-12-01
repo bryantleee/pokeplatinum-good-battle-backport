@@ -12,6 +12,9 @@
 #include "struct_defs/battler_data.h"
 #include "struct_defs/struct_020127E8.h"
 
+#ifdef CFRU
+#include "battle/cfru/display.h"
+#endif
 #include "battle/battle_display.h"
 #include "battle/battle_system.h"
 #include "battle/cursor_renderer.h"
@@ -1496,7 +1499,11 @@ static void BattleSubscreen_DrawActionMenu(BattleSubscreen *btlSubscreen, int un
     String_Free(runOrCancelText);
 
     if (!(BattleSystem_GetBattleType(btlSubscreen->battleSys) & (BATTLE_TYPE_SAFARI | BATTLE_TYPE_PAL_PARK))) {
+#ifdef CFRU
+        Pokemon *partyMon = Cfru_PresentedMon(btlSubscreen->battleSys, actionData->battler, actionData->partySlot);
+#else
         Pokemon *partyMon = BattleSystem_GetPartyPokemon(btlSubscreen->battleSys, actionData->battler, actionData->partySlot);
+#endif
         BattleSubscreen_LoadPokeIconResources(btlSubscreen);
         ManagedSprite *manSprite = BattleSubscreen_NewPokeIconSprite(btlSubscreen, partyMon, battlerType, actionData->curHp, actionData->maxHp, actionData->ballStatusBattler);
 
@@ -1785,7 +1792,11 @@ static void BattleSubscreen_DrawTargetSelectMenu(BattleSubscreen *btlSubscreen, 
                 formatMsg = MessageLoader_GetNewString(msgLoader, BattleStrings_Text_HealthBoxPokemonName);
             }
 
+#ifdef CFRU
+            partyMon = Cfru_PresentedMon(btlSubscreen->battleSys, battlerIndex, targetSelectData->targetMonData[battlerIndex].partySlot);
+#else
             partyMon = BattleSystem_GetPartyPokemon(btlSubscreen->battleSys, battlerIndex, targetSelectData->targetMonData[battlerIndex].partySlot);
+#endif
             boxMon = Pokemon_GetBoxPokemon(partyMon);
 
             StringTemplate_SetNickname(template, 0, boxMon);
@@ -2361,6 +2372,40 @@ static void FreeMoveDisplayData(BattleSubscreen *btlSubscreen)
     }
 }
 
+#ifdef CFRU
+static unsigned MoveNamePixel(const u8 *pixels, unsigned tileWidth, unsigned x, unsigned y)
+{
+    unsigned tile = (y / 8) * tileWidth + x / 8;
+    return (pixels[tile * 32 + (y % 8) * 4 + (x % 8) / 2] >> (4 * (x & 1))) & 15;
+}
+
+static void FitMoveButton(TextWindowLayout *layout)
+{
+    enum { BUTTON_PIXELS = 96, BUTTON_TILES = BUTTON_PIXELS / 8 };
+    unsigned oldWidth = layout->height; // The native layout stores the pixel width here.
+    unsigned oldTiles = layout->window.width;
+    u8 *pixels = layout->window.pixels;
+    if (!pixels || oldWidth <= BUTTON_PIXELS) return;
+    for (unsigned tileY = 0; tileY < layout->window.height; tileY++) {
+        // Read a full source tile row before compacting it. The destination tile
+        // stride is smaller and can overlap earlier rows of the source window.
+        u8 row[BUTTON_TILES * 32];
+        for (unsigned y = 0; y < 8; y++) {
+            for (unsigned x = 0; x < BUTTON_PIXELS; x += 2) {
+                unsigned left = x * (oldWidth - 1) / (BUTTON_PIXELS - 1);
+                unsigned right = (x + 1) * (oldWidth - 1) / (BUTTON_PIXELS - 1);
+                row[x / 8 * 32 + y * 4 + (x % 8) / 2] =
+                    MoveNamePixel(pixels, oldTiles, left, tileY * 8 + y)
+                    | (MoveNamePixel(pixels, oldTiles, right, tileY * 8 + y) << 4);
+            }
+        }
+        MI_CpuCopy8(row, pixels + tileY * sizeof(row), sizeof(row));
+    }
+    layout->window.width = layout->width = BUTTON_TILES;
+    layout->height = BUTTON_PIXELS;
+}
+#endif
+
 void BattleSubscreen_UpdateMoveDisplay(BattleSubscreen *btlSubscreen, int battlerSlot, const MoveDisplayInfo *moveDisplayInfo)
 {
     MoveDisplayData *moveDisplayData;
@@ -2390,6 +2435,9 @@ void BattleSubscreen_UpdateMoveDisplay(BattleSubscreen *btlSubscreen, int battle
         if (!moveDisplayData->moveNameWindows[i].window.pixels || moveDisplayInfo->move[i] != moveDisplayData->moveDisplayInfo.move[i] && moveDisplayInfo->move[i] != 0) {
             String *moveName = MessageUtil_MoveName(moveDisplayInfo->move[i], HEAP_ID_BATTLE);
             PrepareTextWindow(btlSubscreen, moveName, FONT_SUBSCREEN, &moveDisplayData->moveNameWindows[i], TEXT_COLOR(7, 8, 9));
+#ifdef CFRU
+            FitMoveButton(&moveDisplayData->moveNameWindows[i]);
+#endif
             String_Free(moveName);
         }
 
@@ -2404,9 +2452,14 @@ void BattleSubscreen_UpdateMoveDisplay(BattleSubscreen *btlSubscreen, int battle
                 PrepareTextWindow(btlSubscreen, ppCountMsg, FONT_SYSTEM, &moveDisplayData->ppCountWindows[i], ppTextColor);
             }
 
+#ifdef CFRU
+            Cfru_MenuMatchup(btlSubscreen->battleSys, BattleSystem_GetBattlerOfType(btlSubscreen->battleSys, battlerSlot), moveDisplayInfo->move[i], PPMsg);
+            PrepareTextWindow(btlSubscreen, PPMsg, FONT_SYSTEM, &moveDisplayData->ppLabelWindows[i], ppTextColor);
+#else
             if (!moveDisplayData->ppLabelWindows[i].window.pixels || moveDisplayInfo->move[i] != moveDisplayData->moveDisplayInfo.move[i] || moveDisplayInfo->curPP[i] != moveDisplayData->moveDisplayInfo.curPP[i]) {
                 PrepareTextWindow(btlSubscreen, PPMsg, FONT_SYSTEM, &moveDisplayData->ppLabelWindows[i], ppTextColor);
             }
+#endif
         }
     }
 

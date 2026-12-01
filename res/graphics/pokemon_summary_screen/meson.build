@@ -225,7 +225,8 @@ pokemon_summary_screen_narc = custom_target('pl_pst_gra.narc',
         palettes_nclr_4bpp,
         palettes_nclr_8bpp,
     ],
-    command: [
+    depend_files: cfru_resource_sources,
+    command: (get_option('cfru') ? cfru_resource_driver + ['summaryballs','@OUTDIR@'] : []) + [
         nitroarc_exe,
         '--create',
         '--index',

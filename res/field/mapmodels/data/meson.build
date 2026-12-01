@@ -1,4 +1,4 @@
-map_data_files = copy_gen.process(files(
+map_data_files = [copy_gen.process(files(
     'map_data_000.bin',
     'map_data_001.bin',
     'map_data_002.bin',
@@ -305,7 +305,6 @@ map_data_files = copy_gen.process(files(
     'map_data_303.bin',
     'map_data_304.bin',
     'map_data_305.bin',
-    'map_data_306.bin',
     'map_data_307.bin',
     'map_data_308.bin',
     'map_data_309.bin',
@@ -665,7 +664,17 @@ map_data_files = copy_gen.process(files(
     'map_data_663.bin',
     'map_data_664.bin',
     'map_data_665.bin'
-))
+))]
+
+if get_option('cfru')
+    layered_map = custom_target('cfru_map_306',
+        input: files('map_data_306.bin', '../../../../backport/field/0306_layers.json'),
+        output: 'map_data_306.bin',
+        command: [find_program('python3'), files('../../../../backport/field/map_layers.py'), '@INPUT@', '@OUTPUT@'])
+    map_data_files += [copy_gen.process(layered_map)]
+else
+    map_data_files += [copy_gen.process(files('map_data_306.bin'))]
+endif
 
 map_data_narc = custom_target('land_data.narc',
     output: [

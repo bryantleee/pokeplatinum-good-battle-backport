@@ -1,0 +1,1334 @@
+[
+  {
+    "id": "CommonStrings_Text_Cfru129",
+    "en_US": "Repel’s effect wore off.\nUse another {STRVAR_1 8, 0, 0}?"
+  },
+  {
+    "id": "CommonStrings_Text_Cfru130",
+    "en_US": "Used another {STRVAR_1 8, 0, 0}!"
+  },
+  {
+    "id": "CommonStrings_Text_Cfru131",
+    "en_US": "PokéTools"
+  },
+  {
+    "id": "CommonStrings_Text_Cfru132",
+    "en_US": "DexNav"
+  },
+  {
+    "id": "CommonStrings_Text_Cfru133",
+    "en_US": "Pokémon Storage"
+  },
+  {
+    "id": "CommonStrings_Text_Cfru134",
+    "en_US": "Battle Shop"
+  },
+  {
+    "id": "CommonStrings_Text_Cfru135",
+    "en_US": "Level Scaling"
+  },
+  {
+    "id": "CommonStrings_Text_Cfru136",
+    "en_US": "Exit"
+  },
+  {
+    "id": "CommonStrings_Text_Cfru137",
+    "en_US": "Set Trainer Pokémon to the highest\nlevel in your party?"
+  },
+  {
+    "id": "CommonStrings_Text_Cfru138",
+    "en_US": "Set wild encounters to the lowest\nlevel in your party?"
+  },
+  {
+    "id": "CommonStrings_Text_Cfru139",
+    "en_US": "Battle settings saved."
+  },
+  {
+    "id": "CommonStrings_Text_Cfru140",
+    "en_US": "DexNav: enter a National Dex number.\nPick the hundreds digit. 000 clears it."
+  },
+  {
+    "id": "CommonStrings_Text_Cfru141",
+    "en_US": "Pick the tens digit."
+  },
+  {
+    "id": "CommonStrings_Text_Cfru142",
+    "en_US": "Pick the units digit."
+  },
+  {
+    "id": "CommonStrings_Text_Cfru143",
+    "en_US": "Searching for {STRVAR_1 0, 0, 0}.\nSearch Level: {STRVAR_1 1, 1, 0}\rUse the Poké Radar in tall grass."
+  },
+  {
+    "id": "CommonStrings_Text_Cfru144",
+    "en_US": "Check the number and make sure you\nhave the National Pokédex."
+  },
+  {
+    "id": "CommonStrings_Text_Cfru145",
+    "en_US": "Poké Radar targeting cleared."
+  },
+  {
+    "id": "CommonStrings_Text_Cfru146",
+    "en_US": "Battle Sands"
+  },
+  {
+    "id": "CommonStrings_Text_Cfru147",
+    "en_US": "Battle Circus"
+  },
+  {
+    "id": "CommonStrings_Text_Cfru148",
+    "en_US": "Battle Mine"
+  },
+  {
+    "id": "CommonStrings_Text_Cfru149",
+    "en_US": "The rules change with each round."
+  },
+  {
+    "id": "CommonStrings_Text_Cfru150",
+    "en_US": "0"
+  },
+  {
+    "id": "CommonStrings_Text_Cfru151",
+    "en_US": "1"
+  },
+  {
+    "id": "CommonStrings_Text_Cfru152",
+    "en_US": "2"
+  },
+  {
+    "id": "CommonStrings_Text_Cfru153",
+    "en_US": "3"
+  },
+  {
+    "id": "CommonStrings_Text_Cfru154",
+    "en_US": "4"
+  },
+  {
+    "id": "CommonStrings_Text_Cfru155",
+    "en_US": "5"
+  },
+  {
+    "id": "CommonStrings_Text_Cfru156",
+    "en_US": "6"
+  },
+  {
+    "id": "CommonStrings_Text_Cfru157",
+    "en_US": "7"
+  },
+  {
+    "id": "CommonStrings_Text_Cfru158",
+    "en_US": "8"
+  },
+  {
+    "id": "CommonStrings_Text_Cfru159",
+    "en_US": "9"
+  },
+  {
+    "id": "CommonStrings_Text_Cfru160",
+    "en_US": "Max Raid"
+  },
+  {
+    "id": "CommonStrings_Text_Cfru161",
+    "en_US": "Choose a raid difficulty."
+  },
+  {
+    "id": "CommonStrings_Text_Cfru162",
+    "en_US": "1-Star Raid"
+  },
+  {
+    "id": "CommonStrings_Text_Cfru163",
+    "en_US": "2-Star Raid"
+  },
+  {
+    "id": "CommonStrings_Text_Cfru164",
+    "en_US": "3-Star Raid"
+  },
+  {
+    "id": "CommonStrings_Text_Cfru165",
+    "en_US": "4-Star Raid"
+  },
+  {
+    "id": "CommonStrings_Text_Cfru166",
+    "en_US": "5-Star Raid"
+  },
+  {
+    "id": "CommonStrings_Text_Cfru167",
+    "en_US": "You need a Pokémon that can battle."
+  },
+  {
+    "id": "CommonStrings_Text_Cfru168",
+    "en_US": "Battle Facility"
+  },
+  {
+    "id": "CommonStrings_Text_Cfru169",
+    "en_US": "Choose a Battle Facility challenge."
+  },
+  {
+    "id": "CommonStrings_Text_Cfru170",
+    "en_US": "Singles"
+  },
+  {
+    "id": "CommonStrings_Text_Cfru171",
+    "en_US": "Doubles"
+  },
+  {
+    "id": "CommonStrings_Text_Cfru172",
+    "en_US": "Inverse"
+  },
+  {
+    "id": "CommonStrings_Text_Cfru173",
+    "en_US": "Sky"
+  },
+  {
+    "id": "CommonStrings_Text_Cfru174",
+    "en_US": "Win streak: {STRVAR_1 1, 0, 0}\nBattle Points earned: {STRVAR_1 1, 1, 0}"
+  },
+  {
+    "id": "CommonStrings_Text_Cfru175",
+    "en_US": "Your team needs an eligible Pokémon.\nDoubles requires two."
+  },
+  {
+    "id": "CommonStrings_Text_Cfru176",
+    "en_US": "Your win streak has ended."
+  },
+  {
+    "id": "CommonStrings_Text_Cfru177",
+    "en_US": "Pokémon Fusion"
+  },
+  {
+    "id": "CommonStrings_Text_Cfru178",
+    "en_US": "Choose a pair to fuse or separate."
+  },
+  {
+    "id": "CommonStrings_Text_Cfru179",
+    "en_US": "Necrozma + Solgaleo"
+  },
+  {
+    "id": "CommonStrings_Text_Cfru180",
+    "en_US": "Necrozma + Lunala"
+  },
+  {
+    "id": "CommonStrings_Text_Cfru181",
+    "en_US": "Kyurem + Reshiram"
+  },
+  {
+    "id": "CommonStrings_Text_Cfru182",
+    "en_US": "Kyurem + Zekrom"
+  },
+  {
+    "id": "CommonStrings_Text_Cfru183",
+    "en_US": "Calyrex + Glastrier"
+  },
+  {
+    "id": "CommonStrings_Text_Cfru184",
+    "en_US": "Calyrex + Spectrier"
+  },
+  {
+    "id": "CommonStrings_Text_Cfru185",
+    "en_US": "Bring both Pokémon in your party."
+  },
+  {
+    "id": "CommonStrings_Text_Cfru186",
+    "en_US": "The Pokémon fused!"
+  },
+  {
+    "id": "CommonStrings_Text_Cfru187",
+    "en_US": "The partners separated!"
+  },
+  {
+    "id": "CommonStrings_Text_Cfru188",
+    "en_US": "Make room in your party first."
+  },
+  {
+    "id": "CommonStrings_Text_Cfru189",
+    "en_US": "Bring back the fused Pokémon to\nretrieve its partner."
+  },
+  {
+    "id": "CommonStrings_Text_Cfru190",
+    "en_US": "Field Options"
+  },
+  {
+    "id": "CommonStrings_Text_Cfru191",
+    "en_US": "What would you like to change?"
+  },
+  {
+    "id": "CommonStrings_Text_Cfru192",
+    "en_US": "Wardrobe"
+  },
+  {
+    "id": "CommonStrings_Text_Cfru193",
+    "en_US": "Menu Shortcut"
+  },
+  {
+    "id": "CommonStrings_Text_Cfru194",
+    "en_US": "Choose your field appearance."
+  },
+  {
+    "id": "CommonStrings_Text_Cfru195",
+    "en_US": "Original outfit"
+  },
+  {
+    "id": "CommonStrings_Text_Cfru196",
+    "en_US": "Lucas"
+  },
+  {
+    "id": "CommonStrings_Text_Cfru197",
+    "en_US": "Dawn"
+  },
+  {
+    "id": "CommonStrings_Text_Cfru198",
+    "en_US": "Contest clothes"
+  },
+  {
+    "id": "CommonStrings_Text_Cfru199",
+    "en_US": "Camping clothes"
+  },
+  {
+    "id": "CommonStrings_Text_Cfru200",
+    "en_US": "Ski clothes"
+  },
+  {
+    "id": "CommonStrings_Text_Cfru201",
+    "en_US": "Your field appearance changed!"
+  },
+  {
+    "id": "CommonStrings_Text_Cfru202",
+    "en_US": "Open PokéTools with X?\nHold L and press X for the other menu."
+  },
+  {
+    "id": "CommonStrings_Text_Cfru203",
+    "en_US": "X opens PokéTools.\nL + X opens the Start Menu."
+  },
+  {
+    "id": "CommonStrings_Text_Cfru204",
+    "en_US": "X opens the Start Menu.\nL + X opens PokéTools."
+  },
+  {
+    "id": "CommonStrings_Text_Cfru205",
+    "en_US": "Pokédex Entries"
+  },
+  {
+    "id": "CommonStrings_Text_Cfru206",
+    "en_US": "Show base stats on the Pokédex\nentry page?"
+  },
+  {
+    "id": "CommonStrings_Text_Cfru207",
+    "en_US": "The Pokédex will show base stats."
+  },
+  {
+    "id": "CommonStrings_Text_Cfru208",
+    "en_US": "The Pokédex will show descriptions."
+  },
+  {
+    "id": "CommonStrings_Text_Cfru209",
+    "en_US": "Choose the pair that fused together."
+  },
+  {
+    "id": "CommonStrings_Text_Cfru210",
+    "en_US": "Raid cleared! You received\n{STRVAR_1 1, 0, 0} Rare Candy."
+  },
+  {
+    "id": "CommonStrings_Text_Cfru211",
+    "en_US": "Raid cleared! Your Bag is full."
+  },
+  {
+    "id": "CommonStrings_Text_Cfru212",
+    "en_US": "The defeated raid Pokémon is calm.\nWould you like to catch it?"
+  },
+  {
+    "id": "CommonStrings_Text_Cfru213",
+    "en_US": "Use the {STRVAR_1 8, 0, 0}?"
+  },
+  {
+    "id": "CommonStrings_Text_Cfru214",
+    "en_US": "Throw this Ball"
+  },
+  {
+    "id": "CommonStrings_Text_Cfru215",
+    "en_US": "Next Ball"
+  },
+  {
+    "id": "CommonStrings_Text_Cfru216",
+    "en_US": "Let it go"
+  },
+  {
+    "id": "CommonStrings_Text_Cfru217",
+    "en_US": "The raid Pokémon returned to the wild."
+  },
+  {
+    "id": "CommonStrings_Text_Cfru218",
+    "en_US": "You have no Poké Balls."
+  },
+  {
+    "id": "CommonStrings_Text_Cfru219",
+    "en_US": "Your party and PC Boxes are full."
+  },
+  {
+    "id": "CommonStrings_Text_Cfru220",
+    "en_US": "The raid Pokémon joined your party!"
+  },
+  {
+    "id": "CommonStrings_Text_Cfru221",
+    "en_US": "The raid Pokémon went to your PC!"
+  },
+  {
+    "id": "CommonStrings_Text_Cfru222",
+    "en_US": "Wild Double Battles"
+  },
+  {
+    "id": "CommonStrings_Text_Cfru223",
+    "en_US": "Allow pairs of wild Pokémon to\nappear on land?"
+  },
+  {
+    "id": "CommonStrings_Text_Cfru224",
+    "en_US": "Wild Pokémon may appear in pairs."
+  },
+  {
+    "id": "CommonStrings_Text_Cfru225",
+    "en_US": "Wild Pokémon will appear singly."
+  },
+  {
+    "id": "CommonStrings_Text_Cfru226",
+    "en_US": "Totem Battles"
+  },
+  {
+    "id": "CommonStrings_Text_Cfru227",
+    "en_US": "Challenge a Totem Pokémon and its ally."
+  },
+  {
+    "id": "CommonStrings_Text_Cfru228",
+    "en_US": "Gumshoos"
+  },
+  {
+    "id": "CommonStrings_Text_Cfru229",
+    "en_US": "Lurantis"
+  },
+  {
+    "id": "CommonStrings_Text_Cfru230",
+    "en_US": "Mimikyu"
+  },
+  {
+    "id": "CommonStrings_Text_Cfru231",
+    "en_US": "Kommo-o"
+  },
+  {
+    "id": "CommonStrings_Text_Cfru232",
+    "en_US": "Ribombee"
+  },
+  {
+    "id": "CommonStrings_Text_Cfru233",
+    "en_US": "You overcame the Totem’s aura!"
+  },
+  {
+    "id": "CommonStrings_Text_Cfru234",
+    "en_US": "You need two healthy Pokémon."
+  },
+  {
+    "id": "CommonStrings_Text_Cfru235",
+    "en_US": ""
+  },
+  {
+    "id": "CommonStrings_Text_Cfru236",
+    "en_US": ""
+  },
+  {
+    "id": "CommonStrings_Text_Cfru237",
+    "en_US": ""
+  },
+  {
+    "id": "CommonStrings_Text_Cfru238",
+    "en_US": "Move Held Item"
+  },
+  {
+    "id": "CommonStrings_Text_Cfru239",
+    "en_US": "Choose the Pokémon holding the item."
+  },
+  {
+    "id": "CommonStrings_Text_Cfru240",
+    "en_US": "Choose the Pokémon to receive it."
+  },
+  {
+    "id": "CommonStrings_Text_Cfru241",
+    "en_US": "Choose two different party Pokémon."
+  },
+  {
+    "id": "CommonStrings_Text_Cfru242",
+    "en_US": "That Pokémon is holding nothing."
+  },
+  {
+    "id": "CommonStrings_Text_Cfru243",
+    "en_US": "Please handle Mail through the mailbox."
+  },
+  {
+    "id": "CommonStrings_Text_Cfru244",
+    "en_US": "The held item was moved."
+  },
+  {
+    "id": "CommonStrings_Text_Cfru245",
+    "en_US": "The two held items were exchanged."
+  },
+  {
+    "id": "CommonStrings_Text_Cfru246",
+    "en_US": "Inspect Box Pokémon"
+  },
+  {
+    "id": "CommonStrings_Text_Cfru247",
+    "en_US": "Choose a Pokémon in a Box with A.\nPress B to return."
+  },
+  {
+    "id": "CommonStrings_Text_Cfru248",
+    "en_US": "{STRVAR_1 0, 0, 0}, Lv. {STRVAR_1 1, 1, 0}\nTrack this species with DexNav?"
+  },
+  {
+    "id": "CommonStrings_Text_Cfru249",
+    "en_US": "An Egg is resting in this slot."
+  },
+  {
+    "id": "CommonStrings_Text_Cfru250",
+    "en_US": "The National Pokédex is needed."
+  },
+  {
+    "id": "CommonStrings_Text_Cfru251",
+    "en_US": "Blackout Destination"
+  },
+  {
+    "id": "CommonStrings_Text_Cfru252",
+    "en_US": "Keep your last healing place as the\nfixed destination after a blackout?"
+  },
+  {
+    "id": "CommonStrings_Text_Cfru253",
+    "en_US": "Your healing place has been recorded."
+  },
+  {
+    "id": "CommonStrings_Text_Cfru254",
+    "en_US": "Blackouts will use your latest healer."
+  },
+  {
+    "id": "CommonStrings_Text_Cfru255",
+    "en_US": "Pokémon Forms"
+  },
+  {
+    "id": "CommonStrings_Text_Cfru256",
+    "en_US": ""
+  },
+  {
+    "id": "CommonStrings_Text_Cfru257",
+    "en_US": ""
+  },
+  {
+    "id": "CommonStrings_Text_Cfru258",
+    "en_US": ""
+  },
+  {
+    "id": "CommonStrings_Text_Cfru259",
+    "en_US": ""
+  },
+  {
+    "id": "CommonStrings_Text_Cfru260",
+    "en_US": "Travel Partner"
+  },
+  {
+    "id": "CommonStrings_Text_Cfru261",
+    "en_US": "Who should travel with you?"
+  },
+  {
+    "id": "CommonStrings_Text_Cfru262",
+    "en_US": "Cheryl"
+  },
+  {
+    "id": "CommonStrings_Text_Cfru263",
+    "en_US": "Riley"
+  },
+  {
+    "id": "CommonStrings_Text_Cfru264",
+    "en_US": "Marley"
+  },
+  {
+    "id": "CommonStrings_Text_Cfru265",
+    "en_US": "Buck"
+  },
+  {
+    "id": "CommonStrings_Text_Cfru266",
+    "en_US": "Mira"
+  },
+  {
+    "id": "CommonStrings_Text_Cfru267",
+    "en_US": "Travel alone"
+  },
+  {
+    "id": "CommonStrings_Text_Cfru268",
+    "en_US": "Your travel companion is ready."
+  },
+  {
+    "id": "CommonStrings_Text_Cfru269",
+    "en_US": "You will travel alone."
+  },
+  {
+    "id": "CommonStrings_Text_Cfru270",
+    "en_US": "Battle HP Bars"
+  },
+  {
+    "id": "CommonStrings_Text_Cfru271",
+    "en_US": "Hide HP bars during move animations?"
+  },
+  {
+    "id": "CommonStrings_Text_Cfru272",
+    "en_US": "HP bars will hide during animations."
+  },
+  {
+    "id": "CommonStrings_Text_Cfru273",
+    "en_US": "HP bars will stay on the screen."
+  },
+  {
+    "id": "CommonStrings_Text_Cfru274",
+    "en_US": "Trainer Back Sprite"
+  },
+  {
+    "id": "CommonStrings_Text_Cfru275",
+    "en_US": "Choose your battle appearance."
+  },
+  {
+    "id": "CommonStrings_Text_Cfru276",
+    "en_US": "Default appearance"
+  },
+  {
+    "id": "CommonStrings_Text_Cfru277",
+    "en_US": "Lucas"
+  },
+  {
+    "id": "CommonStrings_Text_Cfru278",
+    "en_US": "Dawn"
+  },
+  {
+    "id": "CommonStrings_Text_Cfru279",
+    "en_US": "Barry"
+  },
+  {
+    "id": "CommonStrings_Text_Cfru280",
+    "en_US": "Brendan"
+  },
+  {
+    "id": "CommonStrings_Text_Cfru281",
+    "en_US": "May"
+  },
+  {
+    "id": "CommonStrings_Text_Cfru282",
+    "en_US": "Your battle appearance has been set."
+  },
+  {
+    "id": "CommonStrings_Text_Cfru283",
+    "en_US": "Regional Dens"
+  },
+  {
+    "id": "CommonStrings_Text_Cfru284",
+    "en_US": "Search the local den or offer a\nWishing Piece for a new encounter."
+  },
+  {
+    "id": "CommonStrings_Text_Cfru285",
+    "en_US": "Use a Wishing Piece"
+  },
+  {
+    "id": "CommonStrings_Text_Cfru286",
+    "en_US": "Six stars"
+  },
+  {
+    "id": "CommonStrings_Text_Cfru287",
+    "en_US": "You found a raid reward!\n{STRVAR_1 8, 0, 0} × {STRVAR_1 1, 1, 0}"
+  },
+  {
+    "id": "CommonStrings_Text_Cfru288",
+    "en_US": "You need a Wishing Piece."
+  },
+  {
+    "id": "CommonStrings_Text_Cfru289",
+    "en_US": ""
+  },
+  {
+    "id": "CommonStrings_Text_Cfru290",
+    "en_US": ""
+  },
+  {
+    "id": "CommonStrings_Text_Cfru291",
+    "en_US": ""
+  },
+  {
+    "id": "CommonStrings_Text_Cfru292",
+    "en_US": ""
+  },
+  {
+    "id": "CommonStrings_Text_Cfru293",
+    "en_US": ""
+  },
+  {
+    "id": "CommonStrings_Text_Cfru294",
+    "en_US": ""
+  },
+  {
+    "id": "CommonStrings_Text_Cfru295",
+    "en_US": ""
+  },
+  {
+    "id": "CommonStrings_Text_Cfru296",
+    "en_US": ""
+  },
+  {
+    "id": "CommonStrings_Text_Cfru297",
+    "en_US": ""
+  },
+  {
+    "id": "CommonStrings_Text_Cfru298",
+    "en_US": ""
+  },
+  {
+    "id": "CommonStrings_Text_Cfru299",
+    "en_US": ""
+  },
+  {
+    "id": "CommonStrings_Text_Cfru300",
+    "en_US": "OU / Camomons / BB"
+  },
+  {
+    "id": "CommonStrings_Text_Cfru301",
+    "en_US": "Scaled Stats"
+  },
+  {
+    "id": "CommonStrings_Text_Cfru302",
+    "en_US": "Little Cup"
+  },
+  {
+    "id": "CommonStrings_Text_Cfru303",
+    "en_US": "Ubers"
+  },
+  {
+    "id": "CommonStrings_Text_Cfru304",
+    "en_US": "Choose a Mine format. All six team\nmembers must qualify for its tiers."
+  },
+  {
+    "id": "CommonStrings_Text_Cfru305",
+    "en_US": "Bring a full team of six Pokémon\nto enter the Battle Mine."
+  },
+  {
+    "id": "CommonStrings_Text_Cfru306",
+    "en_US": "The Pokémon in slot {STRVAR_1 1, 0, 0} cannot\nenter every tier in this format."
+  },
+  {
+    "id": "CommonStrings_Text_Cfru307",
+    "en_US": ""
+  },
+  {
+    "id": "CommonStrings_Text_Cfru308",
+    "en_US": ""
+  },
+  {
+    "id": "CommonStrings_Text_Cfru309",
+    "en_US": ""
+  },
+  {
+    "id": "CommonStrings_Text_Cfru310",
+    "en_US": "This round uses OU rules."
+  },
+  {
+    "id": "CommonStrings_Text_Cfru311",
+    "en_US": "This round uses Camomons rules."
+  },
+  {
+    "id": "CommonStrings_Text_Cfru312",
+    "en_US": "This round uses Scalemons rules."
+  },
+  {
+    "id": "CommonStrings_Text_Cfru313",
+    "en_US": "This round uses 350 Cup rules."
+  },
+  {
+    "id": "CommonStrings_Text_Cfru314",
+    "en_US": "This round uses Average Mons rules."
+  },
+  {
+    "id": "CommonStrings_Text_Cfru315",
+    "en_US": "This round uses Benjamin Butterfree.\nFainted evolved Pokémon devolve."
+  },
+  {
+    "id": "CommonStrings_Text_Cfru316",
+    "en_US": "This round uses Little Cup rules."
+  },
+  {
+    "id": "CommonStrings_Text_Cfru317",
+    "en_US": "This round uses Little Cup Camomons."
+  },
+  {
+    "id": "CommonStrings_Text_Cfru318",
+    "en_US": "This round uses Ubers rules."
+  },
+  {
+    "id": "CommonStrings_Text_Cfru319",
+    "en_US": "This round uses Ubers Camomons."
+  },
+  {
+    "id": "CommonStrings_Text_Cfru320",
+    "en_US": "Single Battle at Lv. {STRVAR_1 1, 0, 0}.\nBoth sides use {STRVAR_1 1, 1, 0} Pokémon."
+  },
+  {
+    "id": "CommonStrings_Text_Cfru321",
+    "en_US": "Double Battle at Lv. {STRVAR_1 1, 0, 0}.\nBoth sides use {STRVAR_1 1, 1, 0} Pokémon."
+  },
+  {
+    "id": "CommonStrings_Text_Cfru322",
+    "en_US": "Rental Single Battle at Lv. {STRVAR_1 1, 0, 0}.\nBoth sides rent {STRVAR_1 1, 1, 0} Pokémon."
+  },
+  {
+    "id": "CommonStrings_Text_Cfru323",
+    "en_US": ""
+  },
+  {
+    "id": "CommonStrings_Text_Cfru324",
+    "en_US": "Normal matchups. Dynamax is off.\nEnter the Mine?"
+  },
+  {
+    "id": "CommonStrings_Text_Cfru325",
+    "en_US": "Normal matchups. Dynamax is on.\nEnter the Mine?"
+  },
+  {
+    "id": "CommonStrings_Text_Cfru326",
+    "en_US": "Inverse matchups. Dynamax is off.\nEnter the Mine?"
+  },
+  {
+    "id": "CommonStrings_Text_Cfru327",
+    "en_US": "Inverse matchups. Dynamax is on.\nEnter the Mine?"
+  },
+  {
+    "id": "CommonStrings_Text_CfruFormUnavailable",
+    "en_US": "This Pokémon has no alternate regional form."
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm0",
+    "en_US": "Choose a party Pokémon."
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm1",
+    "en_US": "Choose its form."
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm2",
+    "en_US": "The Pokémon is ready!"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm3",
+    "en_US": "This Pokémon has no selectable form."
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm4",
+    "en_US": "Standard"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm5",
+    "en_US": "Alolan"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm6",
+    "en_US": "Galarian"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm7",
+    "en_US": "No cap"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm8",
+    "en_US": "Original Cap"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm9",
+    "en_US": "Hoenn Cap"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm10",
+    "en_US": "Sinnoh Cap"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm11",
+    "en_US": "Unova Cap"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm12",
+    "en_US": "Kalos Cap"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm13",
+    "en_US": "Alola Cap"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm14",
+    "en_US": "Partner Cap"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm15",
+    "en_US": "Amped Form"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm16",
+    "en_US": "Low Key Form"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm17",
+    "en_US": "Single Strike Style"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm18",
+    "en_US": "Rapid Strike Style"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm19",
+    "en_US": "Surfing"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm20",
+    "en_US": "Flying"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm21",
+    "en_US": "Cosplay"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm22",
+    "en_US": "Libre"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm23",
+    "en_US": "Pop Star"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm24",
+    "en_US": "Rock Star"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm25",
+    "en_US": "Belle"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm26",
+    "en_US": "Phd"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm27",
+    "en_US": "Spiky"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm28",
+    "en_US": "Rotom"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm29",
+    "en_US": "Heat"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm30",
+    "en_US": "Wash"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm31",
+    "en_US": "Frost"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm32",
+    "en_US": "Fan"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm33",
+    "en_US": "Mow"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm34",
+    "en_US": "Origin Forme"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm35",
+    "en_US": "Sky Forme"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm36",
+    "en_US": "Fairy"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm37",
+    "en_US": "F"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm38",
+    "en_US": "Red Stripe"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm39",
+    "en_US": "Blue Stripe"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm40",
+    "en_US": "Spring"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm41",
+    "en_US": "Summer"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm42",
+    "en_US": "Autumn"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm43",
+    "en_US": "Winter"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm44",
+    "en_US": "Therian"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm45",
+    "en_US": "Resolute"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm46",
+    "en_US": "Pirouette"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm47",
+    "en_US": "Shock"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm48",
+    "en_US": "Burn"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm49",
+    "en_US": "Chill"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm50",
+    "en_US": "Douse"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm51",
+    "en_US": "Ash-Greninja"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm52",
+    "en_US": "Meadow"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm53",
+    "en_US": "Fancy"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm54",
+    "en_US": "Archipelago"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm55",
+    "en_US": "Continental"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm56",
+    "en_US": "Elegant"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm57",
+    "en_US": "Garden"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm58",
+    "en_US": "High Plains"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm59",
+    "en_US": "Icy Snow"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm60",
+    "en_US": "Jungle"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm61",
+    "en_US": "Marine"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm62",
+    "en_US": "Modern"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm63",
+    "en_US": "Monsoon"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm64",
+    "en_US": "Ocean"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm65",
+    "en_US": "Pokeball"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm66",
+    "en_US": "Polar"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm67",
+    "en_US": "River"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm68",
+    "en_US": "Sandstorm"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm69",
+    "en_US": "Savanna"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm70",
+    "en_US": "Sun"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm71",
+    "en_US": "Tundra"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm72",
+    "en_US": "Female"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm73",
+    "en_US": "Red Flower"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm74",
+    "en_US": "Blue"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm75",
+    "en_US": "Orange"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm76",
+    "en_US": "Yellow"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm77",
+    "en_US": "White"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm78",
+    "en_US": "Eternal"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm79",
+    "en_US": "Natural"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm80",
+    "en_US": "Heart"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm81",
+    "en_US": "Diamond"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm82",
+    "en_US": "Star"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm83",
+    "en_US": "Pharaoh Trim"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm84",
+    "en_US": "Kabuki"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm85",
+    "en_US": "La Reine"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm86",
+    "en_US": "Matron"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm87",
+    "en_US": "Dandy"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm88",
+    "en_US": "Debutante"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm89",
+    "en_US": "Blade"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm90",
+    "en_US": "Small"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm91",
+    "en_US": "Super Size"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm92",
+    "en_US": "Large"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm93",
+    "en_US": "Medium"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm94",
+    "en_US": "50% Forme"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm95",
+    "en_US": "Cell"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm96",
+    "en_US": "Core"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm97",
+    "en_US": "10% Forme"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm98",
+    "en_US": "Complete"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm99",
+    "en_US": "Confined"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm100",
+    "en_US": "Unbound"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm101",
+    "en_US": "Baile Style"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm102",
+    "en_US": "Pom-Pom Style"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm103",
+    "en_US": "Pa’u Style"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm104",
+    "en_US": "Sensu Style"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm105",
+    "en_US": "Midday Form"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm106",
+    "en_US": "Midnight Form"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm107",
+    "en_US": "Dusk"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm108",
+    "en_US": "S"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm109",
+    "en_US": "Meteor"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm110",
+    "en_US": "Red"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm111",
+    "en_US": "Indigo"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm112",
+    "en_US": "Green"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm113",
+    "en_US": "Violet"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm114",
+    "en_US": "Original Color"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm115",
+    "en_US": "Gulping"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm116",
+    "en_US": "Gorging"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm117",
+    "en_US": "Antique Form"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm118",
+    "en_US": "Strawberry Sweet"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm119",
+    "en_US": "Berry Sweet"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm120",
+    "en_US": "Clover"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm121",
+    "en_US": "Flower"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm122",
+    "en_US": "Love"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm123",
+    "en_US": "Ribbon"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm124",
+    "en_US": "Noice"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm125",
+    "en_US": "Hangry"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm126",
+    "en_US": "Crowned"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm127",
+    "en_US": "Eternamax"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm128",
+    "en_US": "Dada"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm129",
+    "en_US": "Hisuian"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm130",
+    "en_US": "White Stripe"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm131",
+    "en_US": "Incarnate Forme"
+  },
+  {
+    "id": "CommonStrings_Text_CfruForm132",
+    "en_US": "Therian Forme"
+  }
+]

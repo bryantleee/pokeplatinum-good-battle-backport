@@ -64,7 +64,8 @@ waza_seq_narc = custom_target(waza_seq_target_name,
         depends: [text_banks],
         preserve_path_from: move_script_srcdir,
     ),
-    command: [
+    depend_files: cfru_resource_sources,
+    command: (get_option('cfru') ? cfru_resource_driver + ['waza', '@OUTDIR@'] : []) + [
         nitroarc_exe,
         '--create',
         '--files-from', move_scripts_order,

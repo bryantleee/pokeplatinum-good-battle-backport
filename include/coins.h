@@ -1,7 +1,16 @@
 #ifndef POKEPLATINUM_COINS_H
 #define POKEPLATINUM_COINS_H
 
+#ifdef CFRU
+#define MAX_COINS 999999999
+typedef u32 CoinBalance;
+u32 Cfru_GameCornerStart(u16 *coins);
+u32 Cfru_GameCornerWallet(u16 *coins);
+void Cfru_GameCornerSettle(u16 *coins, u32 balance);
+#else
 #define MAX_COINS 50000
+typedef u16 CoinBalance;
+#endif
 
 /*
  * Initialize the player's coin case
@@ -25,7 +34,7 @@ void Coins_SetValue(u16 *coins, u32 value);
  *
  * @returns: The amount of coins owned
  */
-u16 Coins_GetValue(u16 *coins);
+CoinBalance Coins_GetValue(u16 *coins);
 
 /*
  * Adds an amount of coins. It will fail if the

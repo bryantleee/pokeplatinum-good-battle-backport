@@ -15,6 +15,10 @@
 #include "string_template.h"
 #include "text.h"
 
+#ifdef CFRU
+#include "cfru_field_item.inc"
+#endif
+
 typedef struct ScriptMessage {
     String *msgBuf;
     String *tempBuf;
@@ -50,6 +54,10 @@ void ScriptMessage_Show(ScriptContext *ctx, const MessageLoader *msgLoader, u16 
     InitScriptMessage(ctx->fieldSystem, &msgData);
     OpenMessageBox(ctx->fieldSystem, &msgData);
     LoadAndFormatMessage(&msgData, msgLoader, messageID);
+#ifdef CFRU
+    Cfru_AppendFieldItemDescription(msgData.msgBuf, msgLoader, messageID);
+    Cfru_ShowFieldItem(ctx, msgLoader->bankID, messageID);
+#endif
 
     if (msgOptions == NULL) {
         renderDelay = GetTextFrameDelay(ctx);
@@ -71,6 +79,10 @@ void ScriptMessage_ShowInstant(ScriptContext *ctx, const MessageLoader *msgLoade
     InitScriptMessage(ctx->fieldSystem, &msgData);
     OpenMessageBox(ctx->fieldSystem, &msgData);
     LoadAndFormatMessage(&msgData, msgLoader, messageID);
+#ifdef CFRU
+    Cfru_AppendFieldItemDescription(msgData.msgBuf, msgLoader, messageID);
+    Cfru_ShowFieldItem(ctx, msgLoader->bankID, messageID);
+#endif
     PrintTextMessage(&msgData, FONT_MESSAGE);
 }
 

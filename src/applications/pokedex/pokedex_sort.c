@@ -19,7 +19,7 @@
 #include "trainer_info.h"
 
 #define NUMSTATFILES 11
-#define BLANKSPACE   (NATIONAL_DEX_COUNT + 1)
+#define BLANKSPACE   (POKEDEX_ROSTER_COUNT + 1)
 
 enum PokedexDataSortIndex {
     PDSI_NATIONAL,
@@ -271,16 +271,16 @@ BOOL PokedexSort_Sort(PokedexSortData *param0, enum SortOrder sortOrder, enum Fi
     int fullDexLength;
     BOOL dexExists;
 
-    encounteredPokedex = Heap_AllocAtEnd(heapID, sizeof(u16) * NATIONAL_DEX_COUNT);
+    encounteredPokedex = Heap_AllocAtEnd(heapID, sizeof(u16) * POKEDEX_ROSTER_COUNT);
 
     GF_ASSERT(encounteredPokedex);
-    memset(encounteredPokedex, 0, sizeof(u16) * NATIONAL_DEX_COUNT);
+    memset(encounteredPokedex, 0, sizeof(u16) * POKEDEX_ROSTER_COUNT);
 
     caughtStatusLength = 0;
-    resultingPokedex = Heap_AllocAtEnd(heapID, sizeof(u16) * NATIONAL_DEX_COUNT);
+    resultingPokedex = Heap_AllocAtEnd(heapID, sizeof(u16) * POKEDEX_ROSTER_COUNT);
 
     GF_ASSERT(resultingPokedex);
-    memset(resultingPokedex, 0, sizeof(u16) * NATIONAL_DEX_COUNT);
+    memset(resultingPokedex, 0, sizeof(u16) * POKEDEX_ROSTER_COUNT);
 
     numResulting = 0;
 
@@ -871,6 +871,11 @@ static void FilterByType(int typeFilter, u16 *resultingPokedex, int *numResultin
     case FT_DRAGON:
         pokedexFromFile = PokedexFromNARC(heapID, PDSI_DRAGON, &pokedexLength);
         break;
+#ifdef CFRU
+    case FT_FAIRY:
+        pokedexFromFile = PokedexFromNARC(heapID, 58, &pokedexLength);
+        break;
+#endif
     case FT_DARK:
         pokedexFromFile = PokedexFromNARC(heapID, PDSI_DARK, &pokedexLength);
         break;

@@ -5,6 +5,9 @@
 
 #include "constants/battle/condition.h"
 #include "constants/field_poison.h"
+#ifdef CFRU
+#include "generated/abilities.h"
+#endif
 #include "constants/heap.h"
 #include "constants/items.h"
 
@@ -41,7 +44,16 @@ BOOL Pokemon_GiveMonFromScript(enum HeapID heapID, SaveData *saveData, u16 speci
     mon = Pokemon_New(heapID);
 
     Pokemon_Init(mon);
-    Pokemon_InitWith(mon, species, level, INIT_IVS_RANDOM, FALSE, 0, OTID_NOT_SET, 0);
+#ifdef CFRU
+    Pokemon *lead = Party_GetCurrentCount(party) ? Party_GetPokemonBySlotIndex(party, 0) : NULL;
+    if (lead && !Pokemon_GetValue(lead, MON_DATA_IS_EGG, NULL)
+        && Pokemon_GetValue(lead, MON_DATA_ABILITY, NULL) == ABILITY_SYNCHRONIZE) {
+        sub_02074044(mon, species, level, INIT_IVS_RANDOM, Pokemon_GetNature(lead));
+    } else
+#endif
+    {
+        Pokemon_InitWith(mon, species, level, INIT_IVS_RANDOM, FALSE, 0, OTID_NOT_SET, 0);
+    }
     Pokemon_SetCatchData(mon, trainerInfo, ITEM_POKE_BALL, metLocation, metTerrain, heapID);
 
     item = heldItem;

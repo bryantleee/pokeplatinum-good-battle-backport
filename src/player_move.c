@@ -1,5 +1,6 @@
 #include "player_move.h"
 
+
 #include <nitro.h>
 #include <string.h>
 
@@ -309,7 +310,18 @@ static void PlayerAvatar_PlayWalkSE(PlayerAvatar *playerAvatar)
             Sound_PlayEffect(SEQ_SE_DP_FOOT3_1_sseq);
         }
 
+#ifdef CFRU
+        if (TileBehavior_IsSand(nextTile)) {
+            Sound_PlayEffect(SEQ_SE_DP_SUNA_sseq);
+            return;
+        }
+        if (TileBehavior_IsTallGrass(nextTile)) {
+            Sound_PlayEffect(SEQ_SE_DP_KUSA_sseq);
+            return;
+        }
+#else
         UNUSED(TileBehavior_IsSand(nextTile));
+#endif
 
         if (TileBehavior_IsMud(nextTile) == TRUE && TileBehavior_IsDeepMud(nextTile) != TRUE) {
             Sound_PlayEffect(SEQ_SE_DP_MARSH_WALK_sseq);
@@ -1966,6 +1978,11 @@ static BOOL PlayerAvatar_WillJump(PlayerAvatar *playerAvatar, MapObject *mapObj,
 
         u8 tileBehavior = TerrainCollisionManager_GetTileBehavior(fieldSystem, x, z);
 
+#ifdef CFRU
+        if (tileBehavior == TILE_BEHAVIOR_UNUSED_x7F && direction >= DIR_NORTH && direction <= DIR_EAST) {
+            return TRUE;
+        }
+#endif
         switch (direction) {
         case DIR_NORTH:
             if (TileBehavior_IsJumpNorth(tileBehavior) == TRUE) {

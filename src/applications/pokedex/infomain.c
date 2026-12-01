@@ -705,6 +705,11 @@ int PokedexGraphics_GetAnimIDfromType(int monType)
     case TYPE_DRAGON:
         animID = 16;
         break;
+#ifdef CFRU
+    case TYPE_FAIRY:
+        animID = 18;
+        break;
+#endif
     case TYPE_DARK:
         animID = 12;
         break;

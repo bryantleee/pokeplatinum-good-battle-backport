@@ -1,0 +1,50 @@
+[
+  {
+    "id": "MiningMuseum_Text_Fossil0",
+    "en_US": "Old Amber"
+  },
+  {
+    "id": "MiningMuseum_Text_Fossil1",
+    "en_US": "Helix Fossil"
+  },
+  {
+    "id": "MiningMuseum_Text_Fossil2",
+    "en_US": "Dome Fossil"
+  },
+  {
+    "id": "MiningMuseum_Text_Fossil3",
+    "en_US": "Root Fossil"
+  },
+  {
+    "id": "MiningMuseum_Text_Fossil4",
+    "en_US": "Claw Fossil"
+  },
+  {
+    "id": "MiningMuseum_Text_Fossil5",
+    "en_US": "Armor Fossil"
+  },
+  {
+    "id": "MiningMuseum_Text_Fossil6",
+    "en_US": "Skull Fossil"
+  },
+  {
+    "id": "MiningMuseum_Text_Fossil7",
+    "en_US": "Cover Fossil"
+  },
+  {
+    "id": "MiningMuseum_Text_Fossil8",
+    "en_US": "Plume Fossil"
+  },
+  {
+    "id": "MiningMuseum_Text_Fossil9",
+    "en_US": "Jaw Fossil"
+  },
+  {
+    "id": "MiningMuseum_Text_Fossil10",
+    "en_US": "Sail Fossil"
+  },
+  {
+    "id": "MiningMuseum_Text_FossilCancel",
+    "en_US": "Cancel"
+  }
+]

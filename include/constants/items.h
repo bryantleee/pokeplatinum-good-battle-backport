@@ -56,7 +56,11 @@
 
 #define FIRST_BERRY_IDX  ITEM_CHERI_BERRY
 #define LAST_BERRY_IDX   ITEM_ROWAP_BERRY
-#define NUM_BERRIES      (LAST_BERRY_IDX - FIRST_BERRY_IDX + 1)
+#ifdef CFRU
+#define NUM_BERRIES 67
+#else
+#define NUM_BERRIES (LAST_BERRY_IDX - FIRST_BERRY_IDX + 1)
+#endif
 #define BERRY_ID(__name) (ITEM_##__name##_BERRY - FIRST_BERRY_IDX)
 #define BERRY_ID_NONE    0xFF
 
@@ -81,7 +85,11 @@
 #define NUM_HMS   (LAST_HM_IDX - FIRST_HM_IDX + 1)
 #define NUM_TMHMS (NUM_TMS + NUM_HMS)
 
+#ifdef CFRU
+#define NUM_ITEMS ITEM_TM100
+#else
 #define NUM_ITEMS MAX_ITEMS - 1
+#endif
 
 #define FLING_EFFECT_NONE              0
 #define FLING_EFFECT_PRZ_RESTORE       1

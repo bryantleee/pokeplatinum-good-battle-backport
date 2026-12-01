@@ -1,5 +1,9 @@
 #include "overlay005/encounter_effect_core.h"
 
+#ifdef CFRU
+#include "cfru_mugshot.h"
+#endif
+
 #include <nitro.h>
 #include <string.h>
 
@@ -2592,10 +2596,17 @@ typedef struct GymLeaderEncounterParam {
     u16 trainerClass;
     u16 unused; // this was likely meant to be a flip flag
     // The rest are NARC indices
+#ifdef CFRU
+    u16 mugshotPlttIdx;
+    u16 mugshotTileIdx;
+    u16 mugshotCellIdx;
+    u16 mugshotAnimIdx;
+#else
     u8 mugshotPlttIdx;
     u8 mugshotTileIdx;
     u8 mugshotCellIdx;
     u8 mugshotAnimIdx;
+#endif
     u8 bannerPlttIdx;
     u8 bannerTileIdx;
     u8 bannerTilemapIdx;
@@ -3591,6 +3602,35 @@ static BOOL EncounterEffect_EliteFourChampion(EncounterEffect *encEffect, enum H
 
     return 0;
 }
+
+#ifdef CFRU
+void CfruMugshot_Render(SysTask *task, void *param)
+{
+    EncounterEffect *effect = param;
+    const CfruMugshot *active = CfruMugshot_Active();
+    int index = res_trainers_classes_field_encounteffect_COUNT + 4 * active->trainerClass;
+    BOOL done;
+    if (active->style == CFRU_MUGSHOT_VERSUS) {
+        EliterFourChampionEncounterParam versus = sEliteFourChampionEncounterParams[active->color - 1];
+        versus.mugshotPlttIdx = index;
+        versus.trainerClass = active->trainerClass;
+        versus.trainerID = active->trainerID;
+        done = EncounterEffect_EliteFourChampion(effect, HEAP_ID_FIELD1, &versus);
+    } else {
+        GymLeaderEncounterParam portrait = sGymLeaderEncounterParams[active->color - 1];
+        portrait.trainerID = active->trainerID;
+        portrait.trainerClass = active->trainerClass;
+        portrait.mugshotPlttIdx = index;
+        portrait.mugshotTileIdx = index + 1;
+        portrait.mugshotCellIdx = index + 2;
+        portrait.mugshotAnimIdx = index + 3;
+        done = EncounterEffect_GymLeader(effect, HEAP_ID_FIELD1, &portrait);
+    }
+    if (done) {
+        EncounterEffect_Finish(effect, task);
+    }
+}
+#endif
 
 void EncounterEffect_EliteFourAaron(SysTask *task, void *param)
 {

@@ -1,0 +1,128 @@
+#include "macros/btlcmd.inc"
+
+    CompareVarToValue OPCODE_EQU, BTLVAR_CURRENT_MOVE, 806, _041
+    CompareVarToValue OPCODE_EQU, BTLVAR_CURRENT_MOVE, 808, _055
+    CompareVarToValue OPCODE_EQU, BTLVAR_CURRENT_MOVE, 809, _075
+    CompareVarToValue OPCODE_EQU, BTLVAR_CURRENT_MOVE, 810, _089
+    CompareVarToValue OPCODE_EQU, BTLVAR_CURRENT_MOVE, 829, _109
+    CompareVarToValue OPCODE_EQU, BTLVAR_CURRENT_MOVE, 824, _123
+    CompareVarToValue OPCODE_EQU, BTLVAR_CURRENT_MOVE, 821, _155
+    CompareVarToValue OPCODE_EQU, BTLVAR_CURRENT_MOVE, 848, _163
+    End
+_041:
+    CompareMonDataToValue OPCODE_NEQ, 7, 19, 12, _182
+    CompareMonDataToValue OPCODE_NEQ, 7, 24, 12, _182
+    GoTo _393
+_055:
+    CompareMonDataToValue OPCODE_NEQ, 7, 19, 12, _182
+    CompareMonDataToValue OPCODE_NEQ, 7, 20, 12, _182
+    CompareMonDataToValue OPCODE_NEQ, 7, 24, 12, _182
+    GoTo _393
+_075:
+    CompareMonDataToValue OPCODE_NEQ, 7, 19, 12, _182
+    CompareMonDataToValue OPCODE_NEQ, 7, 22, 12, _182
+    GoTo _393
+_089:
+    CompareMonDataToValue OPCODE_NEQ, 7, 22, 12, _182
+    CompareMonDataToValue OPCODE_NEQ, 7, 23, 12, _182
+    CompareMonDataToValue OPCODE_NEQ, 7, 21, 12, _182
+    GoTo _393
+_109:
+    CompareMonDataToValue OPCODE_NEQ, 7, 21, 12, _182
+    CompareMonDataToValue OPCODE_NEQ, 7, 19, 12, _182
+    GoTo _393
+_123:
+    CompareMonDataToValue OPCODE_NEQ, 7, 20, 0, _182
+    CompareMonDataToValue OPCODE_NEQ, 7, 23, 0, _182
+    CompareMonDataToValue OPCODE_NEQ, 7, 19, 12, _182
+    CompareMonDataToValue OPCODE_NEQ, 7, 22, 12, _182
+    CompareMonDataToValue OPCODE_NEQ, 7, 21, 12, _182
+    GoTo _393
+_155:
+    CompareMonDataToValue OPCODE_NEQ, 7, 20, 12, _182
+    GoTo _393
+_163:
+    CompareMonDataToValue OPCODE_NEQ, 7, 20, 0, _182
+    CompareMonDataToValue OPCODE_NEQ, 7, 23, 0, _182
+    CompareMonDataToValue OPCODE_NEQ, 7, 21, 0, _182
+    End
+_182:
+    Call 76
+    UpdateVar OPCODE_FLAG_ON, BTLVAR_BATTLE_CTX_STATUS, 0x200000
+    UpdateVar OPCODE_FLAG_ON, BTLVAR_BATTLE_CTX_STATUS, 16385
+    UpdateVar OPCODE_FLAG_ON, BTLVAR_BATTLE_CTX_STATUS_2, 128
+    CompareVarToValue OPCODE_EQU, BTLVAR_CURRENT_MOVE, 806, _236
+    CompareVarToValue OPCODE_EQU, BTLVAR_CURRENT_MOVE, 808, _250
+    CompareVarToValue OPCODE_EQU, BTLVAR_CURRENT_MOVE, 809, _270
+    CompareVarToValue OPCODE_EQU, BTLVAR_CURRENT_MOVE, 810, _284
+    CompareVarToValue OPCODE_EQU, BTLVAR_CURRENT_MOVE, 829, _304
+    CompareVarToValue OPCODE_EQU, BTLVAR_CURRENT_MOVE, 824, _318
+    CompareVarToValue OPCODE_EQU, BTLVAR_CURRENT_MOVE, 821, _350
+    CompareVarToValue OPCODE_EQU, BTLVAR_CURRENT_MOVE, 848, _364
+_236:
+    UpdateVar OPCODE_SET, BTLVAR_SIDE_EFFECT_PARAM, 15
+    Call 12
+    UpdateVar OPCODE_SET, BTLVAR_SIDE_EFFECT_PARAM, 20
+    Call 12
+    GoTo _384
+_250:
+    UpdateVar OPCODE_SET, BTLVAR_SIDE_EFFECT_PARAM, 15
+    Call 12
+    UpdateVar OPCODE_SET, BTLVAR_SIDE_EFFECT_PARAM, 16
+    Call 12
+    UpdateVar OPCODE_SET, BTLVAR_SIDE_EFFECT_PARAM, 20
+    Call 12
+    GoTo _384
+_270:
+    UpdateVar OPCODE_SET, BTLVAR_SIDE_EFFECT_PARAM, 15
+    Call 12
+    UpdateVar OPCODE_SET, BTLVAR_SIDE_EFFECT_PARAM, 18
+    Call 12
+    GoTo _384
+_284:
+    UpdateVar OPCODE_SET, BTLVAR_SIDE_EFFECT_PARAM, 18
+    Call 12
+    UpdateVar OPCODE_SET, BTLVAR_SIDE_EFFECT_PARAM, 19
+    Call 12
+    UpdateVar OPCODE_SET, BTLVAR_SIDE_EFFECT_PARAM, 17
+    Call 12
+    GoTo _384
+_304:
+    UpdateVar OPCODE_SET, BTLVAR_SIDE_EFFECT_PARAM, 41
+    Call 12
+    UpdateVar OPCODE_SET, BTLVAR_SIDE_EFFECT_PARAM, 15
+    Call 12
+    GoTo _384
+_318:
+    UpdateVar OPCODE_SET, BTLVAR_SIDE_EFFECT_PARAM, 23
+    Call 12
+    UpdateVar OPCODE_SET, BTLVAR_SIDE_EFFECT_PARAM, 26
+    Call 12
+    UpdateVar OPCODE_SET, BTLVAR_SIDE_EFFECT_PARAM, 39
+    Call 12
+    UpdateVar OPCODE_SET, BTLVAR_SIDE_EFFECT_PARAM, 42
+    Call 12
+    UpdateVar OPCODE_SET, BTLVAR_SIDE_EFFECT_PARAM, 41
+    Call 12
+    GoTo _384
+_350:
+    UpdateVar OPCODE_SET, BTLVAR_SIDE_EFFECT_PARAM, 40
+    Call 12
+    UpdateVar OPCODE_SET, BTLVAR_SIDE_EFFECT_PARAM, 16
+    Call 12
+    GoTo _384
+_364:
+    UpdateVar OPCODE_SET, BTLVAR_SIDE_EFFECT_PARAM, 23
+    Call 12
+    UpdateVar OPCODE_SET, BTLVAR_SIDE_EFFECT_PARAM, 26
+    Call 12
+    UpdateVar OPCODE_SET, BTLVAR_SIDE_EFFECT_PARAM, 24
+    Call 12
+    GoTo _384
+_384:
+    UpdateVar OPCODE_FLAG_OFF, BTLVAR_BATTLE_CTX_STATUS_2, 2
+    UpdateVar OPCODE_FLAG_OFF, BTLVAR_BATTLE_CTX_STATUS_2, 128
+    End
+_393:
+    UpdateVar OPCODE_FLAG_ON, BTLVAR_MOVE_STATUS_FLAGS, 64
+    End

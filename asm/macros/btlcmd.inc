@@ -21,6 +21,12 @@
     .equ FALSE, 0
     .equ TRUE, 1
 
+    .macro CfruAction action, jump
+    .long 223
+    .long \action
+    .long (\jump-.) / 4 - 1
+    .endm
+
     .macro PlayEncounterAnimation
     .long BTLCMD_PLAYENCOUNTERANIMATION
     .endm

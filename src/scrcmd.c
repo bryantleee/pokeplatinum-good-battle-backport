@@ -1,4 +1,11 @@
 #include "scrcmd.h"
+#ifdef CFRU
+#include "cfru_encounter_scripts.h"
+#include "cfru_tools.h"
+#include "cfru_mugshot.h"
+#include "cfru_storage.h"
+#include "cfru_field_item.h"
+#endif
 
 #include <nitro.h>
 #include <nitro/code16.h>
@@ -1322,7 +1329,11 @@ static BOOL ScrCmd_MessageVar(ScriptContext *ctx)
 {
     u16 messageID = ScriptContext_GetVar(ctx);
 
+#ifdef CFRU
+    ScriptMessage_Show(ctx, ctx->loader, messageID, TRUE, NULL);
+#else
     ScriptMessage_Show(ctx, ctx->loader, (u8)messageID, TRUE, NULL);
+#endif
     ScriptContext_Pause(ctx, ScriptContext_WaitForFinishedPrinting);
 
     return TRUE;
@@ -1476,6 +1487,9 @@ static BOOL ScrCmd_CloseMessage(ScriptContext *ctx)
     FieldSystem *fieldSystem = ctx->fieldSystem;
     Window *window = FieldSystem_GetScriptMemberPtr(fieldSystem, SCRIPT_MANAGER_WINDOW);
     u8 *isMsgBoxOpen = FieldSystem_GetScriptMemberPtr(fieldSystem, SCRIPT_MANAGER_IS_MSG_BOX_OPEN);
+#ifdef CFRU
+    Cfru_CloseFieldItem(fieldSystem);
+#endif
 
     Window_EraseMessageBox(window, FALSE);
     Window_Remove(window);
@@ -1950,7 +1964,11 @@ static BOOL ScrCmd_InitLocalTextListMenu(ScriptContext *ctx)
 static BOOL ScrCmd_AddListMenuEntry(ScriptContext *ctx)
 {
     FieldMenuManager **fieldMenuMan = FieldSystem_GetScriptMemberPtr(ctx->fieldSystem, SCRIPT_MANAGER_FIELD_MENU_MANAGER);
+#ifdef CFRU
+    u16 entryStringID = ScriptContext_GetVar(ctx);
+#else
     u8 entryStringID = ScriptContext_GetVar(ctx);
+#endif
     u8 altTextStringID = ScriptContext_GetVar(ctx);
     u8 entryIndex = ScriptContext_GetVar(ctx);
 
@@ -5274,6 +5292,43 @@ static BOOL ScrCmd_AddToGameRecordBigValue(ScriptContext *ctx)
     return FALSE;
 }
 
+#ifdef CFRU
+BOOL ScrCmd_CfruMarshCounter(ScriptContext *ctx)
+{
+    u16 steps = Cfru_ReadEncounterOperand(ctx);
+    u16 operation = Cfru_ReadEncounterOperand(ctx);
+    u16 amount = Cfru_ReadEncounterOperand(ctx);
+    u16 *result = ScriptContext_GetVarPointer(ctx);
+    SaveData *save = ctx->fieldSystem->saveData;
+    *result = 0;
+    if (steps > 1 || !SystemFlag_CheckSafariGameActive(SaveData_GetVarsFlags(save))) {
+        return FALSE;
+    }
+    FieldOverworldState *state = SaveData_GetFieldOverworldState(save);
+    u16 *counter = steps ? FieldOverworldState_GetSafariStepCount(state) : FieldOverworldState_GetSafariBallCount(state);
+    unsigned limit = steps ? 600 : 0xFFFF;
+    unsigned used = *counter > limit ? limit : *counter;
+    unsigned value = steps ? limit - used : used;
+    switch (operation) {
+    case 1:
+        value = amount > limit ? limit : amount;
+        break;
+    case 2:
+        value += amount > limit - value ? limit - value : amount;
+        break;
+    case 3:
+        value = amount > value ? 0 : value - amount;
+        break;
+    default:
+        *result = value;
+        return FALSE;
+    }
+    *result = value;
+    *counter = steps ? limit - value : value;
+    return FALSE;
+}
+#endif
+
 static BOOL ScrCmd_StartEndSafariGame(ScriptContext *ctx)
 {
     FieldOverworldState *fieldState = SaveData_GetFieldOverworldState(ctx->fieldSystem->saveData);
@@ -5440,7 +5495,14 @@ static BOOL ScrCmd_GetNPCTradeRequestedSpecies(ScriptContext *ctx)
 static BOOL ScrCmd_StartNPCTrade(ScriptContext *ctx)
 {
     void **data = FieldSystem_GetScriptMemberPtr(ctx->fieldSystem, SCRIPT_MANAGER_DATA_PTR);
+#ifdef CFRU
+    u16 slot = ScriptContext_GetVar(ctx);
+    Party *party = SaveData_GetParty(ctx->fieldSystem->saveData);
+    if (slot >= Party_GetCurrentCount(party) || Cfru_TransferBlocked(&Party_GetPokemonBySlotIndex(party, slot)->box)) return FALSE;
+    FieldTask_StartNPCTrade(ctx->task, (NPCTradeData *)*data, slot, HEAP_ID_FIELD2);
+#else
     FieldTask_StartNPCTrade(ctx->task, (NPCTradeData *)*data, ScriptContext_GetVar(ctx), HEAP_ID_FIELD2);
+#endif
     return TRUE;
 }
 

@@ -34,5 +34,8 @@ void EncounterEffect_EliteFourBertha(SysTask *task, void *param);
 void EncounterEffect_EliteFourFlint(SysTask *task, void *param);
 void EncounterEffect_EliteFourLucian(SysTask *task, void *param);
 void EncounterEffect_ChampionCynthia(SysTask *task, void *param);
+#ifdef CFRU
+void CfruMugshot_Render(SysTask *task, void *param);
+#endif
 
 #endif // POKEPLATINUM_ENCOUNTER_EFFECT_CORE_H

@@ -4,6 +4,14 @@ subdir('WAVARC')
 
 # wave archives are duplicated in order to place them in the sdat private folder
 
+pl_sound_packer = [nitrosfx_exe]
+pl_sound_dependencies = []
+if get_option('cfru')
+    cry_compiler = files('../../tools/cfru/cries.py')
+    pl_sound_packer = [find_program('python3'), cry_compiler, '--build', nitrosfx_exe]
+    pl_sound_dependencies = files('../cfru_data/cries.zip')
+endif
+
 pl_sound_data_sdat = custom_target('pl_sound_data.sdat',
     build_by_default: true,
     input: [
@@ -44,8 +52,8 @@ pl_sound_data_sdat = custom_target('pl_sound_data.sdat',
         'pl_sound_data.sdat',
         'pl_sound_data.naix',
     ],
-    command: [
-        nitrosfx_exe,
+    depend_files: pl_sound_dependencies,
+    command: pl_sound_packer + [
         '@PRIVATE_DIR@', '@OUTPUT0@', '@INPUT0@', '-symb', '-naix',
     ]
 )

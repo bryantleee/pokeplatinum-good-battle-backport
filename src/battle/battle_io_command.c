@@ -1,3 +1,6 @@
+#ifdef CFRU
+#include "battle/cfru/display.h"
+#endif
 #include "battle/battle_io_command.h"
 
 #include <nitro.h>
@@ -229,6 +232,9 @@ static const BattleCommandPtr sBattleCommands[] = {
 void BattleSystem_ExecuteBattlerCommand(BattleSystem *battleSys, BattlerData *battlerData)
 {
     if (battlerData->data[0]) {
+#ifdef CFRU
+        Cfru_RenderTerrain(battleSys, FALSE);
+#endif
         battlerData->msgPending = 0;
         sBattleCommands[battlerData->data[0]](battleSys, battlerData);
     }

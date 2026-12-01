@@ -6,4 +6,11 @@
 #define MAX_SPECIES        SPECIES_BAD_EGG
 #define NATIONAL_DEX_COUNT (MAX_SPECIES - 2)
 
+#ifdef CFRU
+#include "constants/cfru_data.h"
+#define POKEDEX_ROSTER_COUNT CFRU_NATIONAL_DEX_COUNT
+#else
+#define POKEDEX_ROSTER_COUNT NATIONAL_DEX_COUNT
+#endif
+
 #endif // POKEPLATINUM_CONSTANTS_SPECIES_H

@@ -17,9 +17,40 @@
 #include "party.h"
 #include "pokemon.h"
 
+#ifdef CFRU
+#include "battle/cfru/gimmick.h"
+#include "cfru_species.h"
+
+BOOL Cfru_UseMaxPowder(Pokemon *mon, BOOL apply)
+{
+    int species = Pokemon_GetValue(mon, MON_DATA_SPECIES_OR_EGG, NULL);
+    if (!species || species == SPECIES_EGG
+        || (!mon->box.gigantamax && !Cfru_GmaxForm(species, Pokemon_GetForm(mon), FALSE))) return FALSE;
+    if (apply) mon->box.gigantamax ^= 1;
+    return TRUE;
+}
+
+static int Cfru_PartyItem(Pokemon *mon, u16 item, BOOL apply)
+{
+    if (item == ITEM_ABILITY_CAPSULE || item == ITEM_DREAM_MIST) return Cfru_UseAbilityMedicine(mon,item,apply);
+    if (item == ITEM_MAX_POWDER) return Cfru_UseMaxPowder(mon,apply);
+    if (item >= ITEM_RED_NECTAR && item <= ITEM_PURPLE_NECTAR) {
+        int form = item - ITEM_RED_NECTAR;
+        if (Pokemon_GetValue(mon, MON_DATA_SPECIES_OR_EGG, NULL) != SPECIES_ORICORIO || Pokemon_GetForm(mon) == form) return FALSE;
+        if (apply) Cfru_SetPartyForm(mon,SPECIES_ORICORIO,form);
+        return TRUE;
+    }
+    return -1;
+}
+#endif
+
 #define PP_UP_REQUIREMENT 5 // Moves with fewer max PP can't benefit from PP Ups (e.g. Sketch)
 
+#ifdef CFRU
+#define MAX_EV_VITAMIN MAX_EVS_SINGLE_STAT
+#else
 #define MAX_EV_VITAMIN 100
+#endif
 #define EV_UNCHANGED   -1
 
 #define HEAL_FULL_HP    255
@@ -138,6 +169,10 @@ u8 Pokemon_CheckItemEffects(Pokemon *mon, u16 itemId, u16 moveSlot, enum HeapID 
     // convenience macros vCheck... are defined defined at the top of this file.
     s32 vars[8];
 
+#ifdef CFRU
+    int special = Cfru_PartyItem(mon,itemId,FALSE);
+    if (special >= 0) return special;
+#endif
     ItemData *item = Item_Load(itemId, ITEM_FILE_TYPE_DATA, heapID);
 
     if (Item_Get(item, ITEM_PARAM_PARTY_USE) != TRUE) {
@@ -241,6 +276,10 @@ u8 Pokemon_ApplyItemEffects(Pokemon *mon, u16 itemId, u16 moveSlot, u16 location
     // convenience macros vApply... are defined at the top of this file.
     s32 vars[8];
 
+#ifdef CFRU
+    int special = Cfru_PartyItem(mon,itemId,TRUE);
+    if (special >= 0) return special;
+#endif
     ItemData *item = Item_Load(itemId, ITEM_FILE_TYPE_DATA, heapID);
 
     if (Item_Get(item, ITEM_PARAM_PARTY_USE) != TRUE) {

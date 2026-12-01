@@ -3067,6 +3067,12 @@ static void ov21_021DC380(UnkStruct_ov21_021D9B24 *param0, UnkStruct_ov21_021D95
         ov21_021DC4F8(param0, param1);
         break;
     case 2:
+#ifdef CFRU
+        if (gSystem.pressedKeys & PAD_BUTTON_X) {
+            ov21_021DC67C(param0, param1, FT_FAIRY);
+            break;
+        }
+#endif
         if (param3 == 0) {
             ov21_021DC57C(param0, param1);
         } else {

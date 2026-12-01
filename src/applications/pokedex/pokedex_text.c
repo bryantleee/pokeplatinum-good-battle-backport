@@ -97,8 +97,47 @@ String *PokedexText_Category(int species, int language, enum HeapID heapID)
     return LoadMessage(bankID, index, heapID);
 }
 
+#ifdef CFRU
+#include "constants/charcode.h"
+#include "cfru_field.h"
+#include "pokemon.h"
+static String *DexBaseStats(u16 species, enum HeapID heap)
+{
+    static const u16 labels[][5] = {
+        {CHAR_H, CHAR_P, CHAR_EOS}, {CHAR_A, CHAR_t, CHAR_k, CHAR_EOS},
+        {CHAR_D, CHAR_e, CHAR_f, CHAR_EOS}, {CHAR_S, CHAR_p, CHAR_d, CHAR_EOS},
+        {CHAR_S, CHAR_p, CHAR_A, CHAR_EOS}, {CHAR_S, CHAR_p, CHAR_D, CHAR_EOS}
+    };
+    /* Pair HP/Atk, Def/SpA, SpD/Speed within the entry's three text rows. */
+    static const u8 order[] = {0, 1, 2, 4, 5, 3};
+    String *text = String_Init(80, heap);
+    if (!text) return NULL;
+    SpeciesData *stats = SpeciesData_FromMonSpecies(species, heap);
+    const u8 *values = &stats->baseStats.hp;
+    for (int i = 0; i < 6; ++i) {
+        int id = order[i];
+        for (int j = 0; labels[id][j] != CHAR_EOS; ++j) String_AppendChar(text, labels[id][j]);
+        String_AppendChar(text, CHAR_SPACE);
+        int value = values[id];
+        if (value >= 100) String_AppendChar(text, (u16)(CHAR_0 + value / 100));
+        if (value >= 10) String_AppendChar(text, (u16)(CHAR_0 + (value / 10) % 10));
+        String_AppendChar(text, (u16)(CHAR_0 + value % 10));
+        if (i % 2 == 0) {
+            String_AppendChar(text, CHAR_SPACE);
+            String_AppendChar(text, CHAR_SPACE);
+            String_AppendChar(text, CHAR_SPACE);
+        } else if (i != 5) String_AppendChar(text, CHAR_CR);
+    }
+    SpeciesData_Free(stats);
+    return text;
+}
+#endif
+
 String *PokedexText_DexEntry(int species, int language, int entryOffset, enum HeapID heapID)
 {
+#ifdef CFRU
+    if (CfruField_Option(SaveData_Ptr(), CFRU_DEX_STATS)) return DexBaseStats(species,heapID);
+#endif
     int dexNum;
     int languageIndex_unguarded;
     int index;
@@ -129,7 +168,12 @@ String *PokedexText_DexEntry(int species, int language, int entryOffset, enum He
 
 static inline BOOL ValidLanguage(int species, int languageIndex)
 {
-    if ((species > NATIONAL_DEX_COUNT) && (languageIndex != NUM_LANGUAGES)) {
+#ifdef CFRU
+    if ((species > CFRU_LAST_BASE_SPECIES)
+#else
+    if ((species > NATIONAL_DEX_COUNT)
+#endif
+        && (languageIndex != NUM_LANGUAGES)) {
         return FALSE;
     }
 

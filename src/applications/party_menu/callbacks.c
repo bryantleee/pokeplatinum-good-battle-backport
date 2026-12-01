@@ -92,6 +92,11 @@ enum {
     ITEMEFFECT_RESTORE_PP,
 
     ITEMEFFECT_INVALID,
+#ifdef CFRU
+    ITEMEFFECT_CHANGE_ABILITY,
+    ITEMEFFECT_MAX_POWDER,
+    ITEMEFFECT_NECTAR,
+#endif
 };
 
 enum {
@@ -113,6 +118,17 @@ enum {
 
 static u8 NormalizeItemEffect(u16 itemID)
 {
+#ifdef CFRU
+    if (itemID == ITEM_ABILITY_CAPSULE || itemID == ITEM_DREAM_MIST) {
+        return ITEMEFFECT_CHANGE_ABILITY;
+    }
+    if (itemID == ITEM_MAX_POWDER) {
+        return ITEMEFFECT_MAX_POWDER;
+    }
+    if (itemID >= ITEM_RED_NECTAR && itemID <= ITEM_PURPLE_NECTAR) {
+        return ITEMEFFECT_NECTAR;
+    }
+#endif
     ItemData *itemData = Item_Load(itemID, 0, HEAP_ID_PARTY_MENU);
 
     if (Item_Get(itemData, ITEM_PARAM_PARTY_USE) != TRUE) {
@@ -249,6 +265,17 @@ static void BufferUsedItemMessage(PartyMenuApplication *application, u16 itemID,
     StringTemplate_SetNickname(application->template, 0, Pokemon_GetBoxPokemon(mon));
 
     switch (NormalizeItemEffect(itemID)) {
+#ifdef CFRU
+    case ITEMEFFECT_CHANGE_ABILITY:
+        FORMAT_STRING(PartyMenu_Text_CfruAbilityChanged, NULL);
+        break;
+    case ITEMEFFECT_MAX_POWDER:
+        FORMAT_STRING(mon->box.gigantamax ? PartyMenu_Text_CfruGmaxOn : PartyMenu_Text_CfruGmaxOff, NULL);
+        break;
+    case ITEMEFFECT_NECTAR:
+        FORMAT_STRING(PartyMenu_Text_CfruNectar, NULL);
+        break;
+#endif
     case ITEMEFFECT_CURE_POISON:
         FORMAT_STRING(PartyMenu_Text_MonWasCuredOfPoison, NULL);
         break;
@@ -374,6 +401,11 @@ void PartyMenu_SetItemUseCallback(PartyMenuApplication *application)
     case ITEMEFFECT_INCREASE_PP:
     case ITEMEFFECT_MAXIMIZE_PP:
     case ITEMEFFECT_RESTORE_PP:
+#ifdef CFRU
+    case ITEMEFFECT_CHANGE_ABILITY:
+    case ITEMEFFECT_MAX_POWDER:
+    case ITEMEFFECT_NECTAR:
+#endif
         application->callback = PartyMenuCB_UseItem_Basic;
         break;
 
@@ -1114,9 +1146,11 @@ static void TeachMove(PartyMenuApplication *application, Pokemon *mon, u32 moveS
     Pokemon_SetValue(mon, MON_DATA_MOVE1_PP + moveSlot, &tempVar);
 
     if (application->partyMenu->usedItemID != ITEM_NONE) {
+#ifndef CFRU
         if (Item_IsHMMove(application->partyMenu->learnedMove) == FALSE) {
             Bag_TryRemoveItem(application->partyMenu->bag, application->partyMenu->usedItemID, 1, HEAP_ID_PARTY_MENU);
         }
+#endif
 
         Pokemon_UpdateFriendship(mon, FRIENDSHIP_EVENT_LEARN_TMHM, (u16)GetCurrentMapLabel(application));
     }

@@ -7,6 +7,10 @@
 
 #include "savedata/save_table.h"
 
+#ifdef CFRU
+#include "cfru_storage.h"
+#endif
+
 #include "heap.h"
 #include "inlines.h"
 #include "math_util.h"
@@ -449,6 +453,14 @@ static int SaveData_LoadCheck(SaveData *saveData)
     if (SaveData_CardLoad(PRIMARY_SECTOR_START * SAVE_SECTOR_SIZE, primaryBuffer, SAVE_SECTOR_SIZE * SAVE_PAGE_MAX)) {
         SaveBlockFooter_CheckInfo(&normalInfo[SECTOR_ID_PRIMARY], saveData, (u32)primaryBuffer, SAVE_BLOCK_ID_NORMAL);
         SaveBlockFooter_CheckInfo(&boxInfo[SECTOR_ID_PRIMARY], saveData, (u32)primaryBuffer, SAVE_BLOCK_ID_BOXES);
+#ifdef CFRU
+        if (normalInfo[SECTOR_ID_PRIMARY].valid) {
+            normalInfo[SECTOR_ID_PRIMARY].valid = CfruBag_Read(saveData, primaryBuffer, SECTOR_ID_PRIMARY, SaveBlockFooter_Ptr(saveData, (u32)primaryBuffer, SAVE_BLOCK_ID_NORMAL), FALSE);
+        }
+        if (boxInfo[SECTOR_ID_PRIMARY].valid) {
+            boxInfo[SECTOR_ID_PRIMARY].valid = CfruStorage_Read(saveData, primaryBuffer, SECTOR_ID_PRIMARY, SaveBlockFooter_Ptr(saveData, (u32)primaryBuffer, SAVE_BLOCK_ID_BOXES), FALSE);
+        }
+#endif
     } else {
         SaveData_CheckInfoInit(&normalInfo[SECTOR_ID_PRIMARY]);
         SaveData_CheckInfoInit(&boxInfo[SECTOR_ID_PRIMARY]);
@@ -457,6 +469,14 @@ static int SaveData_LoadCheck(SaveData *saveData)
     if (SaveData_CardLoad(BACKUP_SECTOR_START * SAVE_SECTOR_SIZE, backupBuffer, SAVE_SECTOR_SIZE * SAVE_PAGE_MAX)) {
         SaveBlockFooter_CheckInfo(&normalInfo[SECTOR_ID_BACKUP], saveData, (u32)backupBuffer, SAVE_BLOCK_ID_NORMAL);
         SaveBlockFooter_CheckInfo(&boxInfo[SECTOR_ID_BACKUP], saveData, (u32)backupBuffer, SAVE_BLOCK_ID_BOXES);
+#ifdef CFRU
+        if (normalInfo[SECTOR_ID_BACKUP].valid) {
+            normalInfo[SECTOR_ID_BACKUP].valid = CfruBag_Read(saveData, backupBuffer, SECTOR_ID_BACKUP, SaveBlockFooter_Ptr(saveData, (u32)backupBuffer, SAVE_BLOCK_ID_NORMAL), FALSE);
+        }
+        if (boxInfo[SECTOR_ID_BACKUP].valid) {
+            boxInfo[SECTOR_ID_BACKUP].valid = CfruStorage_Read(saveData, backupBuffer, SECTOR_ID_BACKUP, SaveBlockFooter_Ptr(saveData, (u32)backupBuffer, SAVE_BLOCK_ID_BOXES), FALSE);
+        }
+#endif
     } else {
         SaveData_CheckInfoInit(&normalInfo[SECTOR_ID_BACKUP]);
         SaveData_CheckInfoInit(&boxInfo[SECTOR_ID_BACKUP]);
@@ -592,6 +612,14 @@ static BOOL SaveDataState_Load(SaveData *saveData)
         }
     }
 
+#ifdef CFRU
+    if (!CfruStorage_Read(saveData, saveData->body.data, saveData->blockOffsets[SAVE_BLOCK_ID_BOXES], SaveBlockFooter_Ptr(saveData, (u32)saveData->body.data, SAVE_BLOCK_ID_BOXES), TRUE)) {
+        return FALSE;
+    }
+    if (!CfruBag_Read(saveData, saveData->body.data, saveData->blockOffsets[SAVE_BLOCK_ID_NORMAL], SaveBlockFooter_Ptr(saveData, (u32)saveData->body.data, SAVE_BLOCK_ID_NORMAL), TRUE)) {
+        return FALSE;
+    }
+#endif
     for (i = 0; i < SAVE_TABLE_ENTRY_MAX; i++) {
         saveData->pageInfo[i].checksum = CalcCRC16Checksum(SaveData_SaveTable(saveData, i), saveData->pageInfo[i].size);
     }
@@ -671,6 +699,14 @@ static int SaveDataState_Main(SaveData *saveData, SaveDataState *state)
 
     switch (state->mainSequence) {
     case 0:
+#ifdef CFRU
+        if (state->currentBlock == SAVE_BLOCK_ID_NORMAL && !CfruBag_Write(saveData, !saveData->blockOffsets[SAVE_BLOCK_ID_NORMAL])) {
+            return SAVE_RESULT_CORRUPT;
+        }
+        if (state->currentBlock == SAVE_BLOCK_ID_BOXES && !CfruStorage_Write(saveData, !saveData->blockOffsets[SAVE_BLOCK_ID_BOXES])) {
+            return SAVE_RESULT_CORRUPT;
+        }
+#endif
         state->lockID = SaveDataState_InitBlock(saveData, state->currentBlock, !saveData->blockOffsets[state->currentBlock]);
         state->locked = TRUE;
         state->mainSequence++;

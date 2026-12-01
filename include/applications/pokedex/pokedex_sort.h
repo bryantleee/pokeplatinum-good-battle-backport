@@ -53,6 +53,9 @@ enum FilterType {
     FT_ICE,
     FT_DRAGON,
     FT_DARK,
+#ifdef CFRU
+    FT_FAIRY,
+#endif
     MAX_FILTER_TYPE
 };
 

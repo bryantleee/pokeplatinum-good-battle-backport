@@ -1,3 +1,6 @@
+#ifdef CFRU
+#include "battle/cfru/engine.h"
+#endif
 #include "hall_of_fame_entries.h"
 
 #include <nitro.h>
@@ -57,6 +60,11 @@ void HallOfFame_AddEntry(HallOfFame *hallOfFame, const Party *party, const RTCDa
             hallOfFameEntry->pokemon[pokemonIndex].moves[1] = Pokemon_GetValue(mon, MON_DATA_MOVE2, NULL);
             hallOfFameEntry->pokemon[pokemonIndex].moves[2] = Pokemon_GetValue(mon, MON_DATA_MOVE3, NULL);
             hallOfFameEntry->pokemon[pokemonIndex].moves[3] = Pokemon_GetValue(mon, MON_DATA_MOVE4, NULL);
+#ifdef CFRU
+            const CfruMegaForm *display = Cfru_MegaFormForStone(hallOfFameEntry->pokemon[pokemonIndex].species,
+                Pokemon_GetValue(mon, MON_DATA_HELD_ITEM, NULL), hallOfFameEntry->pokemon[pokemonIndex].moves);
+            if (display) hallOfFameEntry->pokemon[pokemonIndex].form = display->form;
+#endif
 
             if (string) {
                 Pokemon_GetValue(mon, MON_DATA_NICKNAME_STRING, string);

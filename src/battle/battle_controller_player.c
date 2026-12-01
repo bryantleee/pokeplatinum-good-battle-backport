@@ -1,3 +1,4 @@
+#include "battle/cfru/battle.h"
 #include "battle/battle_controller_player.h"
 
 #include "nitro/types.h"
@@ -185,7 +186,12 @@ void *BattleContext_New(BattleSystem *battleSys)
     BattleContext_InitCounters(battleSys, battleContext);
     BattleControllerPlayer_InitAI(battleSys, battleContext);
 
+#ifdef CFRU
+    battleContext->aiContext.moveTable = battleContext->cfruMoves;
+    MoveTable_Load(battleContext->cfruMoves);
+#else
     MoveTable_Load(&battleContext->aiContext.moveTable);
+#endif
     battleContext->aiContext.itemTable = ItemTable_Load(HEAP_ID_BATTLE);
 
     return battleContext;
@@ -193,6 +199,13 @@ void *BattleContext_New(BattleSystem *battleSys)
 
 BOOL BattleContext_Main(BattleSystem *battleSys, BattleContext *battleCtx)
 {
+#ifdef CFRU
+    Cfru_UpdateAbilityPopup(battleSys, battleCtx);
+#endif
+
+#ifdef CFRU
+    Cfru_UpdateGas(battleSys,battleCtx);
+#endif
     if (battleCtx->battleEndFlag == FALSE
         && BattleSystem_GetResultMask(battleSys)
         && (BattleSystem_GetResultMask(battleSys) & BATTLE_RESULT_TRY_FLEE_WAIT) == FALSE) {
@@ -253,6 +266,9 @@ static void BattleControllerPlayer_TrainerMessage(BattleSystem *battleSys, Battl
 
 static void BattleControllerPlayer_ShowBattleMon(BattleSystem *battleSys, BattleContext *battleCtx)
 {
+#ifdef CFRU
+    if (Cfru_FrontierWelcome(battleSys, (u8 *)battleCtx)) return;
+#endif
     int nextSeq = BattleSystem_TriggerEffectOnSwitch(battleSys, battleCtx);
 
     if (nextSeq) {
@@ -317,7 +333,11 @@ static void BattleControllerPlayer_CommandSelectionInput(BattleSystem *battleSys
     BattleMessage msg;
 
     for (int i = 0; i < maxBattlers; i++) {
+#ifdef CFRU
+        switch (Cfru_MegaSelection((u8 *)battleCtx,i,battleSys)) {
+#else
         switch (battleCtx->curCommandState[i]) {
+#endif
         case COMMAND_SELECTION_INIT:
             // No need to reinitialize if the same controller acts for both battlers on a side.
             if ((battleType & BATTLE_TYPE_DOUBLES)
@@ -704,8 +724,19 @@ static void BattleControllerPlayer_CommandSelectionInput(BattleSystem *battleSys
     }
 }
 
+#ifdef CFRU
 static void BattleControllerPlayer_CalcTurnOrder(BattleSystem *battleSys, BattleContext *battleCtx)
 {
+    Cfru_CalcExecutionOrder(battleSys, (u8 *)battleCtx);
+}
+void Cfru_CalcNativeOrder(void *system, void *ctx)
+{
+    BattleSystem *battleSys = system;
+    BattleContext *battleCtx = ctx;
+#else
+static void BattleControllerPlayer_CalcTurnOrder(BattleSystem *battleSys, BattleContext *battleCtx)
+{
+#endif
     int battler, i, j; // Must declare these here to match.
 
     int maxBattlers = BattleSystem_GetMaxBattlers(battleSys);
@@ -1464,7 +1495,11 @@ static void BattleControllerPlayer_CheckMonConditions(BattleSystem *battleSys, B
                 battleCtx->battleMons[battler].statusVolatile -= (1 << VOLATILE_CONDITION_BIND_SHIFT);
 
                 if (battleCtx->battleMons[battler].statusVolatile & VOLATILE_CONDITION_BIND) {
+#ifdef CFRU
+                    battleCtx->hpCalcTemp = Cfru_BindingLoss(battleCtx, battler);
+#else
                     battleCtx->hpCalcTemp = BattleSystem_Divide(battleCtx->battleMons[battler].maxHP * -1, 16);
+#endif
                     LOAD_SUBSEQ(subscript_bind_effect);
                 } else {
                     LOAD_SUBSEQ(subscript_bind_end);
@@ -1717,6 +1752,14 @@ static void BattleControllerPlayer_CheckMonConditions(BattleSystem *battleSys, B
             break;
 
         case MON_COND_CHECK_END:
+#ifdef CFRU
+            int residual = Cfru_ResidualMoveScript(battleCtx,battler);
+            if (residual) {
+                battleCtx->msgBattlerTemp = battler;
+                PrepareSubroutineSequence(battleCtx,Cfru_Subscript(residual));
+                state = STATE_BREAK_OUT;
+            }
+#endif
             battleCtx->monConditionCheckState = MON_COND_CHECK_START;
             battleCtx->monConditionCheckTemp++;
             break;
@@ -1838,11 +1881,30 @@ static void BattleControllerPlayer_CheckSideConditions(BattleSystem *battleSys, 
 
     battleCtx->sideConditionCheckState = SIDE_COND_CHECK_START;
     battleCtx->sideConditionCheckTemp = 0;
+#ifdef CFRU
+    if (Cfru_TickTerrain(battleCtx)) {
+        LOAD_SUBSEQ(Cfru_Subscript(311));
+        battleCtx->commandNext = BATTLE_CONTROL_TURN_END;
+        battleCtx->command = BATTLE_CONTROL_EXEC_SCRIPT;
+        return;
+    }
+#endif
     battleCtx->command = BATTLE_CONTROL_TURN_END;
 }
 
+#ifdef CFRU
 static void BattleControllerPlayer_TurnEnd(BattleSystem *battleSys, BattleContext *battleCtx)
 {
+    Cfru_GimmickTurnEnd(battleSys, (u8 *)battleCtx);
+}
+void Cfru_FinishNativeTurn(void *system, void *ctx)
+{
+    BattleSystem *battleSys = system;
+    BattleContext *battleCtx = ctx;
+#else
+static void BattleControllerPlayer_TurnEnd(BattleSystem *battleSys, BattleContext *battleCtx)
+{
+#endif
     if (BattleControllerPlayer_AnyExpPayout(battleCtx, battleCtx->command, battleCtx->command) == TRUE
         || BattleControllerPlayer_CheckBattleOver(battleSys, battleCtx) == TRUE
         || BattleControllerPlayer_ReplaceFainted(battleSys, battleCtx) == TRUE) {
@@ -1895,7 +1957,11 @@ static void BattleControllerPlayer_FightCommand(BattleSystem *battleSys, BattleC
         battleCtx->moveTemp = ATTACKING_MON.moves[battleCtx->moveSlot[battleCtx->attacker]];
     }
 
+#ifdef CFRU
+    battleCtx->moveCur = Cfru_ConvertMove((u8 *)battleCtx,battleCtx->attacker,battleCtx->moveTemp);
+#else
     battleCtx->moveCur = battleCtx->moveTemp;
+#endif
     battleCtx->command = BATTLE_CONTROL_BEFORE_MOVE;
     battleCtx->defender = BattleSystem_Defender(battleSys, battleCtx, battleCtx->attacker, battleCtx->moveTemp, randomizeTarget, 0);
 
@@ -1955,6 +2021,12 @@ static void BattleControllerPlayer_ItemCommand(BattleSystem *battleSys, BattleCo
             break;
 
         case ITEM_BATTLE_CATEGORY_POKE_BALLS:
+#ifdef CFRU
+            if (Cfru_RaidCatchBlocked(battleCtx)) {
+                nextSeq = Cfru_Subscript(303);
+                break;
+            }
+#endif
             nextSeq = subscript_throw_pokeball;
             if ((BattleSystem_GetBattleType(battleSys) & BATTLE_TYPE_TRAINER) == FALSE
                 && (BattleSystem_GetBattleType(battleSys) & BATTLE_TYPE_CATCH_TUTORIAL) == FALSE) {
@@ -2182,7 +2254,11 @@ static int BattleControllerPlayer_CheckObedience(BattleSystem *battleSys, Battle
 
         ATTACKER_MOVE_SLOT = rand2;
         battleCtx->moveTemp = ATTACKING_MON.moves[ATTACKER_MOVE_SLOT];
-        battleCtx->moveCur = battleCtx->moveTemp;
+    #ifdef CFRU
+    battleCtx->moveCur = Cfru_ConvertMove((u8 *)battleCtx,battleCtx->attacker,battleCtx->moveTemp);
+#else
+    battleCtx->moveCur = battleCtx->moveTemp;
+#endif
         battleCtx->defender = BattleSystem_Defender(battleSys, battleCtx, battleCtx->attacker, battleCtx->moveTemp, TRUE, 0);
 
         if (battleCtx->defender == BATTLER_NONE) {
@@ -2478,7 +2554,11 @@ static BOOL BattleControllerPlayer_CheckStatusDisruption(BattleSystem *battleSys
         case CHECK_STATUS_STATE_FREEZE:
             if (ATTACKING_MON.status & MON_CONDITION_FREEZE) {
                 if (BattleSystem_RandNext(battleSys) % 5 != 0) {
+#ifdef CFRU
+                    if (!Cfru_MoveThaws(battleCtx, FALSE) && moveEffect != BATTLE_EFFECT_THAW_AND_BURN_HIT
+#else
                     if (moveEffect != BATTLE_EFFECT_THAW_AND_BURN_HIT
+#endif
                         && moveEffect != BATTLE_EFFECT_RECOIL_BURN_HIT) {
                         LOAD_SUBSEQ(subscript_frozen);
                         battleCtx->command = BATTLE_CONTROL_EXEC_SCRIPT;
@@ -2727,7 +2807,11 @@ static BOOL BattleControllerPlayer_CheckStatusDisruption(BattleSystem *battleSys
 
         case CHECK_STATUS_STATE_SELF_THAW:
             if ((ATTACKING_MON.status & MON_CONDITION_FREEZE)
+#ifdef CFRU
+                && (Cfru_MoveThaws(battleCtx, FALSE) || moveEffect == BATTLE_EFFECT_THAW_AND_BURN_HIT || moveEffect == BATTLE_EFFECT_RECOIL_BURN_HIT)) {
+#else
                 && (moveEffect == BATTLE_EFFECT_THAW_AND_BURN_HIT || moveEffect == BATTLE_EFFECT_RECOIL_BURN_HIT)) {
+#endif
                 LOAD_SUBSEQ(subscript_defrosted_by_move);
                 battleCtx->commandNext = battleCtx->command;
                 battleCtx->command = BATTLE_CONTROL_EXEC_SCRIPT;
@@ -2889,6 +2973,10 @@ static int BattleControllerPlayer_CheckMoveHitAccuracy(BattleSystem *battleSys, 
         evaStages = 0;
     }
 
+#ifdef CFRU
+    if (Cfru_IgnoreAccuracy(battleCtx, defender, move)) return 0;
+    if (Cfru_IgnoreEvasion(move)) evaStages = 0;
+#endif
     s8 sumStages = 6 + evaStages + accStages;
     if (sumStages < 0) {
         sumStages = 0;
@@ -2898,6 +2986,9 @@ static int BattleControllerPlayer_CheckMoveHitAccuracy(BattleSystem *battleSys, 
     }
 
     u16 hitRate = MOVE_DATA(move).accuracy;
+#ifdef CFRU
+    hitRate = Cfru_WonderSkin(battleCtx, attacker, defender, hitRate, move);
+#endif
     if (hitRate == 0) {
         return 0;
     }
@@ -2919,6 +3010,9 @@ static int BattleControllerPlayer_CheckMoveHitAccuracy(BattleSystem *battleSys, 
     hitRate *= HitRateByStage[sumStages].numerator;
     hitRate /= HitRateByStage[sumStages].denominator;
 
+#ifdef CFRU
+    hitRate = Cfru_VictoryStar(battleCtx, attacker, hitRate);
+#endif
     if (Battler_Ability(battleCtx, attacker) == ABILITY_COMPOUND_EYES) {
         hitRate = hitRate * 130 / 100;
     }
@@ -3004,7 +3098,19 @@ static int BattleControllerPlayer_CheckMoveHitOverrides(BattleSystem *battleSys,
         return 0;
     }
 
+#ifdef CFRU
+    int shield = Cfru_ShieldRule(battleCtx, attacker, defender, move);
+    if (shield == 1) {
+        Battler_UnlockMoveChoice(battleSys, battleCtx, attacker);
+        battleCtx->moveStatusFlags |= MOVE_STATUS_PROTECTED;
+        return 0;
+    }
+#endif
+#ifdef CFRU
+    if (shield != 2 && battleCtx->turnFlags[defender].protecting
+#else
     if (battleCtx->turnFlags[defender].protecting
+#endif
         && (MOVE_DATA(move).flags & MOVE_FLAG_CAN_PROTECT)
         && (move != MOVE_CURSE || Move_IsGhostCurse(battleCtx, move, attacker) == TRUE) // Ghost-Curse can be Protected
         && (Move_IsMultiTurn(battleCtx, move) == FALSE || (battleCtx->battleStatusMask & SYSCTL_LAST_OF_MULTI_TURN))) {
@@ -3033,7 +3139,11 @@ static int BattleControllerPlayer_CheckMoveHitOverrides(BattleSystem *battleSys,
 
     if ((battleCtx->moveStatusFlags & MOVE_STATUS_BYPASSED_ACCURACY) == FALSE
         && CURRENT_MOVE_DATA.range != RANGE_OPPONENT_SIDE
+#ifdef CFRU
+        && (((battleCtx->battleStatusMask & SYSCTL_HIT_DURING_FLY) == FALSE && (battleCtx->battleMons[defender].moveEffectsMask & MOVE_EFFECT_AIRBORNE) && !Cfru_CanHitAirborne(battleCtx, attacker, defender, move))
+#else
         && (((battleCtx->battleStatusMask & SYSCTL_HIT_DURING_FLY) == FALSE && (battleCtx->battleMons[defender].moveEffectsMask & MOVE_EFFECT_AIRBORNE))
+#endif
             || ((battleCtx->battleStatusMask & SYSCTL_HIT_DURING_SHADOW_FORCE) == FALSE && (battleCtx->battleMons[defender].moveEffectsMask & MOVE_EFFECT_SHADOW_FORCE))
             || ((battleCtx->battleStatusMask & SYSCTL_HIT_DURING_DIG) == FALSE && (battleCtx->battleMons[defender].moveEffectsMask & MOVE_EFFECT_UNDERGROUND))
             || ((battleCtx->battleStatusMask & SYSCTL_HIT_DURING_DIVE) == FALSE && (battleCtx->battleMons[defender].moveEffectsMask & MOVE_EFFECT_UNDERWATER)))) {
@@ -3066,7 +3176,11 @@ static BOOL BattleControllerPlayer_MoveStolen(BattleSystem *battleSys, BattleCon
     }
 
     if ((battleCtx->moveStatusFlags & MOVE_STATUS_NO_EFFECTS) == FALSE
+#ifdef CFRU
+        && (DEFENDER_TURN_FLAGS.magicCoat || Cfru_TryMagicBounce(battleCtx))
+#else
         && DEFENDER_TURN_FLAGS.magicCoat
+#endif
         && (CURRENT_MOVE_DATA.flags & MOVE_FLAG_CAN_MAGIC_COAT)) {
         DEFENDER_TURN_FLAGS.magicCoat = FALSE;
 
@@ -3202,6 +3316,15 @@ static void BattleControllerPlayer_BeforeMove(BattleSystem *battleSys, BattleCon
         battleCtx->beforeMoveCheckState++;
 
     case BEFORE_MOVE_STATE_REDIRECT_TARGET:
+#ifdef CFRU
+        int typeScript = Cfru_ChangeMoveUserType(battleCtx);
+        if (typeScript) {
+            LOAD_SUBSEQ(Cfru_Subscript(typeScript));
+            battleCtx->commandNext = battleCtx->command;
+            battleCtx->command = BATTLE_CONTROL_EXEC_SCRIPT;
+            return;
+        }
+#endif
         BattleSystem_CheckRedirectionAbilities(battleSys, battleCtx, battleCtx->attacker, battleCtx->moveCur);
         battleCtx->beforeMoveCheckState = BEFORE_MOVE_START;
     }
@@ -3344,6 +3467,21 @@ static void BattleControllerPlayer_UpdateHP(BattleSystem *battleSys, BattleConte
         battleCtx->damage = DEFENDING_MON.maxHP * -1;
     }
 
+#ifdef CFRU
+    if (Cfru_BeginGemHit(battleCtx)) {
+        LOAD_SUBSEQ(Cfru_Subscript(370));
+        battleCtx->commandNext = battleCtx->command;
+        battleCtx->command = BATTLE_CONTROL_EXEC_SCRIPT;
+        return;
+    }
+    Cfru_RaidDamage((u8 *)battleCtx);
+    if (Cfru_DamageScript(battleSys, battleCtx) == 346) {
+        LOAD_SUBSEQ(Cfru_Subscript(346));
+        battleCtx->commandNext = BATTLE_CONTROL_AFTER_MOVE_MESSAGE;
+        battleCtx->command = BATTLE_CONTROL_EXEC_SCRIPT;
+        return;
+    }
+#endif
     if (battleCtx->damage) {
         int itemEffect = Battler_HeldItemEffect(battleCtx, battleCtx->defender);
         int itemPower = Battler_HeldItemPower(battleCtx, battleCtx->defender, 0);
@@ -3356,7 +3494,12 @@ static void BattleControllerPlayer_UpdateHP(BattleSystem *battleSys, BattleConte
 
         battleCtx->lastHitByBattler[battleCtx->defender] = battleCtx->attacker;
 
+#ifdef CFRU
+        if ((DEFENDING_MON.statusVolatile & VOLATILE_CONDITION_SUBSTITUTE) && battleCtx->damage < 0
+            && !Cfru_BypassesSubstitute(battleCtx, battleCtx->defender)) {
+#else
         if ((DEFENDING_MON.statusVolatile & VOLATILE_CONDITION_SUBSTITUTE) && battleCtx->damage < 0) {
+#endif
             if (DEFENDING_MON.moveEffectsData.substituteHP + battleCtx->damage <= 0) {
                 ATTACKER_SELF_TURN_FLAGS.shellBellDamageDealt += DEFENDING_MON.moveEffectsData.substituteHP * -1;
                 DEFENDING_MON.statusVolatile &= ~VOLATILE_CONDITION_SUBSTITUTE;
@@ -3384,6 +3527,9 @@ static void BattleControllerPlayer_UpdateHP(BattleSystem *battleSys, BattleConte
         }
 
         if (DEFENDER_TURN_FLAGS.enduring == 0) {
+#ifdef CFRU
+            Cfru_TrySturdy(battleCtx);
+#endif
             if (itemEffect == HOLD_EFFECT_MAYBE_ENDURE && (BattleSystem_RandNext(battleSys) % 100) < itemPower) {
                 DEFENDER_SELF_TURN_FLAGS.focusItemActivated = TRUE;
             }
@@ -3424,6 +3570,9 @@ static void BattleControllerPlayer_UpdateHP(BattleSystem *battleSys, BattleConte
             DEFENDER_SELF_TURN_FLAGS.specialDamageLastAttacker = battleCtx->attacker;
         }
 
+#ifdef CFRU
+        Cfru_GimmickOnDamage((u8 *)battleCtx);
+#endif
         if (DEFENDING_MON.curHP + battleCtx->damage <= 0) {
             ATTACKER_SELF_TURN_FLAGS.shellBellDamageDealt += DEFENDING_MON.curHP * -1;
         } else {
@@ -3435,7 +3584,11 @@ static void BattleControllerPlayer_UpdateHP(BattleSystem *battleSys, BattleConte
         battleCtx->msgBattlerTemp = battleCtx->defender;
         battleCtx->hpCalcTemp = battleCtx->damage;
 
+#ifdef CFRU
+        LOAD_SUBSEQ(Cfru_Subscript(Cfru_DamageNotice(battleCtx)));
+#else
         LOAD_SUBSEQ(subscript_update_hp);
+#endif
         battleCtx->command = BATTLE_CONTROL_EXEC_SCRIPT;
         battleCtx->commandNext = BATTLE_CONTROL_AFTER_MOVE_MESSAGE;
         battleCtx->battleStatusMask |= SYSCTL_MOVE_HIT;
@@ -3600,6 +3753,9 @@ static void BattleControllerPlayer_AfterMoveMessage(BattleSystem *battleSys, Bat
         break;
     }
 
+#ifdef CFRU
+    if (Cfru_PoisonTouch(battleCtx)) return;
+#endif
     battleCtx->afterMoveMessageState = AFTER_MOVE_MESSAGE_START;
     battleCtx->command = BATTLE_CONTROL_AFTER_MOVE_EFFECT;
 }
@@ -3682,6 +3838,9 @@ static void BattleControllerPlayer_AfterMoveEffects(BattleSystem *battleSys, Bat
         battleCtx->afterMoveEffectState++;
 
     case AFTER_MOVE_EFFECT_ATTACKER_ITEM:
+#ifdef CFRU
+        Cfru_RecordMoveItem(battleCtx);
+#endif
         battleCtx->afterMoveEffectState++;
 
         if (BattleSystem_TriggerHeldItem(battleSys, battleCtx, battleCtx->attacker) == TRUE) {
@@ -3717,7 +3876,11 @@ static void BattleControllerPlayer_AfterMoveEffects(BattleSystem *battleSys, Bat
             && battleCtx->defender != battleCtx->attacker
             && (DEFENDER_SELF_TURN_FLAGS.physicalDamageTaken || DEFENDER_SELF_TURN_FLAGS.specialDamageTaken)
             && DEFENDING_MON.curHP
+#ifdef CFRU
+            && (moveType == TYPE_FIRE || Cfru_MoveThaws(battleCtx, TRUE))) {
+#else
             && moveType == TYPE_FIRE) {
+#endif
             battleCtx->msgBattlerTemp = battleCtx->defender;
 
             LOAD_SUBSEQ(subscript_thaw_out);
@@ -3776,8 +3939,16 @@ static void BattleControllerPlayer_LeftoverState32(BattleSystem *battleSys, Batt
 
 static void BattleControllerPlayer_LoopMultiHit(BattleSystem *battleSys, BattleContext *battleCtx)
 {
+#ifdef CFRU
+    Cfru_ParentalBond(battleCtx);
+    BOOL hasSecondDart = Cfru_SecondDart(battleSys, (u8 *)battleCtx);
+#endif
     if (battleCtx->multiHitNumHits) {
+#ifdef CFRU
+        if ((hasSecondDart || battleCtx->faintedMon == BATTLER_NONE)
+#else
         if (battleCtx->faintedMon == BATTLER_NONE
+#endif
             && (ATTACKING_MON.status & MON_CONDITION_SLEEP) == FALSE // e.g., Effect Spore
             && (battleCtx->moveStatusFlags & MOVE_STATUS_MULTI_HIT_DISRUPTED) == FALSE) {
             if (--battleCtx->multiHitCounter) {
@@ -3916,7 +4087,16 @@ static void BattleControllerPlayer_LeftoverState37(BattleSystem *battleSys, Batt
 
 static void BattleControllerPlayer_UpdateMoveBuffers(BattleSystem *battleSys, BattleContext *battleCtx)
 {
+#ifdef CFRU
+    if (Cfru_Magician(battleSys, (u8 *)battleCtx)) return;
+    if (Cfru_IsCopiedDance((u8 *)battleCtx)) goto nextDance;
+    Cfru_RecordMoveResult(battleCtx);
+#endif
+#ifdef CFRU
+    u8 itemEffect = Cfru_ChoiceEffect(battleCtx, battleCtx->attacker);
+#else
     u8 itemEffect = Battler_HeldItemEffect(battleCtx, battleCtx->attacker);
+#endif
 
     if ((battleCtx->battleStatusMask & SYSCTL_FIRST_OF_MULTI_TURN)
         || (battleCtx->battleStatusMask2 & SYSCTL_ATTACK_MESSAGE_SHOWN)) {
@@ -3956,6 +4136,11 @@ static void BattleControllerPlayer_UpdateMoveBuffers(BattleSystem *battleSys, Ba
     BattleControllerPlayer_UpdateFlagsWhenHit(battleSys, battleCtx);
     BattleSystem_VerifyMetronomeCount(battleSys, battleCtx);
 
+#ifdef CFRU
+nextDance:
+    if (Cfru_TryDancer(battleSys, (u8 *)battleCtx)) return;
+    Cfru_FinishInstruct(battleCtx);
+#endif
     battleCtx->command = BATTLE_CONTROL_MOVE_END;
 }
 
@@ -4408,6 +4593,9 @@ static void BattleControllerPlayer_ClearFlags(BattleSystem *battleSys, BattleCon
  */
 static BOOL BattleControllerPlayer_AnyFainted(BattleContext *battleCtx, int nextCmd, int nextCmdNoFainted, BOOL onlyFaint)
 {
+#ifdef CFRU
+    if (Cfru_ShowDevolution((u8 *)battleCtx, nextCmd)) return TRUE;
+#endif
     int i = 0;
     int battlerBit = FlagIndex(battleCtx->monSpeedOrder[i]) << SYSCTL_MON_FAINTED_SHIFT;
     if (battleCtx->battleStatusMask & SYSCTL_MON_FAINTED) {
@@ -4629,6 +4817,9 @@ static BOOL BattleControllerPlayer_RageBuilding(BattleSystem *battleSys, BattleC
  */
 static BOOL BattleControllerPlayer_CheckExtraFlinch(BattleSystem *battleSys, BattleContext *battleCtx)
 {
+#ifdef CFRU
+    if (Cfru_SheerForce(battleCtx)) return FALSE;
+#endif
     BOOL result = FALSE;
     int itemEffect = Battler_HeldItemEffect(battleCtx, battleCtx->attacker);
     int itemPower = Battler_HeldItemPower(battleCtx, battleCtx->attacker, 0);
@@ -4756,7 +4947,11 @@ static BOOL BattleControllerPlayer_TriggerAfterMoveHitEffects(BattleSystem *batt
             break;
 
         case AFTER_MOVE_HIT_STATE_LIFE_ORB:
+#ifdef CFRU
+            if (!Cfru_SheerForce(battleCtx) && itemEffect == HOLD_EFFECT_HP_DRAIN_ON_ATK
+#else
             if (itemEffect == HOLD_EFFECT_HP_DRAIN_ON_ATK
+#endif
                 && Battler_Ability(battleCtx, battleCtx->attacker) != ABILITY_MAGIC_GUARD
                 && (battleCtx->battleStatusMask2 & SYSCTL_UTURN_ACTIVE) == FALSE
                 && (battleCtx->battleStatusMask & SYSCTL_MOVE_HIT)

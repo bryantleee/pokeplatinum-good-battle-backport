@@ -151,6 +151,15 @@ trainer_back_scan_png += files('dp_rival' / 'back_scan.png')
 # Stash the listing of trainer classes in an environment so that other processes can make
 # use of it.
 trainer_class_env = environment()
+if get_option('cfru')
+    trainer_class_env.set('CFRU_TRAINER_BACKS', '1')
+    foreach trainer : ['cfru_brendan', 'cfru_may']
+        trainer_back_png += files(trainer / 'back.png')
+        trainer_back_cell_json += files(trainer / 'back_cell.json')
+        trainer_back_anim_json += files(trainer / 'back_anim.json')
+        trainer_back_scan_png += files(trainer / 'back_scan.png')
+    endforeach
+endif
 trainer_class_env.append('TRAINER_CLASSES', trainer_class_dirnames, separator: ';')
 trainer_class_env.append('PYTHONPATH', meson.project_build_root()) # For python scripts
 
@@ -358,6 +367,17 @@ trainer_encounter_NCLR = nclr_gen.process(trainer_encounter_pal,
 trainer_encounter_paste = copy_gen.process(trainer_encounter_copy,
     preserve_path_from: trainer_classes_root,)
 
+field_encounter_packer = [nitroarc_exe]
+field_encounter_depends = []
+if get_option('cfru')
+    portrait_compiler = files('../../../tools/cfru/mugshots.py')
+    field_encounter_packer = [find_program('python3'), portrait_compiler, '--create', nitroarc_exe]
+    field_encounter_depends += files('../../../res/cfru_data/archive.py', '../../../generated/trainer_classes.txt')
+    foreach trainer : trainer_class_dirnames
+        field_encounter_depends += files(trainer / 'front_scan.png')
+    endforeach
+endif
+
 field_encounteffect_narc = custom_target('field_encounteffect.narc',
     output: [
         'field_encounteffect.narc',
@@ -375,8 +395,8 @@ field_encounteffect_narc = custom_target('field_encounteffect.narc',
         frontier_vs_NCGR,
         frontier_vs_anim_NANR,
     ],
-    command: [
-        nitroarc_exe,
+    depend_files: field_encounter_depends,
+    command: field_encounter_packer + [
         '--create',
         '--index',
         '--files-from', files('field_encounteffect.order'),

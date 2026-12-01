@@ -1,5 +1,9 @@
 #include "scrcmd_trainer.h"
 
+#ifdef CFRU
+#include "cfru_field_graphics.h"
+#endif
+
 #include <nitro.h>
 
 #include "constants/heap.h"
@@ -131,9 +135,13 @@ BOOL ScrCmd_StartTrainerBattle(ScriptContext *ctx)
     u16 enemyTrainer2 = ScriptContext_GetVar(ctx);
     u16 partnerTrainer = TRAINER_NONE;
 
+#ifdef CFRU
+    partnerTrainer = CfruVisual_TravelTrainer(fieldSystem);
+#else
     if (SystemFlag_CheckHasPartner(SaveData_GetVarsFlags(ctx->fieldSystem->saveData)) == TRUE) {
         partnerTrainer = SystemVars_GetPartnerTrainerID(SaveData_GetVarsFlags(fieldSystem->saveData));
     }
+#endif
 
     Encounter_NewVsTrainer(ctx->task,
         enemyTrainer1,

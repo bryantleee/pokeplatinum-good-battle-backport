@@ -1,3 +1,7 @@
+#ifdef CFRU
+#include "cfru_species.h"
+#endif
+#include "battle/cfru/battle.h"
 #include "battle/battle_script.h"
 
 #include <nitro.h>
@@ -345,6 +349,9 @@ static void BattleScript_CatchMonTask(SysTask *task, void *inData);
 
 static const BtlCmd sBattleCommands[] = {
 #include "data/scripts/btlcmd.h"
+#ifdef CFRU
+    (BtlCmd)Cfru_MoveScriptCommand,
+#endif
 };
 
 BOOL BattleScript_Exec(BattleSystem *battleSys, BattleContext *battleCtx)
@@ -352,7 +359,15 @@ BOOL BattleScript_Exec(BattleSystem *battleSys, BattleContext *battleCtx)
     BOOL result;
 
     do {
+#ifdef CFRU
+        int command = battleCtx->battleScript[battleCtx->scriptCursor];
+        if (command == 109 || command == 118 || command == 141)
+            result = Cfru_WeatherCommand(battleSys, (u8 *)battleCtx);
+        else
+            result = sBattleCommands[command](battleSys, battleCtx);
+#else
         result = sBattleCommands[battleCtx->battleScript[battleCtx->scriptCursor]](battleSys, battleCtx);
+#endif
     } while (battleCtx->battleProgressFlag == FALSE
         && (BattleSystem_GetBattleType(battleSys) & BATTLE_TYPE_LINK) == FALSE);
 
@@ -682,6 +697,9 @@ static BOOL BtlCmd_RecallPokemon(BattleSystem *battleSys, BattleContext *battleC
 
     default:
         i = BattleScript_Battler(battleSys, battleCtx, battlerIn);
+#ifdef CFRU
+        if (battlerIn == 6) Cfru_OnSwitchOut(battleSys, battleCtx, i);
+#endif
         BattleController_EmitReturnPokemon(battleSys, battleCtx, i);
         break;
     }
@@ -706,6 +724,9 @@ static BOOL BtlCmd_DeletePokemon(BattleSystem *battleSys, BattleContext *battleC
     int battlerIn = BattleScript_Read(battleCtx);
     int battler = BattleScript_Battler(battleSys, battleCtx, battlerIn);
 
+#ifdef CFRU
+    Cfru_OnSwitchOut(battleSys, battleCtx, battler);
+#endif
     BattleController_EmitDeletePokemon(battleSys, battler);
 
     return FALSE;
@@ -1341,7 +1362,12 @@ static void BattleScript_CalcMoveDamage(BattleSystem *battleSys, BattleContext *
         battleCtx->attacker,
         battleCtx->defender,
         battleCtx->criticalMul);
+#ifdef CFRU
+    if (battleCtx->criticalMul == 2) battleCtx->damage = battleCtx->damage * 3 / 2;
+    else if (battleCtx->criticalMul == 3) battleCtx->damage = battleCtx->damage * 9 / 4;
+#else
     battleCtx->damage *= battleCtx->criticalMul;
+#endif
 
     if (Battler_HeldItemEffect(battleCtx, battleCtx->attacker) == HOLD_EFFECT_HP_DRAIN_ON_ATK) {
         battleCtx->damage = battleCtx->damage * (100 + Battler_HeldItemPower(battleCtx, battleCtx->attacker, 0)) / 100;
@@ -1710,6 +1736,9 @@ static BOOL BtlCmd_UpdateHealthBarValue(BattleSystem *battleSys, BattleContext *
     }
 
     // Cap the battler's new HP value to their max HP (in case the temp value is positive).
+#ifdef CFRU
+    Cfru_CheckHealthThreshold(battleCtx, battler);
+#endif
     battleCtx->battleMons[battler].curHP += battleCtx->hpCalcTemp;
     if (battleCtx->battleMons[battler].curHP < 0) {
         battleCtx->battleMons[battler].curHP = 0;
@@ -1767,6 +1796,9 @@ static BOOL BtlCmd_TryFaintMon(BattleSystem *battleSys, BattleContext *battleCtx
 
     int battler = BattleScript_Battler(battleSys, battleCtx, inBattler);
     if (battleCtx->battleMons[battler].curHP == 0) {
+#ifdef CFRU
+        if (Cfru_TryDevolve(battleSys, (u8 *)battleCtx, battler)) return FALSE;
+#endif
         battleCtx->faintedMon = battler;
         battleCtx->battleStatusMask |= (FlagIndex(battler) << SYSCTL_MON_FAINTED_SHIFT);
         battleCtx->totalFainted[battler]++;
@@ -1898,6 +1930,14 @@ static BOOL BtlCmd_CompareVarToValue(BattleSystem *battleSys, BattleContext *bat
 
     int *data = BattleScript_VarAddress(battleSys, battleCtx, srcVar);
 
+#ifdef CFRU
+    int sideWithoutSafeguard;
+    if (srcVar == BTLVAR_SIDE_CONDITIONS_EFFECT_MON && (compareTo & SIDE_CONDITION_SAFEGUARD)
+        && Cfru_BypassesBarrier(battleCtx, battleCtx->sideEffectMon)) {
+        sideWithoutSafeguard = *data & ~SIDE_CONDITION_SAFEGUARD;
+        data = &sideWithoutSafeguard;
+    }
+#endif
     switch (op) {
     case OPCODE_EQU:
         if (*data != compareTo) {
@@ -1977,7 +2017,11 @@ static BOOL BtlCmd_CompareMonDataToValue(BattleSystem *battleSys, BattleContext 
     int jump = BattleScript_Read(battleCtx);
 
     int battler = BattleScript_Battler(battleSys, battleCtx, inBattler);
+#ifdef CFRU
+    int data = Cfru_ComparedMonField(battleCtx, battler, srcParam, NULL);
+#else
     int data = BattleMon_Get(battleCtx, battler, srcParam, NULL);
+#endif
 
     switch (op) {
     case OPCODE_EQU:
@@ -2151,6 +2195,9 @@ static BOOL BtlCmd_CalcCrit(BattleSystem *battleSys, BattleContext *battleCtx)
 {
     BattleScript_Iter(battleCtx, 1);
 
+#ifdef CFRU
+    Cfru_ApplyLaserFocus(battleCtx);
+#endif
     if ((BattleSystem_GetBattleType(battleSys) & BATTLE_TYPE_CATCH_TUTORIAL)
         || (BattleSystem_GetBattleStatusMask(battleSys) & BATTLE_STATUS_FIRST_BATTLE)) {
         battleCtx->criticalMul = 1;
@@ -2198,6 +2245,15 @@ static BOOL BtlCmd_CalcExpGain(BattleSystem *battleSys, BattleContext *battleCtx
         int totalMonsGainingExp = 0;
         int totalMonsWithExpShare = 0;
 
+#ifdef CFRU
+        for (i = 0; i < BattleSystem_GetPartyCount(battleSys, BATTLER_US); ++i) {
+            Pokemon *mon = BattleSystem_GetPartyPokemon(battleSys, BATTLER_US, i);
+            if (!Pokemon_GetValue(mon, MON_DATA_IS_EGG, NULL) && Pokemon_GetValue(mon, MON_DATA_HELD_ITEM, NULL) == ITEM_EXP_SHARE) {
+                totalMonsWithExpShare = 1;
+                break;
+            }
+        }
+#else
         for (i = 0; i < Party_GetCurrentCount(BattleSystem_GetParty(battleSys, BATTLER_US)); i++) {
             Pokemon *mon = BattleSystem_GetPartyPokemon(battleSys, BATTLER_US, i);
 
@@ -2213,9 +2269,14 @@ static BOOL BtlCmd_CalcExpGain(BattleSystem *battleSys, BattleContext *battleCtx
             }
         }
 
+#endif
         u16 exp = SpeciesData_GetSpeciesValue(battleCtx->battleMons[battleCtx->faintedMon].species, SPECIES_DATA_BASE_EXP_REWARD);
         exp = (exp * battleCtx->battleMons[battleCtx->faintedMon].level) / 7;
 
+#ifdef CFRU
+        battleCtx->gainedExp = exp ? exp : 1;
+        battleCtx->sharedExp = totalMonsWithExpShare ? (exp > 1 ? exp / 2 : 1) : 0;
+#else
         if (totalMonsWithExpShare) {
             battleCtx->gainedExp = (exp / 2) / totalMonsGainingExp;
 
@@ -2237,6 +2298,7 @@ static BOOL BtlCmd_CalcExpGain(BattleSystem *battleSys, BattleContext *battleCtx
 
             battleCtx->sharedExp = 0;
         }
+#endif
     } else {
         BattleScript_Iter(battleCtx, jump);
     }
@@ -2387,7 +2449,11 @@ static BOOL BtlCmd_ShowParty(BattleSystem *battleSys, BattleContext *battleCtx)
     for (battler = 0; battler < maxBattlers; battler++) {
         if (battleCtx->battlerStatusFlags[battler] & BATTLER_STATUS_SWITCHING) {
             switchingMask |= FlagIndex(battler);
+#ifdef CFRU
+            Cfru_SandsReplacement(battleSys, (u8 *)battleCtx, battler, 1, 0, 6);
+#else
             BattleController_EmitShowPartyMenu(battleSys, battleCtx, battler, 1, 0, 6);
+#endif
         }
     }
 
@@ -2577,7 +2643,11 @@ static BOOL BtlCmd_StartCatchMonTask(BattleSystem *battleSys, BattleContext *bat
     battleCtx->taskData->battleCtx = battleCtx;
     battleCtx->taskData->seqNum = 0;
     battleCtx->taskData->flag = safariCapture;
+#ifdef CFRU
+    battleCtx->taskData->ball = Cfru_BallGraphic(battleCtx->msgItemTemp);
+#else
     battleCtx->taskData->ball = battleCtx->msgItemTemp;
+#endif
 
     SysTask_Start(BattleScript_CatchMonTask, battleCtx->taskData, NULL);
 
@@ -2820,24 +2890,32 @@ static BOOL BtlCmd_ChangeStatStage(BattleSystem *battleSys, BattleContext *battl
 
     battleCtx->battleStatusMask &= ~SYSCTL_FAIL_STAT_STAGE_CHANGE;
 
-    if (battleCtx->sideEffectParam >= MOVE_SUBSCRIPT_PTR_ATTACK_DOWN_2_STAGES) {
-        statOffset = battleCtx->sideEffectParam - MOVE_SUBSCRIPT_PTR_ATTACK_DOWN_2_STAGES;
+#ifdef CFRU
+    int statParam = Cfru_ReverseStat(battleCtx, battleCtx->sideEffectParam);
+#else
+#define statParam battleCtx->sideEffectParam
+#endif
+    if (statParam >= MOVE_SUBSCRIPT_PTR_ATTACK_DOWN_2_STAGES) {
+        statOffset = statParam - MOVE_SUBSCRIPT_PTR_ATTACK_DOWN_2_STAGES;
         stageChange = -2;
         battleCtx->scriptTemp = BATTLE_ANIMATION_STAT_DROP;
-    } else if (battleCtx->sideEffectParam >= MOVE_SUBSCRIPT_PTR_ATTACK_UP_2_STAGES) {
-        statOffset = battleCtx->sideEffectParam - MOVE_SUBSCRIPT_PTR_ATTACK_UP_2_STAGES;
+    } else if (statParam >= MOVE_SUBSCRIPT_PTR_ATTACK_UP_2_STAGES) {
+        statOffset = statParam - MOVE_SUBSCRIPT_PTR_ATTACK_UP_2_STAGES;
         stageChange = 2;
         battleCtx->scriptTemp = BATTLE_ANIMATION_STAT_BOOST;
-    } else if (battleCtx->sideEffectParam >= MOVE_SUBSCRIPT_PTR_ATTACK_DOWN_1_STAGE) {
-        statOffset = battleCtx->sideEffectParam - MOVE_SUBSCRIPT_PTR_ATTACK_DOWN_1_STAGE;
+    } else if (statParam >= MOVE_SUBSCRIPT_PTR_ATTACK_DOWN_1_STAGE) {
+        statOffset = statParam - MOVE_SUBSCRIPT_PTR_ATTACK_DOWN_1_STAGE;
         stageChange = -1;
         battleCtx->scriptTemp = BATTLE_ANIMATION_STAT_DROP;
     } else {
-        statOffset = battleCtx->sideEffectParam - MOVE_SUBSCRIPT_PTR_ATTACK_UP_1_STAGE;
+        statOffset = statParam - MOVE_SUBSCRIPT_PTR_ATTACK_UP_1_STAGE;
         stageChange = 1;
         battleCtx->scriptTemp = BATTLE_ANIMATION_STAT_BOOST;
     }
 
+#ifndef CFRU
+#undef statParam
+#endif
     if (stageChange > 0) {
         if (mon->statBoosts[BATTLE_STAT_ATTACK + statOffset] == MAX_STAT_STAGE) {
             battleCtx->battleStatusMask |= SYSCTL_FAIL_STAT_STAGE_CHANGE;
@@ -2865,6 +2943,9 @@ static BOOL BtlCmd_ChangeStatStage(BattleSystem *battleSys, BattleContext *battl
                     statOffset);
             }
 
+#ifdef CFRU
+            Cfru_RecordStatIncrease(battleCtx, battleCtx->sideEffectMon);
+#endif
             mon->statBoosts[BATTLE_STAT_ATTACK + statOffset] += stageChange;
 
             if (mon->statBoosts[BATTLE_STAT_ATTACK + statOffset] > MAX_STAT_STAGE) {
@@ -2874,7 +2955,17 @@ static BOOL BtlCmd_ChangeStatStage(BattleSystem *battleSys, BattleContext *battl
     } else {
         if ((battleCtx->sideEffectFlags & MOVE_SIDE_EFFECT_CANNOT_PREVENT) == FALSE) {
             if (battleCtx->attacker != battleCtx->sideEffectMon) {
+#ifdef CFRU
+                if (Cfru_FormStatGuard(battleCtx, battleCtx->sideEffectMon)) {
+                    BattleScript_Iter(battleCtx, jumpBlocked);
+                    return FALSE;
+                }
+#endif
+#ifdef CFRU
+                if (!Cfru_BypassesBarrier(battleCtx, battleCtx->sideEffectMon) && battleCtx->sideConditions[BattleSystem_GetBattlerSide(battleSys, battleCtx->sideEffectMon)].mistTurns) {
+#else
                 if (battleCtx->sideConditions[BattleSystem_GetBattlerSide(battleSys, battleCtx->sideEffectMon)].mistTurns) {
+#endif
                     battleCtx->msgBuffer.id = BattleStrings_Text_PokemonIsProtectedByMist_Ally; // "{0} is protected by Mist!"
                     battleCtx->msgBuffer.tags = TAG_NICKNAME;
                     battleCtx->msgBuffer.params[0] = BattleSystem_NicknameTag(battleCtx, battleCtx->sideEffectMon);
@@ -2966,6 +3057,9 @@ static BOOL BtlCmd_ChangeStatStage(BattleSystem *battleSys, BattleContext *battl
                 statOffset);
         }
 
+#ifdef CFRU
+        Cfru_RecordStatDrop(battleCtx, battleCtx->sideEffectMon);
+#endif
         mon->statBoosts[BATTLE_STAT_ATTACK + statOffset] += stageChange;
 
         if (mon->statBoosts[BATTLE_STAT_ATTACK + statOffset] < MIN_STAT_STAGE) {
@@ -3074,7 +3168,11 @@ static BOOL BtlCmd_UpdateMonData(BattleSystem *battleSys, BattleContext *battleC
         BattleAI_SetAbility(battleCtx, battler, monData);
     }
 
+#ifdef CFRU
+    Cfru_WriteScriptMonData(battleCtx, battler, paramID, &monData);
+#else
     BattleMon_Set(battleCtx, battler, paramID, &monData);
+#endif
     BattleMon_CopyToParty(battleSys, battleCtx, battler);
 
     return FALSE;
@@ -3403,7 +3501,11 @@ static BOOL BtlCmd_UpdateMonDataFromVar(BattleSystem *battleSys, BattleContext *
             BattleAI_SetAbility(battleCtx, battler, monData);
         }
 
+#ifdef CFRU
+        Cfru_WriteScriptMonData(battleCtx, battler, paramID, &monData);
+#else
         BattleMon_Set(battleCtx, battler, paramID, &monData);
+#endif
         BattleMon_CopyToParty(battleSys, battleCtx, battler);
     }
 
@@ -4478,7 +4580,11 @@ static BOOL BtlCmd_TryMimic(BattleSystem *battleSys, BattleContext *battleCtx)
     BattleScript_Iter(battleCtx, 1);
     int jumpOnFail = BattleScript_Read(battleCtx);
 
+#ifdef CFRU
+    if (Cfru_BansCalledMove(DEFENDER_LAST_MOVE, 128)
+#else
     if (Move_CanBeMimicked(DEFENDER_LAST_MOVE) == FALSE
+#endif
         || (ATTACKING_MON.statusVolatile & VOLATILE_CONDITION_TRANSFORM)
         || (DEFENDING_MON.statusVolatile & VOLATILE_CONDITION_SUBSTITUTE)
         || DEFENDER_LAST_MOVE == MOVE_NONE) {
@@ -4538,7 +4644,12 @@ static BOOL BtlCmd_Metronome(BattleSystem *battleSys, BattleContext *battleCtx)
 
     while (TRUE) {
         int i;
+#ifdef CFRU
+        u16 move = Cfru_RandomMove();
+        if (Cfru_BansMetronome(move)) continue;
+#else
         u16 move = (BattleSystem_RandNext(battleSys) % NUM_VALID_MOVES) + 1;
+#endif
 
         // Do not try to invoke a move that we already know.
         for (i = 0; i < LEARNED_MOVES_MAX; i++) {
@@ -4583,6 +4694,11 @@ static BOOL BtlCmd_TryDisable(BattleSystem *battleSys, BattleContext *battleCtx)
     BattleScript_Iter(battleCtx, 1);
     int jumpOnFail = BattleScript_Read(battleCtx);
 
+#ifdef CFRU
+    if (!Cfru_TryDisableMove(battleCtx, battleCtx->defender, DEFENDER_LAST_MOVE)) {
+        BattleScript_Iter(battleCtx, jumpOnFail);
+    }
+#else
     int moveSlot = Battler_SlotForMove(&DEFENDING_MON, DEFENDER_LAST_MOVE);
 
     if (DEFENDING_MON.moveEffectsData.disabledMove == MOVE_NONE
@@ -4595,6 +4711,7 @@ static BOOL BtlCmd_TryDisable(BattleSystem *battleSys, BattleContext *battleCtx)
     } else {
         BattleScript_Iter(battleCtx, jumpOnFail);
     }
+#endif
 
     return FALSE;
 }
@@ -4845,6 +4962,9 @@ static BOOL BtlCmd_TrySketch(BattleSystem *battleSys, BattleContext *battleCtx)
 
     // Don't allow Sketch while Transformed or against any of Struggle, Chatter, or Sketch itself
     if ((ATTACKING_MON.statusVolatile & VOLATILE_CONDITION_TRANSFORM)
+#ifdef CFRU
+        || Cfru_BansCalledMove(battleCtx->moveSketched[battleCtx->defender], 0)
+#endif
         || battleCtx->moveSketched[battleCtx->defender] == MOVE_STRUGGLE
         || battleCtx->moveSketched[battleCtx->defender] == MOVE_SKETCH
         || battleCtx->moveSketched[battleCtx->defender] == MOVE_CHATTER
@@ -4914,7 +5034,11 @@ static BOOL BtlCmd_TrySleepTalk(BattleSystem *battleSys, BattleContext *battleCt
 
     // Check for invalid moves for the random selection
     for (i = 0; i < LEARNED_MOVES_MAX; i++) {
+#ifdef CFRU
+        if (Cfru_BansCalledMove(ATTACKING_MON.moves[i], 64)
+#else
         if (Move_IsInvoker(ATTACKING_MON.moves[i])
+#endif
             || ATTACKING_MON.moves[i] == MOVE_FOCUS_PUNCH
             || ATTACKING_MON.moves[i] == MOVE_UPROAR
             || ATTACKING_MON.moves[i] == MOVE_CHATTER
@@ -5095,6 +5219,12 @@ static BOOL BtlCmd_TryStealItem(BattleSystem *battleSys, BattleContext *battleCt
     BattleScript_Iter(battleCtx, 1);
     int jumpOnFail = BattleScript_Read(battleCtx);
     int jumpStickyHold = BattleScript_Read(battleCtx);
+#ifdef CFRU
+    if (Cfru_ItemLocked((u8 *)battleCtx, battleCtx->defender)) {
+        BattleScript_Iter(battleCtx, jumpOnFail);
+        return FALSE;
+    }
+#endif
 
     u32 battleType = BattleSystem_GetBattleType(battleSys);
     int attackingSide = BattleSystem_GetBattlerSide(battleSys, battleCtx->attacker);
@@ -5151,9 +5281,13 @@ static BOOL BtlCmd_TryProtection(BattleSystem *battleSys, BattleContext *battleC
     BattleScript_Iter(battleCtx, 1);
     int jumpOnFail = BattleScript_Read(battleCtx);
 
+#ifdef CFRU
+    if (!Cfru_IsProtection(battleCtx->moveProtect[battleCtx->attacker])) {
+#else
     if (battleCtx->moveProtect[battleCtx->attacker] != MOVE_PROTECT
         && battleCtx->moveProtect[battleCtx->attacker] != MOVE_DETECT
         && battleCtx->moveProtect[battleCtx->attacker] != MOVE_ENDURE) {
+#endif
         battleCtx->battleMons[battleCtx->attacker].moveEffectsData.protectSuccessTurns = 0;
     }
 
@@ -5347,6 +5481,9 @@ static BOOL BtlCmd_Transform(BattleSystem *battleSys, BattleContext *battleCtx)
         attackerData[i] = defenderData[i];
     }
 
+#ifdef CFRU
+    Cfru_TransformAbility(battleCtx);
+#endif
     ATTACKING_MON.weatherAbilityAnnounced = FALSE;
     ATTACKING_MON.intimidateAnnounced = FALSE;
     ATTACKING_MON.traceAnnounced = FALSE;
@@ -5576,6 +5713,10 @@ static BOOL BtlCmd_EndOfTurnWeatherEffect(BattleSystem *battleSys, BattleContext
             && type1 != TYPE_STEEL && type2 != TYPE_STEEL
             && type1 != TYPE_GROUND && type2 != TYPE_GROUND
             && battleCtx->battleMons[battler].curHP
+#ifdef CFRU
+            && !Cfru_SafetyGoggles(battleCtx, battler)
+            && Battler_Ability(battleCtx, battler) != ABILITY_OVERCOAT
+#endif
             && Battler_Ability(battleCtx, battler) != ABILITY_SAND_VEIL
             && (battleCtx->battleMons[battler].moveEffectsMask & MOVE_EFFECT_NO_WEATHER_DAMAGE) == FALSE) {
             battleCtx->msgMoveTemp = MOVE_SANDSTORM;
@@ -5604,6 +5745,10 @@ static BOOL BtlCmd_EndOfTurnWeatherEffect(BattleSystem *battleSys, BattleContext
                 }
             } else if (type1 != TYPE_ICE
                 && type2 != TYPE_ICE
+#ifdef CFRU
+                && !Cfru_SafetyGoggles(battleCtx, battler)
+                && Battler_Ability(battleCtx, battler) != ABILITY_OVERCOAT
+#endif
                 && Battler_Ability(battleCtx, battler) != ABILITY_SNOW_CLOAK) {
                 battleCtx->msgMoveTemp = MOVE_HAIL;
                 battleCtx->hpCalcTemp = BattleSystem_Divide(battleCtx->battleMons[battler].maxHP * -1, 16);
@@ -6209,7 +6354,12 @@ static BOOL BtlCmd_BeatUp(BattleSystem *battleSys, BattleContext *battleCtx)
     battleCtx->damage /= SpeciesData_GetFormValue(DEFENDING_MON.species, DEFENDING_MON.formNum, SPECIES_DATA_BASE_DEF);
     battleCtx->damage /= 50;
     battleCtx->damage += 2;
+#ifdef CFRU
+    if (battleCtx->criticalMul == 2) battleCtx->damage = battleCtx->damage * 3 / 2;
+    else if (battleCtx->criticalMul == 3) battleCtx->damage = battleCtx->damage * 9 / 4;
+#else
     battleCtx->damage *= battleCtx->criticalMul;
+#endif
 
     if (battleCtx->turnFlags[battleCtx->attacker].helpingHand) {
         battleCtx->damage = battleCtx->damage * 15 / 10;
@@ -6338,6 +6488,12 @@ static BOOL BtlCmd_TrySwapItems(BattleSystem *battleSys, BattleContext *battleCt
     BattleScript_Iter(battleCtx, 1);
     int jumpOnFail = BattleScript_Read(battleCtx);
     int jumpStickyHold = BattleScript_Read(battleCtx);
+#ifdef CFRU
+    if (Cfru_ItemLocked((u8 *)battleCtx, battleCtx->defender) || Cfru_ItemLocked((u8 *)battleCtx, battleCtx->attacker)) {
+        BattleScript_Iter(battleCtx, jumpOnFail);
+        return FALSE;
+    }
+#endif
 
     u32 battleType = BattleSystem_GetBattleType(battleSys);
     int attacking = BattleSystem_GetBattlerSide(battleSys, battleCtx->attacker);
@@ -6427,7 +6583,11 @@ static BOOL BtlCmd_TryAssist(BattleSystem *battleSys, BattleContext *battleCtx)
             && Pokemon_GetValue(mon, MON_DATA_SPECIES_OR_EGG, NULL) != SPECIES_EGG) {
             for (j = 0; j < LEARNED_MOVES_MAX; j++) {
                 move = Pokemon_GetValue(mon, MON_DATA_MOVE1 + j, NULL);
+#ifdef CFRU
+                if (!Cfru_BansCalledMove(move, 8)) {
+#else
                 if (Move_IsInvoker(move) == FALSE && Move_CanBeMetronomed(battleSys, battleCtx, battleCtx->attacker, move) == TRUE) {
+#endif
                     moves[numMoves] = move;
                     numMoves++;
                 }
@@ -6609,6 +6769,12 @@ static BOOL BtlCmd_TryKnockOff(BattleSystem *battleSys, BattleContext *battleCtx
 {
     BattleScript_Iter(battleCtx, 1);
     int jumpOnFail = BattleScript_Read(battleCtx);
+#ifdef CFRU
+    if (Cfru_ItemLocked((u8 *)battleCtx, battleCtx->defender)) {
+        BattleScript_Iter(battleCtx, jumpOnFail);
+        return FALSE;
+    }
+#endif
     int defending = BattleSystem_GetBattlerSide(battleSys, battleCtx->defender);
 
     if (DEFENDING_MON.heldItem && Battler_IgnorableAbility(battleCtx, battleCtx->attacker, battleCtx->defender, ABILITY_STICKY_HOLD) == TRUE) {
@@ -6810,7 +6976,11 @@ static BOOL BtlCmd_CalcWeightBasedPower(BattleSystem *battleSys, BattleContext *
     BattleScript_Iter(battleCtx, 1);
 
     int i = 0;
+#ifdef CFRU
+    int monWeight = Cfru_BattleWeight(battleCtx, battleCtx->defender);
+#else
     int monWeight = DEFENDING_MON.weight;
+#endif
 
     for (; sWeightToPower[i][0] != 0xFFFF; i++) {
         if (sWeightToPower[i][0] >= monWeight) {
@@ -7298,7 +7468,11 @@ static BOOL BtlCmd_TryMeFirst(BattleSystem *battleSys, BattleContext *battleCtx)
 
     if (DEFENDER_ACTION[BATTLE_ACTION_PICK_COMMAND] != BATTLE_CONTROL_MOVE_END
         && DEFENDER_TURN_FLAGS.struggling == FALSE
+#ifdef CFRU
+        && !Cfru_BansCalledMove(move, 36)
+#else
         && Move_MeFirstCanCopy(battleCtx, move) == TRUE
+#endif
         && MOVE_DATA(move).power) {
         ATTACKING_MON.moveEffectsData.meFirst = TRUE;
         ATTACKING_MON.moveEffectsData.meFirstTurnNumber = battleCtx->meFirstTurnOrder;
@@ -7330,9 +7504,13 @@ static BOOL BtlCmd_TryCopycat(BattleSystem *battleSys, BattleContext *battleCtx)
     BattleScript_Iter(battleCtx, 1);
     int jumpOnFail = BattleScript_Read(battleCtx);
 
+#ifdef CFRU
+    if (!Cfru_BansCalledMove(battleCtx->movePrev, 16)) {
+#else
     if (Move_IsInvoker(battleCtx->movePrev) == FALSE
         && battleCtx->movePrev
         && Move_CanBeMetronomed(battleSys, battleCtx, battleCtx->attacker, battleCtx->movePrev) == TRUE) {
+#endif
         battleCtx->msgMoveTemp = battleCtx->movePrev;
     } else {
         BattleScript_Iter(battleCtx, jumpOnFail);
@@ -7799,6 +7977,16 @@ static BOOL BtlCmd_GenerateEndOfBattleItem(BattleSystem *battleSys, BattleContex
             && species != SPECIES_EGG
             && item == ITEM_NONE
             && BattleSystem_RandNext(battleSys) % 10 == 0) {
+#ifdef CFRU
+            static const u16 thresholds[] = { 19661, 26214, 32768, 39322, 45875, 52429, 58982, 61604, 64225 };
+            u16 roll = BattleSystem_RandNext(battleSys);
+            int monLevel = Pokemon_GetValue(mon, MON_DATA_LEVEL, NULL);
+            int row = (monLevel >= 1 && monLevel <= 100) ? (monLevel - 1) / 10 : 0;
+            for (j = 0; j < NELEMS(thresholds) && roll >= thresholds[j]; j++) {
+            }
+            item = (j < NELEMS(thresholds)) ? sCommonPickupItems[row + j] : sRarePickupItems[row + (roll >= 64881)];
+            Pokemon_SetValue(mon, MON_DATA_HELD_ITEM, &item);
+#else
             rnd = BattleSystem_RandNext(battleSys) % 100;
 
             // determine what offset of the sliding table to start from
@@ -7820,6 +8008,7 @@ static BOOL BtlCmd_GenerateEndOfBattleItem(BattleSystem *battleSys, BattleContex
                     break;
                 }
             }
+#endif
         }
 
         if (ability == ABILITY_HONEY_GATHER
@@ -7915,6 +8104,10 @@ static BOOL BtlCmd_CheckItemHoldEffect(BattleSystem *battleSys, BattleContext *b
 
     int battler = BattleScript_Battler(battleSys, battleCtx, inBattler);
 
+#ifdef CFRU
+    int held = Cfru_HeldProperty(battleCtx, battler, effect);
+    if ((held == effect) == (op == CHECK_HAVE)) BattleScript_Iter(battleCtx, jumpIfTrue);
+#else
     if (op == CHECK_HAVE) {
         if (Battler_HeldItemEffect(battleCtx, battler) == effect) {
             BattleScript_Iter(battleCtx, jumpIfTrue);
@@ -7923,6 +8116,7 @@ static BOOL BtlCmd_CheckItemHoldEffect(BattleSystem *battleSys, BattleContext *b
         BattleScript_Iter(battleCtx, jumpIfTrue);
     }
 
+#endif
     return FALSE;
 }
 
@@ -8010,7 +8204,14 @@ static BOOL BtlCmd_TryCamouflage(BattleSystem *battleSys, BattleContext *battleC
     }
 
     int type = sTerrainCamouflageType[terrain];
+#ifdef CFRU
+    type = Cfru_TerrainMoveRule(battleCtx, 0, type);
+#endif
+#ifdef CFRU
+    if (Cfru_CamouflageExtra(battleCtx, battleCtx->attacker, type) || MON_IS_NOT_TYPE(battleCtx->attacker, type)) {
+#else
     if (MON_IS_NOT_TYPE(battleCtx->attacker, type)) {
+#endif
         ATTACKING_MON.type1 = type;
         ATTACKING_MON.type2 = type;
         battleCtx->msgTemp = type;
@@ -8042,7 +8243,11 @@ static BOOL BtlCmd_GetTerrainMove(BattleSystem *battleSys, BattleContext *battle
         terrain = TERRAIN_SPECIAL;
     }
 
+#ifdef CFRU
+    battleCtx->msgMoveTemp = Cfru_TerrainMoveRule(battleCtx, 1, sTerrainMove[terrain]);
+#else
     battleCtx->msgMoveTemp = sTerrainMove[terrain];
+#endif
 
     return FALSE;
 }
@@ -8069,7 +8274,11 @@ static BOOL BtlCmd_GetTerrainSecondaryEffect(BattleSystem *battleSys, BattleCont
         terrain = TERRAIN_SPECIAL;
     }
 
+#ifdef CFRU
+    battleCtx->sideEffectIndirectFlags = Cfru_TerrainMoveRule(battleCtx, 2, sTerrainSideEffect[terrain]);
+#else
     battleCtx->sideEffectIndirectFlags = sTerrainSideEffect[terrain];
+#endif
 
     return FALSE;
 }
@@ -8975,11 +9184,17 @@ static BOOL BtlCmd_RemoveItem(BattleSystem *battleSys, BattleContext *battleCtx)
     int inBattler = BattleScript_Read(battleCtx);
 
     int battler = BattleScript_Battler(battleSys, battleCtx, inBattler);
+#ifdef CFRU
+    Cfru_RecordBerry(battleCtx, battler);
+#endif
     battleCtx->recycleItem[battler] = battleCtx->battleMons[battler].heldItem;
     battleCtx->battleMons[battler].heldItem = ITEM_NONE;
 
     BattleMon_CopyToParty(battleSys, battleCtx, battler);
 
+#ifdef CFRU
+    if (battleCtx->recycleItem[battler]) Cfru_Symbiosis(battleSys, (u8 *)battleCtx, battler);
+#endif
     return FALSE;
 }
 
@@ -9197,7 +9412,11 @@ static BOOL BtlCmd_CheckIgnoreWeather(BattleSystem *battleSys, BattleContext *ba
     BattleScript_Iter(battleCtx, 1);
     int jumpIfActive = BattleScript_Read(battleCtx);
 
+#ifdef CFRU
+    if (Cfru_ScriptUmbrella(battleCtx) || BattleSystem_CountAbility(battleSys, battleCtx, COUNT_ALIVE_BATTLERS, 0, ABILITY_CLOUD_NINE)
+#else
     if (BattleSystem_CountAbility(battleSys, battleCtx, COUNT_ALIVE_BATTLERS, 0, ABILITY_CLOUD_NINE)
+#endif
         || BattleSystem_CountAbility(battleSys, battleCtx, COUNT_ALIVE_BATTLERS, 0, ABILITY_AIR_LOCK)) {
         BattleScript_Iter(battleCtx, jumpIfActive);
     }
@@ -9706,7 +9925,12 @@ static void BattleScript_GetExpTask(SysTask *task, void *inData)
         item = Pokemon_GetValue(mon, MON_DATA_HELD_ITEM, NULL);
         itemEffect = Item_LoadParam(item, ITEM_PARAM_HOLD_EFFECT, HEAP_ID_BATTLE);
 
+#ifdef CFRU
+        if (!Pokemon_GetValue(mon, MON_DATA_IS_EGG, NULL) && Pokemon_GetValue(mon, MON_DATA_HP, NULL)
+            && (data->battleCtx->sharedExp || (data->battleCtx->sideGetExpMask[battler] & FlagIndex(slot)))) {
+#else
         if (itemEffect == HOLD_EFFECT_EXP_SHARE || (data->battleCtx->sideGetExpMask[battler] & FlagIndex(slot))) {
+#endif
             break;
         }
     }
@@ -9742,9 +9966,13 @@ static void BattleScript_GetExpTask(SysTask *task, void *inData)
                 totalExp = data->battleCtx->gainedExp;
             }
 
+#ifdef CFRU
+            if (!totalExp) totalExp = data->battleCtx->sharedExp;
+#else
             if (itemEffect == HOLD_EFFECT_EXP_SHARE) {
                 totalExp += data->battleCtx->sharedExp;
             }
+#endif
 
             if (itemEffect == HOLD_EFFECT_EXP_UP) {
                 totalExp = totalExp * 150 / 100;
@@ -9773,6 +10001,11 @@ static void BattleScript_GetExpTask(SysTask *task, void *inData)
             }
 
             Pokemon_SetValue(mon, MON_DATA_EXPERIENCE, &newExp);
+#ifdef CFRU
+        }
+        // Level-capped party members are still eligible for EVs.
+        if (Pokemon_GetValue(mon, MON_DATA_HP, NULL)) {
+#endif
             BattleScript_CalcEffortValues(BattleSystem_GetParty(data->battleSys, expBattler),
                 slot,
                 data->battleCtx->battleMons[data->battleCtx->faintedMon].species,
@@ -10907,6 +11140,9 @@ static int BattleScript_CalcCatchShakes(BattleSystem *battleSys, BattleContext *
         return BALL_3_SHAKES_SUCCESS;
     }
 
+#ifdef CFRU
+    if (battleCtx->msgItemTemp == ITEM_MASTER_BALL) return BALL_3_SHAKES_SUCCESS;
+#endif
     u32 speciesMod;
     if (battleCtx->msgItemTemp == ITEM_SAFARI_BALL) {
         speciesMod = SpeciesData_GetSpeciesValue(battleCtx->battleMons[battleCtx->defender].species, SPECIES_DATA_CATCH_RATE);
@@ -10975,6 +11211,9 @@ static int BattleScript_CalcCatchShakes(BattleSystem *battleSys, BattleContext *
         ballMod = sBasicBallMod[battleCtx->msgItemTemp - ITEM_ULTRA_BALL];
     }
 
+#ifdef CFRU
+    ballMod = Cfru_BallCatchRate(battleCtx,battleSys,ballMod,(int *)&speciesMod);
+#endif
     u32 catchRate = (speciesMod * ballMod / 10)
         * (battleCtx->battleMons[battleCtx->defender].maxHP * 3 - battleCtx->battleMons[battleCtx->defender].curHP * 2)
         / (battleCtx->battleMons[battleCtx->defender].maxHP * 3);
@@ -10991,6 +11230,10 @@ static int BattleScript_CalcCatchShakes(BattleSystem *battleSys, BattleContext *
     if (catchRate >= 255) {
         shakes = BALL_3_SHAKES_SUCCESS;
     } else {
+#ifdef CFRU
+    int checks = Cfru_CaptureChecks(battleSys,battleCtx,catchRate);
+    if (!catchRate) return 0;
+#endif
         u32 sqrtRate = (0xFF << 16) / catchRate;
         CP_SetSqrt32(sqrtRate);
         CP_WaitSqrt();
@@ -11002,17 +11245,27 @@ static int BattleScript_CalcCatchShakes(BattleSystem *battleSys, BattleContext *
         catchRate = CP_GetSqrtResult32();
         catchRate = (0xFFFF << 4) / catchRate;
 
+#ifdef CFRU
+        for (shakes = 0; shakes < checks; shakes++) {
+#else
         for (shakes = 0; shakes < BALL_3_SHAKES_SUCCESS; shakes++) {
+#endif
             if (BattleSystem_RandNext(battleSys) >= catchRate) {
                 break;
             }
         }
 
+#ifdef CFRU
+        if (shakes == checks) shakes = BALL_3_SHAKES_SUCCESS;
+#endif
         if (battleCtx->msgItemTemp == ITEM_MASTER_BALL) {
             shakes = BALL_3_SHAKES_SUCCESS;
         }
     }
 
+#ifdef CFRU
+    Cfru_FirstFailedBall(battleCtx,shakes);
+#endif
     return shakes;
 }
 
@@ -11804,6 +12057,10 @@ static int BattleMessage_AbilityTag(BattleSystem *battleSys, BattleContext *batt
         battler = BattleScript_Battler(battleSys, battleCtx, battlerIn);
         ability = battleCtx->battleMons[battler].ability;
         BattleAI_SetAbility(battleCtx, battler, ability);
+#ifdef CFRU
+        ability = Cfru_BattleAbilityName(battleCtx,battler,ability);
+        Cfru_QueueAbilityPopup(battleCtx,battler,ability);
+#endif
     }
 
     return ability;
@@ -12120,3 +12377,30 @@ static void BattleAI_SetHeldItem(BattleContext *battleCtx, u8 battler, u16 item)
 {
     battleCtx->aiContext.battlerHeldItems[battler] = item;
 }
+
+#ifdef CFRU
+u32 *Cfru_ScriptVar(void *system, void *ctx, int var)
+{
+    return BattleScript_VarAddress(system, ctx, var);
+}
+
+int Cfru_ScriptBattler(void *system, void *ctx, int selector)
+{
+    return BattleScript_Battler(system, ctx, selector);
+}
+
+BOOL Cfru_NativeWeatherEnd(void *system, void *ctx)
+{
+    return BtlCmd_EndOfTurnWeatherEffect(system, ctx);
+}
+
+BOOL Cfru_NativeWeatherHeal(void *system, void *ctx)
+{
+    return BtlCmd_WeatherHPRecovery(system, ctx);
+}
+
+BOOL Cfru_NativeWeatherBall(void *system, void *ctx)
+{
+    return BtlCmd_CalcWeatherBallParams(system, ctx);
+}
+#endif

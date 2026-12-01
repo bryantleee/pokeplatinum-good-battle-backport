@@ -6,6 +6,13 @@
 #       AI behavior flags, and items on-hand.
 #     - trpoke - party information for individual trainers in-game
 
+trainer_command = [trainerproc_exe]
+trainer_inputs = []
+if get_option('cfru')
+    trainer_command = [find_program('python3'), files('../../backport/field/trainers.py'), trainerproc_exe]
+    trainer_inputs = files('../../backport/field/trainers.py', '../../backport/frontier/0850_spreads.bin', '../../backport/raids/0851_dens.bin', '../cfru_data/archive.py')
+endif
+
 trainer_data = custom_target('trainer_data',
     output: [
         'trdata.narc',
@@ -17,8 +24,8 @@ trainer_data = custom_target('trainer_data',
         'npc_trainer_names.json',
     ],
 
-    command: [
-        trainerproc_exe,
+    depend_files: trainer_inputs,
+    command: trainer_command + [
         '-M', '@DEPFILE@',
         '-o', meson.current_build_dir(),
         c_consts_headers['trainers'],

@@ -33,7 +33,12 @@
 #include "unk_020559DC.h"
 #include "unk_02092494.h"
 
+#ifdef CFRU
+#include "cfru_species.h"
+#include "bag.h"
+#else
 #include "res/pokemon/species_egg_moves.h"
+#endif
 
 typedef struct {
     int fatherMoves[LEARNED_MOVES_MAX];
@@ -47,6 +52,10 @@ static BoxPokemon *Daycare_GetBoxMon(Daycare *daycare, int slot)
 {
     return DaycareMon_GetBoxMon(Daycare_GetDaycareMon(daycare, slot));
 }
+
+#ifdef CFRU
+#include "cfru_breeding.inc.c"
+#endif
 
 static Daycare *sUnusedDaycareRef;
 
@@ -301,6 +310,9 @@ static void Daycare_CopyDaycareMonToBoxMonArray(Daycare *daycare, BoxPokemon *bo
 
 static int Daycare_GetParentToInheritNature(Daycare *daycare)
 {
+#ifdef CFRU
+    return Cfru_EverstoneParent(daycare);
+#else
     int i;
     int species[NUM_DAYCARE_MONS], slot = -1, dittoCount;
     BoxPokemon *boxMon[NUM_DAYCARE_MONS];
@@ -341,6 +353,7 @@ static int Daycare_GetParentToInheritNature(Daycare *daycare)
     }
 
     return slot;
+#endif
 }
 
 static void Daycare_SetInheritedNature(Daycare *daycare)
@@ -395,6 +408,9 @@ static void RemoveIVIndexFromList(u8 *ivs, u8 selectedIV)
 
 static void Egg_InheritIVs(Pokemon *egg, Daycare *daycare)
 {
+#ifdef CFRU
+    Cfru_InheritIVs(egg,daycare);
+#else
     u8 selectedIVs[NUM_INHERITED_IVS], i, availableIVs[STAT_MAX], slots[NUM_INHERITED_IVS], value;
 
     for (i = 0; i < STAT_MAX; i++) {
@@ -440,10 +456,14 @@ static void Egg_InheritIVs(Pokemon *egg, Daycare *daycare)
             break;
         }
     }
+#endif
 }
 
 static u8 LoadSpeciesEggMoves(Pokemon *mon, u16 *eggMoves)
 {
+#ifdef CFRU
+    return Cfru_EggMoves(Pokemon_GetValue(mon, MON_DATA_SPECIES, NULL), Pokemon_GetValue(mon, MON_DATA_FORM, NULL), eggMoves);
+#else
     u16 species, eggMoveOffset, eggMoveCount, i;
 
     eggMoveCount = 0;
@@ -467,10 +487,14 @@ static u8 LoadSpeciesEggMoves(Pokemon *mon, u16 *eggMoves)
     }
 
     return eggMoveCount;
+#endif
 }
 
 static void Egg_BuildMoveset(Pokemon *egg, BoxPokemon *father, BoxPokemon *mother)
 {
+#ifdef CFRU
+    Cfru_InheritMovesAndBall(egg,father,mother);
+#else
     u16 i, j, v2, species, levelUpMoveCount, eggMoveCount, form;
     EggMoveBuilder *builder = Heap_Alloc(HEAP_ID_FIELD1, sizeof(EggMoveBuilder));
 
@@ -551,6 +575,7 @@ static void Egg_BuildMoveset(Pokemon *egg, BoxPokemon *father, BoxPokemon *mothe
     }
 
     Heap_Free(builder);
+#endif
 }
 
 void Daycare_ResetPersonalityAndStepCounter(Daycare *daycare)
@@ -716,6 +741,9 @@ static void Egg_SetInitialData(Pokemon *mon, u16 species, Daycare *daycare, u32 
 
     personality = Daycare_GetOffspringPersonality(daycare);
 
+#ifdef CFRU
+    personality = Cfru_EggPersonality(daycare,personality,monOTID);
+#else
     if (Daycare_AreParentLanguagesDifferent(daycare)) {
         int i;
 
@@ -732,6 +760,7 @@ static void Egg_SetInitialData(Pokemon *mon, u16 species, Daycare *daycare, u32 
         }
     }
 
+#endif
     Pokemon_InitWith(mon, species, EGG_POKEMON_LEVEL, INIT_IVS_RANDOM, TRUE, personality, OTID_NOT_SET, 0);
 
     level = 0;
@@ -936,6 +965,9 @@ BOOL Daycare_Update(Daycare *daycare, Party *party, FieldSystem *fieldSystem)
     if ((Daycare_HasEgg(daycare) == FALSE) && (monCount == NUM_DAYCARE_MONS)) {
         if ((DaycareMon_GetSteps(Daycare_GetDaycareMon(daycare, 1)) & 0xff) == 0xff) {
             compatibilityScore = Daycare_GetCompatibilityScore(daycare);
+#ifdef CFRU
+            compatibilityScore = Cfru_OvalCharmScore(compatibilityScore);
+#endif
             rand = LCRNG_Next();
             rand = (rand * 100) / 0xffff;
 

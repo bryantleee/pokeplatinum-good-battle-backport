@@ -1,5 +1,9 @@
 #include "overlay005/fieldmap.h"
 
+#ifdef CFRU
+#include "cfru_field_graphics.h"
+#endif
+
 #include <nitro.h>
 #include <string.h>
 
@@ -876,6 +880,9 @@ static void ov5_021D1968(FieldSystem *fieldSystem)
     }
 
     fieldSystem->areaLightMan = AreaLightManager_New(fieldSystem->areaModelAttrs, AreaDataManager_GetAreaLightArchiveID(fieldSystem->areaDataManager));
+#ifdef CFRU
+    CfruVisual_SetSeason(fieldSystem->areaLightMan, fieldSystem);
+#endif
 
     if (FieldMap_InDistortionWorld(fieldSystem) == TRUE) {
         fieldSystem->unk_04->unk_0C = NULL;

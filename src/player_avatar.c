@@ -1,5 +1,10 @@
 #include "player_avatar.h"
 
+#ifdef CFRU
+#include "cfru_field.h"
+#endif
+
+
 #include <nitro.h>
 #include <string.h>
 
@@ -849,6 +854,18 @@ void PlayerAvatar_SetHeightCalculationEnabledAndUpdate(PlayerAvatar *playerAvata
  */
 int Player_GetSpriteFromStateAndGender(int playerState, int gender)
 {
+#ifdef CFRU
+    int style = CfruField_Wardrobe(SaveData_Ptr());
+    if (style == 1 || style == 2) {
+        gender = style - 1;
+    } else if (playerState == PLAYER_AVATAR_WALKING) {
+        switch (style) {
+        case 3: return gender ? OBJ_EVENT_GFX_PLAYER_F_CONTEST : OBJ_EVENT_GFX_PLAYER_M_CONTEST;
+        case 4: return gender ? OBJ_EVENT_GFX_PICNICKER : OBJ_EVENT_GFX_CAMPER;
+        case 5: return gender ? OBJ_EVENT_GFX_SKIER_F : OBJ_EVENT_GFX_SKIER_M;
+        }
+    }
+#endif
     // TODO: Some OBJ_EVENT_GFX_ constants are being worked on by a different contributor, will need to add the missing constants once those get expanded
     if (gender == 0) {
         switch (playerState) {

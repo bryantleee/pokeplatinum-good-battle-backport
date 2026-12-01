@@ -647,7 +647,12 @@ BOOL BattleSystem_CanWhirlwind(BattleSystem *battleSys, BattleContext *battleCtx
  * @param battler
  * @return The battler's ability
  */
-u8 Battler_Ability(BattleContext *battleCtx, int battler);
+#ifdef CFRU
+int
+#else
+u8
+#endif
+Battler_Ability(BattleContext *battleCtx, int battler);
 
 /**
  * @brief Check if the given defender has the specified ability, treating it as

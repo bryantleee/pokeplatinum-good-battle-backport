@@ -62,6 +62,9 @@ u16 GetNumberDigitCount(u32 number)
 
 u16 Item_IsTMHM(u16 item)
 {
+#ifdef CFRU
+    if (item >= ITEM_TM93 && item <= ITEM_TM100) return TRUE;
+#endif
     if (item >= ITEM_TM01 && item <= ITEM_HM08) {
         return TRUE;
     }

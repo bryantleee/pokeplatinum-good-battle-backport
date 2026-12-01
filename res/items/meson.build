@@ -14,7 +14,8 @@ item_icon_narc = custom_target('item_icon.narc',
         item_icon_nanrs,
         item_icon_ncers,
     ],
-    command: [
+    depend_files: cfru_resource_sources,
+    command: (get_option('cfru') ? cfru_resource_driver + ['itemicons', '@OUTDIR@'] : []) + [
         nitroarc_exe,
         '--create',
         '--index',
@@ -42,7 +43,8 @@ item_data = custom_target('item_data',
         'item_descriptions.json',
     ],
 
-    command: [
+    depend_files: cfru_resource_sources,
+    command: (get_option('cfru') ? cfru_resource_driver + ['items', '@OUTDIR@'] : []) + [
         itemproc_exe,
         '-M', '@DEPFILE@',
         '-o', meson.current_build_dir(),

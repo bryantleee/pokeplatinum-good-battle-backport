@@ -45,3 +45,9 @@ with (
     print('dp_rival/back_cell.NCER', file=order_trbgra)
     print('dp_rival/back_anim.NANR', file=order_trbgra)
     print('dp_rival/back_scan.NCGR', file=order_trbgra)
+
+
+    if os.environ.get('CFRU_TRAINER_BACKS'):
+        for trainer in ('cfru_brendan', 'cfru_may'):
+            for suffix in ('back.NCGR', 'back.NCLR', 'back_cell.NCER', 'back_anim.NANR', 'back_scan.NCGR'):
+                print(f'{trainer}/{suffix}', file=order_trbgra)

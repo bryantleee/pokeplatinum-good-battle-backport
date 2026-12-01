@@ -277,3 +277,7 @@ effect_script_files = files(
     'effect_script_0275.s',
     'effect_script_0276.s'
 )
+
+if get_option('cfru')
+    subdir('cfru')
+endif

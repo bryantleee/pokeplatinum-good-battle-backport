@@ -13,7 +13,8 @@ move_data = custom_target('move_data',
         move_text_bank_names,
     ],
 
-    command: [
+    depend_files: cfru_resource_sources,
+    command: (get_option('cfru') ? cfru_resource_driver + ['moves', '@OUTDIR@'] : []) + [
         moveproc_exe,
         '-M', '@DEPFILE@',
         '-o', meson.current_build_dir(),
@@ -66,7 +67,8 @@ anim_scripts_narc = custom_target('anim_scripts.narc',
             pl_sound_data_sdat,
         ],
     ),
-    command: [
+    depend_files: cfru_resource_sources,
+    command: (get_option('cfru') ? cfru_resource_driver + ['animations', '@OUTDIR@'] : []) + [
         nitroarc_exe,
         '--create',
         '--files-from', move_anim_scripts_order,

@@ -1513,8 +1513,13 @@ static BOOL sub_0203E35C(FieldTask *taskMan)
             u16 *coins = SaveData_GetCoins(fieldSystem->saveData);
             s64 timeStamp = GetTimestamp();
 
+#ifdef CFRU
+            TVSegment_Save_RecordsSlotGameMaster(fieldSystem, Cfru_GameCornerWallet(coins), v2->unk_00, TimeElapsed(v2->startTime, timeStamp) / 60);
+            Cfru_GameCornerSettle(SaveData_GetCoins(fieldSystem->saveData), v2->unk_00);
+#else
             TVSegment_Save_RecordsSlotGameMaster(fieldSystem, Coins_GetValue(coins), v2->unk_00, TimeElapsed(v2->startTime, timeStamp) / 60);
             Coins_SetValue(SaveData_GetCoins(fieldSystem->saveData), v2->unk_00);
+#endif
 
             int bonusRoundsWins = SystemVars_GetConsecutiveBonusRoundWins(v1);
 
@@ -1538,7 +1543,11 @@ void sub_0203E414(FieldTask *task, int slotMachineID)
     UnkStruct_0203E35C *v2 = Heap_Alloc(HEAP_ID_FIELD3, sizeof(UnkStruct_0203E35C));
 
     v2->unk_0C.unk_00 = &v2->unk_00;
+#ifdef CFRU
+    v2->unk_00 = Cfru_GameCornerStart(SaveData_GetCoins(fieldSystem->saveData));
+#else
     v2->unk_00 = Coins_GetValue(SaveData_GetCoins(fieldSystem->saveData));
+#endif
     v2->startTime = GetTimestamp();
     v2->unk_0C.records = SaveData_GetGameRecords(fieldSystem->saveData);
     v2->unk_0C.unk_0C = 0;

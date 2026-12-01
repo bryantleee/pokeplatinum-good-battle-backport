@@ -1,0 +1,58 @@
+#include "macros/btlcmd.inc"
+
+    CompareVarToValue OPCODE_GT, BTLVAR_CURRENT_MOVE, 1018, _056
+    CompareVarToValue OPCODE_EQU, BTLVAR_CURRENT_MOVE, 986, _058
+    CompareVarToValue OPCODE_EQU, BTLVAR_CURRENT_MOVE, 988, _077
+    CompareVarToValue OPCODE_EQU, BTLVAR_CURRENT_MOVE, 999, _077
+    CompareVarToValue OPCODE_EQU, BTLVAR_CURRENT_MOVE, 1006, _090
+    CompareVarToValue OPCODE_EQU, BTLVAR_CURRENT_MOVE, 987, _103
+    CompareVarToValue OPCODE_EQU, BTLVAR_CURRENT_MOVE, 991, _110
+    CompareVarToValue OPCODE_EQU, BTLVAR_CURRENT_MOVE, 996, _110
+    CompareVarToValue OPCODE_EQU, BTLVAR_CURRENT_MOVE, 1011, _124
+    CompareVarToValue OPCODE_EQU, BTLVAR_CURRENT_MOVE, 990, _140
+    CompareVarToValue OPCODE_EQU, BTLVAR_CURRENT_MOVE, 993, _140
+    End
+_056:
+    GoToSubscript 330
+_058:
+    UpdateVar OPCODE_SET, BTLVAR_SIDE_EFFECT_PARAM, 42
+    Call 12
+    UpdateVar OPCODE_SET, BTLVAR_SIDE_EFFECT_PARAM, 43
+    Call 12
+    UpdateVar OPCODE_SET, BTLVAR_SIDE_EFFECT_PARAM, 41
+    Call 12
+    End
+_077:
+    UpdateVar OPCODE_SET, BTLVAR_SIDE_EFFECT_PARAM, 15
+    Call 12
+    UpdateVar OPCODE_SET, BTLVAR_SIDE_EFFECT_PARAM, 18
+    Call 12
+    End
+_090:
+    UpdateVar OPCODE_SET, BTLVAR_SIDE_EFFECT_PARAM, 16
+    Call 12
+    UpdateVar OPCODE_SET, BTLVAR_SIDE_EFFECT_PARAM, 19
+    Call 12
+    End
+_103:
+    UpdateVar OPCODE_SET, BTLVAR_SIDE_EFFECT_PARAM, 16
+    Call 12
+    End
+_110:
+    CfruAction 33, _143
+    UpdateMonData OPCODE_FLAG_OFF, 2, 59, 0x8000000
+    UpdateMonData OPCODE_SET, 2, 79, 0
+    End
+_124:
+    CfruAction 34, _144
+    UpdateMonData OPCODE_FLAG_ON, 2, 53, 0x4000000
+    UpdateMonDataFromVar OPCODE_SET, 2, 77, 15
+    Call 76
+    End
+_140:
+    CfruAction 35, _143
+_143:
+    End
+_144:
+    UpdateVar OPCODE_FLAG_ON, BTLVAR_MOVE_STATUS_FLAGS, 64
+    End

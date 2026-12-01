@@ -149,7 +149,11 @@ static int PoffinBerrySelection_LoadBerryTagApp(PoffinBerrySelectionData *data)
 
     u8 count = 0;
     for (u8 i = 0; i < NUM_BERRIES; i++) {
+#ifdef CFRU
+        u16 item = Item_ForBerryNumber(i);
+#else
         u8 item = Item_ForBerryNumber(i);
+#endif
 
         if (Bag_CanRemoveItem(bag, item, 1, data->heapID) == TRUE) {
             BerryTagData_Add(data->buffer, item, FALSE);

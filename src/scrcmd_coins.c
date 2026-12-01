@@ -51,7 +51,12 @@ BOOL ScrCmd_GetCoinsAmount(ScriptContext *ctx)
     SaveData *saveData = fieldSystem->saveData;
     u16 *coins = SaveData_GetCoins(saveData);
     u16 *destVar = ScriptContext_GetVarPointer(ctx);
+#ifdef CFRU
+    u32 value = Coins_GetValue(coins);
+    *destVar = value > 0xFFFF ? 0xFFFF : value;
+#else
     *destVar = (u16)Coins_GetValue(coins);
+#endif
 
     return FALSE;
 }

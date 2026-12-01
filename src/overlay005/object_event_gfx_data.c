@@ -2110,6 +2110,9 @@ const BerryGraphicsData gBerryGraphicsTable[NUM_BERRIES] = {
     BERRY_TREE_GFX(CUSTAP),
     BERRY_TREE_GFX(JABOCA),
     BERRY_TREE_GFX(ROWAP),
+#ifdef CFRU
+    BERRY_TREE_GFX(CHILAN), BERRY_TREE_GFX(JABOCA), BERRY_TREE_GFX(ROWAP),
+#endif
 };
 
 const ObjectEventGfxFieldAnimsInitialPosEntry gObjectEventGfxOverworldAnimsInitialPosTable[] = {

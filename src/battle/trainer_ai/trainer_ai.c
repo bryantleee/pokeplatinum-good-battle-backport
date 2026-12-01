@@ -1,3 +1,4 @@
+#include "battle/cfru/battle.h"
 #include "constants/battle/trainer_ai.h"
 
 #include <nitro.h>
@@ -253,6 +254,9 @@ void TrainerAI_Init(BattleSystem *battleSys, BattleContext *battleCtx, u8 battle
     if (battleSys->battleType & BATTLE_TYPE_DOUBLES) {
         AI_CONTEXT.thinkingMask |= AI_FLAG_TAG_STRATEGY;
     }
+#ifdef CFRU
+    Cfru_AIScoreMoves(battleSys, (u8 *)battleCtx, battler);
+#endif
 }
 
 u8 TrainerAI_Main(BattleSystem *battleSys, u8 battler)
@@ -366,6 +370,10 @@ static u8 TrainerAI_MainDoubles(BattleSystem *battleSys, BattleContext *battleCt
             continue;
         }
 
+#ifdef CFRU
+        // Each doubles candidate gets its own matchup score before the AI scripts run.
+        AI_CONTEXT.defender = battler;
+#endif
         TrainerAI_Init(battleSys, battleCtx, AI_CONTEXT.attacker, 0xf);
 
         // Record the last moves of enemy battlers
@@ -3244,7 +3252,11 @@ static int TrainerAI_MoveType(BattleSystem *battleSys, BattleContext *battleCtx,
         break;
     }
 
+#ifdef CFRU
+    return Cfru_MoveType(battleCtx, move, result, Battler_Ability(battleCtx, battler), battler);
+#else
     return result;
+#endif
 }
 
 /**
@@ -3899,6 +3911,9 @@ static BOOL TrainerAI_ShouldSwitch(BattleSystem *battleSys, BattleContext *battl
     int start, end;
     Pokemon *mon;
 
+#ifdef CFRU
+    if (Cfru_SwitchBlocked(battleSys, battleCtx, battler)) {
+#else
     // Don't try to make illegal switches
     // This definition is naive: the AI does not consider itself immune to Magnet Pull from an ally,
     // Shadow Tag if it also has Shadow Tag, Arena Trap if it is a Flying-type, or always able to switch
@@ -3909,6 +3924,7 @@ static BOOL TrainerAI_ShouldSwitch(BattleSystem *battleSys, BattleContext *battl
         || BattleSystem_CountAbility(battleSys, battleCtx, COUNT_ALL_BATTLERS_THEIR_SIDE, battler, ABILITY_ARENA_TRAP)
         || (BattleSystem_CountAbility(battleSys, battleCtx, COUNT_ALL_BATTLERS_EXCEPT_ME, battler, ABILITY_MAGNET_PULL)
             && MON_HAS_TYPE(battler, TYPE_STEEL))) {
+#endif
         return FALSE;
     }
 
@@ -3941,6 +3957,11 @@ static BOOL TrainerAI_ShouldSwitch(BattleSystem *battleSys, BattleContext *battl
         if (AI_PerishSongKO(battleCtx, battler)) {
             return TRUE;
         }
+#ifdef CFRU
+        if (Cfru_ChooseSwitch(battleSys, (u8 *)battleCtx, battler, TRUE) < MAX_PARTY_SIZE) {
+            return TRUE;
+        }
+#endif
 
         if (AI_CannotDamageWonderGuard(battleSys, battleCtx, battler)) {
             return TRUE;

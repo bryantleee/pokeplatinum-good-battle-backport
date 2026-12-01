@@ -35,12 +35,16 @@ String *MessageUtil_MoveName(u32 moveID, u32 heapID)
     MessageLoader *loader = MessageLoader_Init(MSG_LOADER_LOAD_ON_DEMAND, NARC_INDEX_MSGDATA__PL_MSG, TEXT_BANK_MOVE_NAMES, heapID);
 
     if (loader) {
+#ifdef CFRU
+        String *moveName = MessageLoader_GetNewString(loader, moveID);
+#else
         String *moveName = String_Init(MOVE_NAME_LEN, heapID);
 
         if (moveName) {
             MessageLoader_GetString(loader, moveID, moveName);
         }
 
+#endif
         MessageLoader_Free(loader);
         return moveName;
     }

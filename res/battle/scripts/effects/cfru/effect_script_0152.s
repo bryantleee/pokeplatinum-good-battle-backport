@@ -1,0 +1,14 @@
+#include "macros/btlcmd.inc"
+
+    CompareVarToValue OPCODE_EQU, BTLVAR_CURRENT_MOVE, 924, _016
+    UpdateVar OPCODE_SET, BTLVAR_SIDE_EFFECT_FLAGS_INDIRECT, -2147483643
+    UpdateVar OPCODE_FLAG_ON, BTLVAR_BATTLE_CTX_STATUS, 4
+    CalcCrit
+    CalcDamage
+    End
+_016:
+    UpdateVar OPCODE_SET, BTLVAR_SIDE_EFFECT_FLAGS_INDIRECT, -2147483641
+    UpdateVar OPCODE_FLAG_ON, BTLVAR_BATTLE_CTX_STATUS, 4
+    CalcCrit
+    CalcDamage
+    End

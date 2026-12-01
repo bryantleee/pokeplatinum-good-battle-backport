@@ -1310,6 +1310,28 @@ void PokemonSpriteManager_ClearHideShadows(PokemonSpriteManager *monSpriteMan, u
     monSpriteMan->hideShadows &= (value ^ -1);
 }
 
+#ifdef CFRU
+static void Cfru_EnlargeSprite(u8 *raw) {
+    int y, frame, distance, half;
+    for (y = 0; y < 80; y++) {
+        int sy = 79 - (79 - y)*4/5;
+        for (frame = 0; frame < 2; frame++) {
+            for (distance = 0; distance < 40; distance++) {
+                for (half = 0; half < 2; half++) {
+                    int x = half ? 79 - distance : distance;
+                    int sx = 40 + (x-40)*4/5;
+                    int source = sy*80 + frame*40 + sx/2;
+                    int dest = y*80 + frame*40 + x/2;
+                    int color = (raw[source] >> (4*(sx & 1))) & 15;
+                    int shift = (x & 1)*4;
+                    raw[dest] = (u8)((raw[dest] & ~(15 << shift)) | (color << shift));
+                }
+            }
+        }
+    }
+}
+#endif
+
 static void BufferPokemonSpriteCharData(PokemonSpriteManager *monSpriteMan)
 {
     NNSG2dCharacterData *charData;
@@ -1335,6 +1357,9 @@ static void BufferPokemonSpriteCharData(PokemonSpriteManager *monSpriteMan)
 
             PokemonSprite_Decrypt(rawCharData, monSpriteMan->sprites[i].template.narcID);
             TryDrawSpindaSpots(&monSpriteMan->sprites[i], rawCharData);
+#ifdef CFRU
+            if (monSpriteMan->sprites[i].template.dummy == 0xd5) Cfru_EnlargeSprite(rawCharData);
+#endif
 
             if (i == 3) {
                 for (y = 0; y < MON_SPRITE_HEIGHT; y++) {
@@ -1442,7 +1467,16 @@ static void BufferPokemonSpritePlttData(PokemonSpriteManager *monSpriteMan)
 
             monSpriteMan->plttData.fmt = plttData->fmt;
             rawPlttData = plttData->pRawData;
-
+#ifdef CFRU
+            if (monSpriteMan->sprites[i].template.dummy == 0xd5)
+                for (j = 1; j < PALETTE_SIZE; j++) {
+                    int c = rawPlttData[j];
+                    int r = ((c & 31)*3+31)/4;
+                    int g = (((c >> 5)&31)*3)/4;
+                    int b = (((c >> 10)&31)*3+12)/4;
+                    rawPlttData[j] = r | (g << 5) | (b << 10);
+                }
+#endif
             for (j = 0; j < PALETTE_SIZE; j++) {
                 monSpriteMan->plttRawData[j + PALETTE_SIZE * i] = rawPlttData[j];
                 monSpriteMan->plttRawDataUnfaded[j + PALETTE_SIZE * i] = rawPlttData[j];

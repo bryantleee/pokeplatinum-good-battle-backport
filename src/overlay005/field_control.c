@@ -1,5 +1,13 @@
 #include "overlay005/field_control.h"
 
+#ifdef CFRU
+#include "cfru_field_graphics.h"
+#endif
+#ifdef CFRU
+#include "cfru_field.h"
+#endif
+
+
 #include <nitro.h>
 #include <string.h>
 
@@ -175,6 +183,9 @@ void FieldInput_Update(FieldInput *input, FieldSystem *fieldSystem, u16 pressedK
 
 BOOL FieldInput_Process(const FieldInput *input, FieldSystem *fieldSystem)
 {
+#ifdef CFRU
+    CfruVisual_SyncPartner(fieldSystem);
+#endif
     if (input->dummy5 == FALSE && FieldSystem_RunInitScript(fieldSystem, INIT_SCRIPT_ON_FRAME_TABLE) == TRUE) {
         return TRUE;
     }
@@ -183,7 +194,11 @@ BOOL FieldInput_Process(const FieldInput *input, FieldSystem *fieldSystem)
     if (input->dummy5 == FALSE) {
         BOOL hasTwoAliveMons = Party_HasTwoAliveMons(SaveData_GetParty(fieldSystem->saveData));
 
+#ifdef CFRU
+        if (CfruVisual_TravelTrainer(fieldSystem)) {
+#else
         if (SystemFlag_CheckHasPartner(SaveData_GetVarsFlags(fieldSystem->saveData)) == TRUE) {
+#endif
             hasTwoAliveMons = TRUE;
         }
 
@@ -332,6 +347,12 @@ BOOL FieldInput_Process(const FieldInput *input, FieldSystem *fieldSystem)
 
     if (input->menu && FieldSystem_IsInValidLocation(fieldSystem) == TRUE) {
         Sound_PlayEffect(SEQ_SE_DP_WIN_OPEN_sseq);
+#ifdef CFRU
+        if (((input->heldKeys & PAD_BUTTON_L) != 0) != CfruField_Option(fieldSystem->saveData, CFRU_TOOLS_FIRST)) {
+            ScriptManager_Set(fieldSystem, 2058, NULL);
+            return TRUE;
+        }
+#endif
         StartMenu_Open(fieldSystem);
         return TRUE;
     }
@@ -938,7 +959,11 @@ static BOOL Field_UpdateSafari(FieldSystem *fieldSystem)
     u16 *steps = FieldOverworldState_GetSafariStepCount(SaveData_GetFieldOverworldState(fieldSystem->saveData));
     (*steps)++;
 
+#ifdef CFRU
+    if (*steps >= 600) {
+#else
     if (*steps >= 500) {
+#endif
         ScriptManager_Set(fieldSystem, SCRIPT_ID(SAFARI_GAME, 1), NULL);
         return TRUE;
     }

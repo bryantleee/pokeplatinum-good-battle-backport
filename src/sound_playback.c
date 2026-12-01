@@ -1,5 +1,9 @@
 #include "sound_playback.h"
 
+#ifdef CFRU
+#include "cfru_cry.h"
+#endif
+
 #include <nitro.h>
 #include <string.h>
 
@@ -335,11 +339,15 @@ BOOL Sound_PlayPokemonCry(u16 species, u8 form)
         waveID = shaymin_forms_sky_cry_swar;
     }
 
+#ifdef CFRU
+    waveID = CfruCry_GetBank(waveID);
+#else
     if (waveID != shaymin_forms_sky_cry_swar) {
         if (waveID > MAX_SPECIES || waveID == SPECIES_NONE) {
             waveID = bulbasaur_cry_swar;
         }
     }
+#endif
 
     if (waveID == chatot_cry_swar) {
         if (Sound_Impl_PlayChatotCry(*chatotCry, 0, SOUND_VOLUME_MAX, 0) == TRUE) {
@@ -425,11 +433,15 @@ BOOL Sound_PlayPokemonCryEx(enum PokemonCryMod cryMod, u16 species, int pan, int
         species = shaymin_forms_sky_cry_swar;
     }
 
+#ifdef CFRU
+    species = CfruCry_GetBank(species);
+#else
     if (species != shaymin_forms_sky_cry_swar) {
         if (species > MAX_SPECIES || species == SPECIES_NONE) {
             species = SPECIES_BULBASAUR;
         }
     }
+#endif
 
     waveOutPan = WAVE_OUT_PAN_CENTER + (pan / 2);
     echoVolume = volume - 30;

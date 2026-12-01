@@ -20,9 +20,17 @@
 
 static u32 Bag_GetPocketForItem(Bag *bag, u16 item, BagItem **outPocket, u32 *outMax, enum HeapID heapID);
 
+#ifdef CFRU
+#include "cfru_bag.inc"
+#endif
+
 int Bag_SaveSize(void)
 {
+#ifdef CFRU
+    return sizeof(RetailBag);
+#else
     return sizeof(Bag);
+#endif
 }
 
 Bag *Bag_New(enum HeapID heapID)
@@ -403,7 +411,11 @@ BagItem *Bag_GetItemSlot(Bag *bag, u16 pocketID, u16 slot)
 
 Bag *SaveData_GetBag(SaveData *saveData)
 {
+#ifdef CFRU
+    return &sPlayerBag;
+#else
     return SaveData_SaveTable(saveData, SAVE_TABLE_ENTRY_BAG);
+#endif
 }
 
 BagCursor *BagCursor_New(enum HeapID heapID)

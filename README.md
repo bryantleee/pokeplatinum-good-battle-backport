@@ -1,5 +1,7 @@
 # Pokémon Platinum
 
+Build the enhanced US Platinum cartridge with `make cfru`. The expansion guide describes the battle rules, field controls and save compatibility. [Platinum expansion guide](backport/README.md)
+
 This is a WIP decompilation of Pokémon Platinum. For instructions on how to set up the repository, please read [`INSTALL.md`](INSTALL.md).
 
 If you are interested in contributing, please read [`CONTRIBUTING.md`](/CONTRIBUTING.md).

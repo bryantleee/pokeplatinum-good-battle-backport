@@ -573,7 +573,11 @@ enum {
 #define WIN_LONG_MESSAGE_W      27
 #define WIN_LONG_MESSAGE_H      4
 #define WIN_GIVE_ITEM_OR_MAIL_W 12
+#ifdef CFRU
+#define WIN_GIVE_ITEM_OR_MAIL_H 8
+#else
 #define WIN_GIVE_ITEM_OR_MAIL_H 6
+#endif
 #define WIN_TEACH_MOVE_W        12
 #define WIN_TEACH_MOVE_H        8
 
@@ -633,7 +637,7 @@ static const WindowTemplate sTextWindows[] = {
     [WIN_TEMPLATE_GIVE_ITEM_OR_MAIL] = {
         .bgLayer = BG_LAYER_MAIN_0,
         .tilemapLeft = 19,
-        .tilemapTop = 17,
+        .tilemapTop = 23 - WIN_GIVE_ITEM_OR_MAIL_H,
         .width = WIN_GIVE_ITEM_OR_MAIL_W,
         .height = WIN_GIVE_ITEM_OR_MAIL_H,
         .palette = 0,

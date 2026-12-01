@@ -3,6 +3,10 @@
 // ScriptEntry table below.
 #define POKEPLATINUM_GLOBAL_SCRIPT_LABELS_COMMON_H
 
+#include "cfru_profile.h"
+#ifdef CFRU
+#include "generated/text_banks.h"
+#endif
 #include "macros/scrcmd.inc"
 #include "generated/distribution_events.h"
 #include "generated/player_transitions.h"
@@ -90,6 +94,9 @@
     ScriptEntry CommonScript_SetLookerBGM
     ScriptEntry CommonScript_FadeToDefaultMusic_4
     ScriptEntry CommonScript_GriseousOrbCouldNotBeRemoved
+#ifdef CFRU
+    ScriptEntry CommonScript_CfruPokeTools
+#endif
     ScriptEntryEnd
 
 CommonScript_Dummy2010:
@@ -1449,6 +1456,23 @@ CommonScript_HatchEgg:
 CommonScript_RepelsEffectWoreOff:
     PlaySE SE_CONFIRM_sseq_3
     LockAll
+#ifdef CFRU
+    .short SCRCMD_CFRUTOOLS, 12, 0, VAR_0x8000
+    GoToIfEq VAR_0x8000, ITEM_NONE, CfruRepelExpired
+    BufferItemName 0, VAR_0x8000
+    MessageFromBank TEXT_BANK_COMMON_STRINGS, CommonStrings_Text_Cfru129
+    ShowYesNoMenu VAR_RESULT
+    GoToIfNe VAR_RESULT, MENU_YES, CfruRepelDone
+    .short SCRCMD_CFRUTOOLS, 12, 1, VAR_0x8000
+    GoToIfEq VAR_0x8000, ITEM_NONE, CfruRepelExpired
+    MessageFromBank TEXT_BANK_COMMON_STRINGS, CommonStrings_Text_Cfru130
+    WaitABPress
+CfruRepelDone:
+    CloseMessage
+    ReleaseAll
+    End
+CfruRepelExpired:
+#endif
     Message CommonStrings_Text_RepelsEffectWoreOff
     WaitABPress
     CloseMessage
@@ -1704,3 +1728,7 @@ CommonScript_GriseousOrbCouldNotBeRemoved:
     End
 
     .balign 4, 0
+
+#ifdef CFRU
+#include "../../../backport/field/tools.s"
+#endif

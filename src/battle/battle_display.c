@@ -1,4 +1,8 @@
 #include "battle/battle_display.h"
+#ifdef CFRU
+#include "battle/cfru/display.h"
+#include "cfru_field.h"
+#endif
 
 #include <nitro.h>
 #include <string.h>
@@ -720,6 +724,9 @@ typedef struct CommandSetData {
 
 void BattleDisplay_InitTaskSetCommandSelection(BattleSystem *battleSys, BattlerData *battlerData, CommandSetMessage *message)
 {
+#ifdef CFRU
+    Cfru_RestoreAnimationBars(battleSys, NULL);
+#endif
     CommandSetData *commandSetData = Heap_Alloc(HEAP_ID_BATTLE, sizeof(CommandSetData));
     int i;
     MI_CpuClearFast(commandSetData, sizeof(CommandSetData));
@@ -3643,7 +3650,11 @@ static void Task_RecordingShowMoveSelectMenu(SysTask *task, void *data)
     } else {
         u16 move = BattleMon_Get(BattleSystem_GetBattleContext(moveSelectMenuData->battleSys), moveSelectMenuData->battler, BATTLEMON_MOVE_1 + (moveSlot - 1), NULL);
 
+#ifdef CFRU
+        if (!move || move >= 1256) {
+#else
         if (!move || move > MAX_MOVES - 1) {
+#endif
             BattleDisplay_StopPlayback(moveSelectMenuData->battleSys);
         }
     }
@@ -4802,10 +4813,17 @@ static void Task_SetMoveAnimation(SysTask *task, void *data)
         setMoveAnimationData->state++;
         break;
     case 4:
+#ifdef CFRU
+        Cfru_RenderTerrain(setMoveAnimationData->battleSys, FALSE);
+#endif
         BattleSystem_SetRedHPSoundFlag(setMoveAnimationData->battleSys, 2);
 
         if (setMoveAnimationData->hideHealthboxes) {
+#ifdef CFRU
+            Cfru_HideAnimationBars(setMoveAnimationData->battleSys, setMoveAnimationData);
+#else
             BattleSystem_HideHealthboxes(setMoveAnimationData->battleSys);
+#endif
         }
 
         if (setMoveAnimationData->hideShadows) {
@@ -4816,10 +4834,17 @@ static void Task_SetMoveAnimation(SysTask *task, void *data)
         setMoveAnimationData->state++;
         break;
     case 6:
+#ifdef CFRU
+        Cfru_RenderTerrain(setMoveAnimationData->battleSys, TRUE);
+#endif
         BattleSystem_SetRedHPSoundFlag(setMoveAnimationData->battleSys, 0);
 
         if (setMoveAnimationData->hideHealthboxes) {
+#ifdef CFRU
+            Cfru_RestoreAnimationBars(setMoveAnimationData->battleSys, setMoveAnimationData);
+#else
             BattleSystem_ShowHealthboxes(setMoveAnimationData->battleSys);
+#endif
         }
 
         if (setMoveAnimationData->hideShadows) {
@@ -4850,6 +4875,9 @@ static void Task_SetMoveAnimation(SysTask *task, void *data)
         setMoveAnimationData->state++;
         break;
     case 10:
+#ifdef CFRU
+        Cfru_RestoreAnimationBars(setMoveAnimationData->battleSys, setMoveAnimationData);
+#endif
         BattleController_EmitClearCommand(setMoveAnimationData->battleSys, setMoveAnimationData->battler, setMoveAnimationData->command);
         Heap_Free(data);
         SysTask_Done(task);
@@ -6367,12 +6395,16 @@ static void BattleDisplay_PopulateBattlerContext(BattleSystem *battleSys, MoveAn
 static void BattleDisplay_GetAnimHideFlags(u8 *hideHealthboxes, u8 *hideShadows, int animMode, int secondaryAnimID, u16 move)
 {
     if (animMode == 0) {
+#ifdef CFRU
+        hideHealthboxes[0] = CfruField_Option(SaveData_Ptr(), CFRU_HIDE_HP_BARS);
+#else
         if ((MoveTable_LoadParam(move, MOVEATTRIBUTE_FLAGS) & MOVE_FLAG_HIDES_HP_GAUGES) == 0) { // MOVE_FLAG_HIDES_HP_GAUGES when true makes healthboxes visible
             hideHealthboxes[0] = 1;
         } else {
             hideHealthboxes[0] = 0;
         }
 
+#endif
         if (MoveTable_LoadParam(move, MOVEATTRIBUTE_FLAGS) & MOVE_FLAG_HIDES_SHADOWS) {
             hideShadows[0] = 1;
         } else {

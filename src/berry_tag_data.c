@@ -1,3 +1,6 @@
+#ifdef CFRU
+#include "item.h"
+#endif
 #include "berry_tag_data.h"
 
 #include <nitro.h>
@@ -18,7 +21,12 @@ BerryTagData *BerryTagData_Alloc(u8 heapID)
 
 void BerryTagData_Add(BerryTagData *data, u16 item, u16 initial)
 {
+#ifdef CFRU
+    u16 berryID = Item_BerryNumber(item);
+    if (berryID >= NUM_BERRIES) return;
+#else
     u16 berryID = item - FIRST_BERRY_IDX;
+#endif
 
     Add(data->entries, berryID);
 

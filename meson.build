@@ -74,6 +74,18 @@ pokeplatinum_args = [
     '-DGAME_LANGUAGE=LANGUAGE_ENGLISH'
 ]
 
+cfru_profile = configuration_data()
+if get_option('cfru')
+    pokeplatinum_args += '-DCFRU'
+    cfru_profile.set('CFRU', 1)
+    if get_option('cfru_unbound')
+        pokeplatinum_args += ['-DCFRU_UNBOUND=1', '-DCFRU_UNBOUND_ABILITIES=1', '-DCFRU_PORTAL_POWER=1', '-DCFRU_UNBOUND_SNOWBALL=1']
+    endif
+elif get_option('cfru_unbound')
+    error('The optional expansion features require -Dcfru=true')
+endif
+configure_file(output: 'cfru_profile.h', configuration: cfru_profile)
+
 if get_option('gdb_debugging')
     pokeplatinum_args += '-DGDB_DEBUGGING'
 endif

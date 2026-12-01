@@ -1,3 +1,6 @@
+#ifdef CFRU
+#include "cfru_tools.h"
+#endif
 #include "applications/party_menu/main.h"
 
 #include <nitro.h>
@@ -437,6 +440,26 @@ static BOOL PartyMenu_Main(ApplicationManager *appMan, int *state)
     case PARTY_MENU_STATE_SELECT_SWITCH_SLOT: {
         u8 v1 = SelectSwitchSlot(partyMenu);
 
+#ifdef CFRU
+        if (partyMenu->choosingItemRecipient && (v1 == PARTY_MENU_INPUT_CONFIRM || v1 == PARTY_MENU_INPUT_CANCEL)) {
+            partyMenu->choosingItemRecipient = FALSE;
+            if (v1 == PARTY_MENU_INPUT_CONFIRM) {
+                Party *party = partyMenu->partyMenu->party;
+                int result = Cfru_SwapPartyItems(party, partyMenu->selectTargetSlot, partyMenu->currPartySlot);
+                for (int slot = 0; slot < Party_GetCurrentCount(party); slot++) {
+                    Pokemon *mon = Party_GetPokemonBySlotIndex(party, slot);
+                    partyMenu->partyMembers[slot].heldItem = Pokemon_GetValue(mon, MON_DATA_HELD_ITEM, NULL);
+                    PartyMenu_DrawMemberHeldItem(partyMenu, slot, partyMenu->partyMembers[slot].heldItem);
+                }
+                PartyMenu_ResetCursor(partyMenu);
+                PartyMenu_PrintLongMessage(partyMenu, PartyMenu_Text_CfruInvalid + result, TRUE);
+                *state = PARTY_MENU_STATE_PRINTING;
+            } else {
+                *state = PARTY_MENU_STATE_DEFAULT;
+            }
+            break;
+        }
+#endif
         if (v1 == PARTY_MENU_INPUT_CONFIRM) {
             *state = PARTY_MENU_STATE_DO_SWITCH;
         } else if (v1 == PARTY_MENU_INPUT_CANCEL) {

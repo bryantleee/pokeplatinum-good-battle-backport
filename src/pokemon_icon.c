@@ -7,6 +7,15 @@
 #include "constants/species.h"
 
 #include "pokemon.h"
+#ifdef CFRU
+#include "cfru_species.h"
+static const u8 sCfruBaseIconPalettes[] = {
+#include "../res/cfru_data/icon_palettes.inc"
+};
+static const u8 sCfruFormIconPalettes[] = {
+#include "../res/cfru_data/regional_palettes.inc"
+};
+#endif
 
 #include "res/pokemon/pl_poke_icon.naix"
 #include "res/pokemon/species_icon_palettes.h"
@@ -44,6 +53,11 @@ u32 PokeIconSpriteIndex(u32 species, u32 isEgg, u32 form)
         return IconTilesIndex(ICON_EGG);
     }
 
+#ifdef CFRU
+    int index = Cfru_RegionalIndex(species, form);
+    if (index >= 0 && species != SPECIES_ROTOM && species != SPECIES_GIRATINA && species != SPECIES_SHAYMIN) return 547 + 412 + index;
+    if (Cfru_HasExpandedSpecies(species)) return 547 + species - CFRU_FIRST_SPECIES;
+#endif
     form = Pokemon_SanitizeFormId(species, form);
 
     if (form != 0) {
@@ -95,6 +109,10 @@ u16 BoxPokemon_IconFormOffset(const BoxPokemon *boxMon)
 {
     u32 speciesOrEgg = BoxPokemon_GetValue((BoxPokemon *)boxMon, MON_DATA_SPECIES_OR_EGG, NULL);
 
+#ifdef CFRU
+    u32 form = BoxPokemon_GetValue((BoxPokemon *)boxMon, MON_DATA_FORM, NULL);
+    if (Cfru_RegionalIndex(speciesOrEgg, form) >= 0) return form;
+#endif
     switch (speciesOrEgg) {
     case SPECIES_UNOWN:
         return BoxPokemon_GetForm((BoxPokemon *)boxMon);
@@ -120,6 +138,12 @@ const u8 PokeIconPaletteIndex(u32 species, u32 form, u32 isEgg)
         } else {
             species = ICON_EGG;
         }
+#ifdef CFRU
+    } else if (Cfru_RegionalIndex(species, form) >= 0 && species != SPECIES_ROTOM && species != SPECIES_GIRATINA && species != SPECIES_SHAYMIN) {
+        return sCfruFormIconPalettes[Cfru_RegionalIndex(species, form)];
+    } else if (Cfru_HasExpandedSpecies(species)) {
+        return sCfruBaseIconPalettes[species - CFRU_FIRST_SPECIES];
+#endif
     } else if (species > NATIONAL_DEX_COUNT) {
         species = SPECIES_NONE;
     } else if (form != 0) {

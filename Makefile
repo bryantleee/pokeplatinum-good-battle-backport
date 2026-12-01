@@ -139,7 +139,7 @@ configure: $(BUILD)/build.ninja
 
 $(BUILD)/build.ninja: | $(BUILD) $(SKREW_EXE) meson $(LSFGEN_OUT)
 	$(MESON) setup \
-		-Drevision=$(ROM_REVISION) \
+		-Drevision=$(ROM_REVISION) $(PROFILE_OPTIONS) \
 		--wrap-mode=nopromote \
 		--native-file=meson/$(NATIVE) \
 		--cross-file=meson/$(CROSS) \
@@ -172,3 +172,10 @@ skrewup: skrewrm skrew
 
 $(SKREW_EXE):
 	SKREW_SYS=$(SKREW_SYS) SKREW_VER=$(SKREW_VER) SKREW_DIR=$(SKREW_DIR) $(SKREW_GET)
+
+.PHONY: cfru cfru-unbound
+cfru:
+	$(MAKE) BUILD=build-cfru PROFILE_OPTIONS="-Dcfru=true" rom
+
+cfru-unbound:
+	$(MAKE) BUILD=build-cfru-unbound PROFILE_OPTIONS="-Dcfru=true -Dcfru_unbound=true" rom

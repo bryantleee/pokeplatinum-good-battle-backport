@@ -12,6 +12,15 @@
 
 #include "res/text/bank/pokemon_storage_system.h"
 
+#ifdef CFRU
+#include "cfru_storage.h"
+#include "cfru_storage.inc"
+#else
+#define BOX_AT(pc, i) ((pc)->boxMons[i])
+#define NAME_AT(pc, i) ((pc)->names[i])
+#define WALLPAPER_AT(pc, i) ((pc)->wallpapers[i])
+#endif
+
 static void PCBoxes_InitInternal(PCBoxes *pcBoxes);
 
 void PCBoxes_Init(PCBoxes *pcBoxes)
@@ -28,14 +37,14 @@ u32 PCBoxes_SaveSize(void)
 static void PCBoxes_InitInternal(PCBoxes *pcBoxes)
 {
     u32 boxID, i;
-    for (boxID = 0; boxID < MAX_PC_BOXES; boxID++) {
+    for (boxID = 0; boxID < RETAIL_PC_BOXES; boxID++) {
         for (i = 0; i < MAX_MONS_PER_BOX; i++) {
-            BoxPokemon_Init(&pcBoxes->boxMons[boxID][i]);
+            BoxPokemon_Init(&BOX_AT(pcBoxes, boxID)[i]);
         }
     }
 
-    for (boxID = 0, i = 0; boxID < MAX_PC_BOXES; boxID++) {
-        pcBoxes->wallpapers[boxID] = i++;
+    for (boxID = 0, i = 0; boxID < RETAIL_PC_BOXES; boxID++) {
+        WALLPAPER_AT(pcBoxes, boxID) = i++;
 
         if (i >= MAX_DEFAULT_WALLPAPERS) {
             i = 0;
@@ -46,14 +55,17 @@ static void PCBoxes_InitInternal(PCBoxes *pcBoxes)
 
     MessageLoader *messageLoader = MessageLoader_Init(MSG_LOADER_LOAD_ON_DEMAND, NARC_INDEX_MSGDATA__PL_MSG, TEXT_BANK_POKEMON_STORAGE_SYSTEM, HEAP_ID_SYSTEM);
     if (messageLoader) {
-        for (boxID = 0; boxID < MAX_PC_BOXES; boxID++) {
-            MessageLoader_Get(messageLoader, PokemonStorageSystem_Text_Box1 + boxID, pcBoxes->names[boxID]);
+        for (boxID = 0; boxID < RETAIL_PC_BOXES; boxID++) {
+            MessageLoader_Get(messageLoader, PokemonStorageSystem_Text_Box1 + boxID, NAME_AT(pcBoxes, boxID));
         }
 
         MessageLoader_Free(messageLoader);
     }
 
     pcBoxes->currentBoxID = 0;
+#ifdef CFRU
+    CfruStorage_Init();
+#endif
 }
 
 BOOL PCBoxes_TryStoreBoxMon(PCBoxes *pcBoxes, BoxPokemon *boxMon)
@@ -87,8 +99,8 @@ BOOL PCBoxes_TryStoreBoxMonInBox(PCBoxes *pcBoxes, u32 boxID, BoxPokemon *boxMon
     }
 
     for (monPosInBox = 0; monPosInBox < MAX_MONS_PER_BOX; monPosInBox++) {
-        if (BoxPokemon_GetValue(&pcBoxes->boxMons[boxID][monPosInBox], MON_DATA_SPECIES, NULL) == SPECIES_NONE) {
-            pcBoxes->boxMons[boxID][monPosInBox] = *boxMon;
+        if (BoxPokemon_GetValue(&BOX_AT(pcBoxes, boxID)[monPosInBox], MON_DATA_SPECIES, NULL) == SPECIES_NONE) {
+            BOX_AT(pcBoxes, boxID)[monPosInBox] = *boxMon;
             SaveData_SetFullSaveRequired();
             return TRUE;
         }
@@ -107,7 +119,7 @@ BOOL PCBoxes_TryStoreBoxMonAt(PCBoxes *pcBoxes, u32 boxID, u32 monPosInBox, BoxP
     }
 
     if (boxID < MAX_PC_BOXES && monPosInBox < MAX_MONS_PER_BOX) {
-        pcBoxes->boxMons[boxID][monPosInBox] = *boxMon;
+        BOX_AT(pcBoxes, boxID)[monPosInBox] = *boxMon;
         SaveData_SetFullSaveRequired();
         return TRUE;
     } else {
@@ -124,7 +136,7 @@ void PCBoxes_InitBoxMonAt(PCBoxes *pcBoxes, u32 boxID, u32 monPosInBox)
     }
 
     if (monPosInBox < MAX_MONS_PER_BOX && boxID < MAX_PC_BOXES) {
-        BoxPokemon_Init(&pcBoxes->boxMons[boxID][monPosInBox]);
+        BoxPokemon_Init(&BOX_AT(pcBoxes, boxID)[monPosInBox]);
         SaveData_SetFullSaveRequired();
     } else {
         GF_ASSERT(FALSE);
@@ -142,7 +154,7 @@ u32 PCBoxes_FirstEmptyBox(const PCBoxes *pcBoxes)
 
     while (TRUE) {
         for (int monPosInBox = 0; monPosInBox < MAX_MONS_PER_BOX; monPosInBox++) {
-            if (BoxPokemon_GetValue(&pcBoxes->boxMons[boxID][monPosInBox], MON_DATA_SPECIES_EXISTS, NULL) == 0) {
+            if (BoxPokemon_GetValue(&BOX_AT(pcBoxes, boxID)[monPosInBox], MON_DATA_SPECIES_EXISTS, NULL) == 0) {
                 return boxID;
             }
         }
@@ -170,7 +182,7 @@ BOOL PCBoxes_TryGetNextAvailableSpace(const PCBoxes *pcBoxes, int *boxIndexDest,
 
     while (TRUE) {
         for (; monPosInBox < MAX_MONS_PER_BOX; monPosInBox++) {
-            if (BoxPokemon_GetValue(&pcBoxes->boxMons[boxID][monPosInBox], MON_DATA_SPECIES_EXISTS, NULL) == FALSE) {
+            if (BoxPokemon_GetValue(&BOX_AT(pcBoxes, boxID)[monPosInBox], MON_DATA_SPECIES_EXISTS, NULL) == FALSE) {
                 *boxIndexDest = boxID;
                 *monPosInBoxDest = monPosInBox;
                 return TRUE;
@@ -198,7 +210,7 @@ u32 PCBoxes_CountAllBoxMons(const PCBoxes *pcBoxes)
 
     for (boxID = 0; boxID < MAX_PC_BOXES; boxID++) {
         for (monPosInBox = 0; monPosInBox < MAX_MONS_PER_BOX; monPosInBox++) {
-            if (BoxPokemon_GetValue(&pcBoxes->boxMons[boxID][monPosInBox], MON_DATA_SPECIES_EXISTS, NULL)) {
+            if (BoxPokemon_GetValue(&BOX_AT(pcBoxes, boxID)[monPosInBox], MON_DATA_SPECIES_EXISTS, NULL)) {
                 count++;
             }
         }
@@ -220,7 +232,7 @@ void PCBoxes_SetCurrentBox(PCBoxes *pcBoxes, u32 boxID)
 u32 PCBoxes_GetWallpaper(const PCBoxes *pcBoxes, u32 boxID)
 {
     if (boxID < MAX_PC_BOXES) {
-        return pcBoxes->wallpapers[boxID];
+        return WALLPAPER_AT(pcBoxes, boxID);
     } else {
         GF_ASSERT(FALSE);
         return FALSE;
@@ -238,7 +250,7 @@ void PCBoxes_SetWallpaper(PCBoxes *pcBoxes, u32 boxID, u32 wallpaper)
             wallpaper += MAX_UNLOCKABLE_WALLPAPERS;
         }
 
-        pcBoxes->wallpapers[boxID] = wallpaper;
+        WALLPAPER_AT(pcBoxes, boxID) = wallpaper;
         SaveData_SetFullSaveRequired();
     } else {
         GF_ASSERT(FALSE);
@@ -252,7 +264,7 @@ void PCBoxes_BufferBoxName(const PCBoxes *pcBoxes, u32 boxID, String *dest)
     }
 
     if (boxID < MAX_PC_BOXES) {
-        String_CopyChars(dest, pcBoxes->names[boxID]);
+        String_CopyChars(dest, NAME_AT(pcBoxes, boxID));
     } else {
         GF_ASSERT(FALSE);
     }
@@ -265,7 +277,7 @@ void PCBoxes_RenameBox(PCBoxes *pcBoxes, u32 boxID, const String *newName)
     }
 
     if (boxID < MAX_PC_BOXES) {
-        String_ToChars(newName, pcBoxes->names[boxID], 20);
+        String_ToChars(newName, NAME_AT(pcBoxes, boxID), 20);
         SaveData_SetFullSaveRequired();
     }
 }
@@ -280,7 +292,7 @@ u32 PCBoxes_CountMonsInBox(const PCBoxes *pcBoxes, u32 boxID)
         u32 count = 0;
 
         for (int monPosInBox = 0; monPosInBox < MAX_MONS_PER_BOX; monPosInBox++) {
-            if (BoxPokemon_GetValue(&pcBoxes->boxMons[boxID][monPosInBox], MON_DATA_SPECIES_EXISTS, NULL)) {
+            if (BoxPokemon_GetValue(&BOX_AT(pcBoxes, boxID)[monPosInBox], MON_DATA_SPECIES_EXISTS, NULL)) {
                 count++;
             }
         }
@@ -303,8 +315,8 @@ u32 PCBoxes_CountNonEggMonsInBox(const PCBoxes *pcBoxes, u32 boxID)
         u32 count = 0;
 
         for (int monPosInBox = 0; monPosInBox < MAX_MONS_PER_BOX; monPosInBox++) {
-            if (BoxPokemon_GetValue(&pcBoxes->boxMons[boxID][monPosInBox], MON_DATA_SPECIES_EXISTS, NULL)) {
-                if (BoxPokemon_GetValue(&pcBoxes->boxMons[boxID][monPosInBox], MON_DATA_IS_EGG, NULL) == FALSE) {
+            if (BoxPokemon_GetValue(&BOX_AT(pcBoxes, boxID)[monPosInBox], MON_DATA_SPECIES_EXISTS, NULL)) {
+                if (BoxPokemon_GetValue(&BOX_AT(pcBoxes, boxID)[monPosInBox], MON_DATA_IS_EGG, NULL) == FALSE) {
                     count++;
                 }
             }
@@ -338,7 +350,7 @@ u32 PCBoxes_GetBoxMonData(const PCBoxes *pcBoxes, u32 boxID, u32 slot, enum Poke
         boxID = pcBoxes->currentBoxID;
     }
 
-    return BoxPokemon_GetValue((&pcBoxes->boxMons[boxID][slot]), pokemonData, dest);
+    return BoxPokemon_GetValue((&BOX_AT(pcBoxes, boxID)[slot]), pokemonData, dest);
 }
 
 void PCBoxes_SetBoxMonData(PCBoxes *pcBoxes, u32 boxID, u32 slot, enum PokemonDataParam pokemonData, void *value)
@@ -350,7 +362,7 @@ void PCBoxes_SetBoxMonData(PCBoxes *pcBoxes, u32 boxID, u32 slot, enum PokemonDa
         boxID = pcBoxes->currentBoxID;
     }
 
-    BoxPokemon_SetValue((&pcBoxes->boxMons[boxID][slot]), pokemonData, value);
+    BoxPokemon_SetValue((&BOX_AT(pcBoxes, boxID)[slot]), pokemonData, value);
     SaveData_SetFullSaveRequired();
 }
 
@@ -363,7 +375,7 @@ BoxPokemon *PCBoxes_GetBoxMonAt(const PCBoxes *pcBoxes, u32 boxID, u32 slot)
         boxID = pcBoxes->currentBoxID;
     }
 
-    return &pcBoxes->boxMons[boxID][slot];
+    return &BOX_AT(pcBoxes, boxID)[slot];
 }
 
 void PCBoxes_UnlockWallpaper(PCBoxes *pcBoxes, u32 wallpaper)

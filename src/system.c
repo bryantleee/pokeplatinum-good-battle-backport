@@ -133,7 +133,18 @@ static void InitHeapSystem(void)
         offset++;
     }
 
+#ifdef CFRU
+    /* The linked overlays determine the bottom of the DS arena. Keep room above
+     * the application heap for the four task queues and NitroFS allocation tables. */
+    HeapParam heaps[NELEMS(sHeapInitParams)];
+    memcpy(heaps, sHeapInitParams, sizeof(heaps));
+    u32 available = (u8 *)OS_GetArenaHi(OS_ARENA_MAIN) - (u8 *)OS_GetArenaLo(OS_ARENA_MAIN);
+    u32 reserved = HEAP_SIZE_SYSTEM + HEAP_SIZE_SAVE + HEAP_SIZE_DEBUG + 0xA000;
+    if (available < reserved + HEAP_SIZE_APPLICATION) heaps[HEAP_ID_APPLICATION].size = available - reserved;
+    Heap_InitSystem(heaps, NELEMS(heaps), HEAP_ID_MAX, offset);
+#else
     Heap_InitSystem(sHeapInitParams, NELEMS(sHeapInitParams), HEAP_ID_MAX, offset);
+#endif
 }
 
 void InitSystem(void)

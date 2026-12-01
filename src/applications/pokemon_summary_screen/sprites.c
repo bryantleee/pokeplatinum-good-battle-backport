@@ -1084,6 +1084,15 @@ void PokemonSummaryScreen_SetCaughtBallGfx(PokemonSummaryScreen *summaryScreen)
 {
     u32 ballMember;
 
+#ifdef CFRU
+    int item = summaryScreen->monData.originalBall;
+    if ((item >= ITEM_FAST_BALL && item <= ITEM_BEAST_BALL) || item == ITEM_PARK_BALL) {
+        ballMember = 137 + 2 * (item == ITEM_PARK_BALL ? 10 : item-ITEM_FAST_BALL);
+        SpriteSystem_ReplaceCharResObj(summaryScreen->spriteSys, summaryScreen->spriteMan, NARC_INDEX_GRAPHIC__PL_PST_GRA, ballMember, FALSE, 0);
+        SpriteSystem_ReplacePlttResObj(summaryScreen->spriteSys, summaryScreen->spriteMan, NARC_INDEX_GRAPHIC__PL_PST_GRA, ballMember+1, FALSE, 6);
+        return;
+    }
+#endif
     if (summaryScreen->monData.caughtBall == ITEM_NONE) {
         ballMember = master_ball_NCGR;
     } else {

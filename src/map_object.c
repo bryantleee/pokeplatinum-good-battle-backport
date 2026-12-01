@@ -1,5 +1,10 @@
 #include "map_object.h"
 
+#ifdef CFRU
+#include "cfru_field_graphics.h"
+#endif
+
+
 #include <nitro.h>
 #include <string.h>
 
@@ -427,6 +432,11 @@ void MapObjectMan_SaveAll(FieldSystem *fieldSystem, const MapObjectManager *mapO
     MapObject *mapObj;
 
     while (MapObjectMan_FindObjectWithStatus(mapObjMan, &mapObj, &v0, MAP_OBJ_STATUS_0)) {
+#ifdef CFRU
+        if (CfruVisual_IsTravelPartner(mapObj)) {
+            continue;
+        }
+#endif
         MapObject_Save(fieldSystem, mapObj, mapObjSave);
         mapObjSave++;
         param3--;
@@ -844,7 +854,9 @@ MapObject *MapObjMan_GetLocalMapObjByMovementType(const MapObjectManager *mapObj
 
     do {
         if (MapObject_CheckStatusFlag(mapObj, MAP_OBJ_STATUS_0) == TRUE && MapObject_GetMovementType(mapObj) == movementType) {
-            return mapObj;
+            {
+                return mapObj;
+            }
         }
 
         mapObj++;

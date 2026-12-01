@@ -143,6 +143,12 @@ void Item_LoadDescription(String *dst, u16 item, u16 heapID)
 
 s32 Item_LoadParam(u16 item, enum ItemDataParam param, enum HeapID heapID)
 {
+#ifdef CFRU
+    if (param == ITEM_PARAM_PRICE && item >= ITEM_RELIC_VASE && item <= ITEM_RELIC_CROWN) {
+        static const u32 prices[] = { 100000, 200000, 400000, 600000 };
+        return prices[item - ITEM_RELIC_VASE];
+    }
+#endif
     ItemData *itemData = (ItemData *)Item_Load(item, 0, heapID);
     s32 val = Item_Get(itemData, param);
     Heap_FreeExplicit(heapID, itemData);
@@ -295,6 +301,9 @@ static s32 ItemPartyParam_Get(ItemPartyParam *partyParam, enum ItemDataParam att
 
 u16 Item_MoveForTMHM(u16 item)
 {
+#ifdef CFRU
+    if (item >= ITEM_TM93 && item <= ITEM_TM100) return sTMHMMoves[100 + item - ITEM_TM93];
+#endif
     if (item < ITEM_TM01 || item > ITEM_HM08) {
         return MOVE_NONE;
     }
@@ -316,6 +325,9 @@ u8 Item_IsHMMove(u16 move)
 
 u8 Item_TMHMNumber(u16 item)
 {
+#ifdef CFRU
+    if (item >= ITEM_TM93 && item <= ITEM_TM100) return 100 + item - ITEM_TM93;
+#endif
     if (item < ITEM_TM01 || item > ITEM_HM08) {
         return ITEM_NONE;
     }
@@ -367,6 +379,10 @@ u8 Item_IsBerry(u16 item)
 
 u8 Item_BerryNumber(u16 item)
 {
+#ifdef CFRU
+    if (item >= ITEM_ROSELI_BERRY && item <= ITEM_MARANGA_BERRY) return 64 + item - ITEM_ROSELI_BERRY;
+    if (item > LAST_BERRY_IDX) return BERRY_ID_NONE;
+#endif
     if (item < ITEM_CHERI_BERRY) {
         return BERRY_ID_NONE;
     }
@@ -394,6 +410,9 @@ u8 Item_IsHerbalMedicine(u16 item)
 void *ItemTable_Load(enum HeapID heapID)
 {
     int maxItem = Item_FileID(NUM_ITEMS, ITEM_FILE_TYPE_DATA);
+#ifdef CFRU
+    maxItem++;
+#endif
     return NARC_AllocAndReadFromMemberByIndexPair(NARC_INDEX_ITEMTOOL__ITEMDATA__PL_ITEM_DATA, 0, heapID, 0, sizeof(ItemData) * maxItem);
 }
 

@@ -11,7 +11,11 @@ static void LoadMoveEntry(int move, MoveTable *entry);
 
 void MoveTable_Load(void *buf)
 {
+#ifdef CFRU
+    NARC_ReadFromMemberByIndexPair(buf, NARC_INDEX_POKETOOL__WAZA__PL_WAZA_TBL, 0, 0, sizeof(MoveTable) * 1256);
+#else
     NARC_ReadFromMemberByIndexPair(buf, NARC_INDEX_POKETOOL__WAZA__PL_WAZA_TBL, 0, 0, sizeof(MoveTable) * MAX_MOVES);
+#endif
 }
 
 u32 MoveTable_LoadParam(int move, enum MoveAttribute param)

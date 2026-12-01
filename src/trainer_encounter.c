@@ -92,6 +92,15 @@ BOOL FieldSystem_CheckForTrainersWantingBattle(FieldSystem *fieldSystem, BOOL ha
         return FALSE;
     }
 
+#ifdef CFRU
+    int x = PlayerAvatar_GetXPos(playerAvatar);
+    int z = PlayerAvatar_GetZPos(playerAvatar);
+    int tx = MapObject_GetX(trainer.trainerMapObj);
+    int tz = MapObject_GetZ(trainer.trainerMapObj);
+    if ((x == tx) != (z == tz)) {
+        PlayerAvatar_TryFace(playerAvatar, GetDirectionBetweenPoints(x, z, tx, tz));
+    }
+#endif
     if (!trainer.isDoubleBattle) {
         ApproachingTrainerTemplate trainerTwo;
 

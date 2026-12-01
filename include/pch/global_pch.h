@@ -14,6 +14,9 @@ typedef unsigned short wchar_t;
 #include "global/assert.h"
 #include "global/config.h" // MUST COME BEFORE ANY OTHER GAMEFREAK HEADERS
 #include "global/pm_version.h"
+#ifdef CFRU
+#include "constants/cfru_data.h"
+#endif
 
 #define NELEMS(a)                     (sizeof(a) / sizeof(*(a)))
 #define SNELEMS(a)                    ((int)(sizeof(a) / sizeof(*(a))))

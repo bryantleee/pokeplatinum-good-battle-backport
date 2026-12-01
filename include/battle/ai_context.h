@@ -42,7 +42,15 @@ typedef struct AIContext {
 
     u8 selectedTarget[MAX_BATTLERS];
 
+#ifdef CFRU
+    // The retail move bank begins on a halfword boundary. Keep the following
+    // fields at their original positions for the shared Diamond battle hooks.
+    u16 moveTableAlignment;
+    MoveTable *moveTable;
+    u8 retailMoveBankSpace[sizeof(MoveTable) * MAX_MOVES - sizeof(u16) - sizeof(MoveTable *)];
+#else
     MoveTable moveTable[MAX_MOVES];
+#endif
     ItemData *itemTable;
 
     u16 padding1DD0[4]; // unused

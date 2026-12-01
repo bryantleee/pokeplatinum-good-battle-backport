@@ -3,6 +3,13 @@ naix_headers = []
 h_headers = []
 embed_headers = []
 
+cfru_resource_driver = []
+cfru_resource_sources = []
+if get_option('cfru')
+    cfru_resource_driver = [find_program('python3'), files('cfru_data/resources.py')]
+    cfru_resource_sources = files('cfru_data/archive.py', 'cfru_data/catalog.zip', 'cfru_data/regional.inc')
+endif
+
 ### PREBUILT FILES ###
 subdir('prebuilt')
 

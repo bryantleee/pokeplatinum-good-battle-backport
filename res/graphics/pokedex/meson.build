@@ -283,7 +283,8 @@ pokedex_graphics_narc = custom_target('zukan.narc',
         sprites_nanr,
         palettes_nclr,
     ],
-    command: [
+    depend_files: cfru_resource_sources + files('../../cfru_data/dex_badge.zip'),
+    command: (get_option('cfru') ? cfru_resource_driver + ['dexbadge','@OUTDIR@'] : []) + [
         nitroarc_exe,
         '--create',
         '--index',

@@ -5,8 +5,15 @@
 
 #include "heap.h"
 #include "pokemon.h"
+#ifdef CFRU
+#include "cfru_species.h"
+#endif
 
+#ifdef CFRU
+#define MAX_NUMBER_REMINDER_MOVES 255
+#else
 #define MAX_NUMBER_REMINDER_MOVES 22
+#endif
 
 #define GET_LEVEL(move) ((move & 0xfe00) >> 9)
 #define GET_MOVE(move)  ((move & 0x1ff) >> 0)
@@ -36,7 +43,7 @@ u16 *MoveReminderData_GetMoves(Pokemon *mon, enum HeapID heapID)
         currentMoves[i] = Pokemon_GetValue(mon, MON_DATA_MOVE1 + i, NULL);
     }
 
-    u16 *levelUpMoves = Heap_Alloc(heapID, MAX_NUMBER_REMINDER_MOVES * sizeof(u16));
+    LevelUpEntry *levelUpMoves = Heap_Alloc(heapID, sizeof(SpeciesLearnset));
     u16 *reminderMoves = Heap_Alloc(heapID, MAX_NUMBER_REMINDER_MOVES * sizeof(u16));
 
     Pokemon_LoadLevelUpMovesOf(species, form, levelUpMoves);
@@ -47,10 +54,10 @@ u16 *MoveReminderData_GetMoves(Pokemon *mon, enum HeapID heapID)
         if (levelUpMoves[i] == LEVEL_UP_MOVESET_TERMINATOR) {
             reminderMoves[j] = LEVEL_UP_MOVESET_TERMINATOR;
             break;
-        } else if (GET_LEVEL(levelUpMoves[i]) > level) {
+        } else if (LEARNSET_LEVEL(levelUpMoves[i]) > level) {
             continue;
         } else {
-            levelUpMoves[i] = GET_MOVE(levelUpMoves[i]);
+            levelUpMoves[i] = LEARNSET_MOVE(levelUpMoves[i]);
 
             for (h = 0; h < LEARNED_MOVES_MAX; h++) {
                 if (levelUpMoves[i] == currentMoves[h]) {
@@ -73,6 +80,10 @@ u16 *MoveReminderData_GetMoves(Pokemon *mon, enum HeapID heapID)
         }
     }
 
+#ifdef CFRU
+    j = Cfru_AppendTutors(species, form, reminderMoves, j, currentMoves);
+    reminderMoves[j] = LEVEL_UP_MOVESET_TERMINATOR;
+#endif
     Heap_Free(levelUpMoves);
 
     return reminderMoves;

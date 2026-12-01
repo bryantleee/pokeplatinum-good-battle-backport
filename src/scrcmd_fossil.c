@@ -22,6 +22,12 @@ static const struct {
     { .item = ITEM_CLAW_FOSSIL, .species = SPECIES_ANORITH },
     { .item = ITEM_ARMOR_FOSSIL, .species = SPECIES_SHIELDON },
     { .item = ITEM_SKULL_FOSSIL, .species = SPECIES_CRANIDOS },
+#ifdef CFRU
+    { .item = ITEM_COVER_FOSSIL, .species = SPECIES_TIRTOUGA },
+    { .item = ITEM_PLUME_FOSSIL, .species = SPECIES_ARCHEN },
+    { .item = ITEM_JAW_FOSSIL, .species = SPECIES_TYRUNT },
+    { .item = ITEM_SAIL_FOSSIL, .species = SPECIES_AMAURA },
+#endif
 };
 BOOL ScrCmd_GetFossilCount(ScriptContext *ctx)
 {

@@ -1,3 +1,6 @@
+#ifdef CFRU
+#include "cfru_field.h"
+#endif
 #include "field_overworld_state.h"
 
 #include <nitro.h>
@@ -87,6 +90,10 @@ void FieldOverworldState_SetWeather(FieldOverworldState *fieldState, u16 weather
 
 u16 FieldOverworldState_GetBlackOutWarpId(const FieldOverworldState *fieldState)
 {
+#ifdef CFRU
+    if (fieldState->padding_9A[0] & (1 << CFRU_FIXED_BLACKOUT))
+        return fieldState->padding_9A[3] | (fieldState->padding_9A[4] << 8);
+#endif
     return fieldState->blackOutWarpId;
 }
 
@@ -151,3 +158,35 @@ void FieldSystem_LoadObjects(FieldSystem *fieldSystem)
     MapObjectSave *mapObjSave = ((FieldOverworldSave *)SaveData_GetFieldOverworldSave(fieldSystem->saveData))->unk_00;
     MapObjectMan_LoadAllObjects(fieldSystem->mapObjMan, mapObjSave, 64);
 }
+
+#ifdef CFRU
+
+BOOL CfruField_Option(SaveData *save, enum CfruFieldOption option)
+{
+    return (SaveData_GetFieldOverworldState(save)->padding_9A[0] & (1 << option)) != 0;
+}
+int CfruField_Wardrobe(SaveData *save) { return SaveData_GetFieldOverworldState(save)->padding_9A[1] & 15; }
+int CfruField_Appearance(SaveData *save) { return SaveData_GetFieldOverworldState(save)->padding_9A[1] >> 4; }
+int CfruField_Partner(SaveData *save) { return SaveData_GetFieldOverworldState(save)->padding_9A[2]; }
+void CfruField_SetOption(SaveData *save, enum CfruFieldOption option, BOOL enabled)
+{
+    u8 *settings = SaveData_GetFieldOverworldState(save)->padding_9A;
+    if (enabled) settings[0] |= 1 << option;
+    else settings[0] &= ~(1 << option);
+}
+#include "party.h"
+#include "pokemon.h"
+int CfruField_ScaledLevel(SaveData *save, enum CfruFieldOption option, int original)
+{
+    if (!CfruField_Option(save, option)) return original;
+    Party *party = SaveData_GetParty(save);
+    int level = 0;
+    for (int slot = 0; slot < Party_GetCurrentCount(party); ++slot) {
+        Pokemon *mon = Party_GetPokemonBySlotIndex(party, slot);
+        if (Pokemon_GetValue(mon, MON_DATA_IS_EGG, NULL)) continue;
+        int candidate = Pokemon_GetValue(mon, MON_DATA_LEVEL, NULL);
+        if (!level || (option == CFRU_WILD_SCALE ? level > candidate : level < candidate)) level = candidate;
+    }
+    return level ? level : original;
+}
+#endif

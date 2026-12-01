@@ -1,3 +1,6 @@
+#ifdef CFRU
+#include "cfru_storage.h"
+#endif
 #include "applications/trade_room/application.h"
 
 #include <nitro.h>
@@ -2531,6 +2534,11 @@ static BOOL TradeRoom_HasUsablePartyAfterTrade(TradeRoom *tradeRoom)
 
 static int TradeRoom_ValidatePartyChecksums(TradeRoom *tradeRoom)
 {
+#ifdef CFRU
+    int ours = tradeRoom->selectedSlot[0], theirs = tradeRoom->selectedSlot[1] - MAX_PARTY_SIZE;
+    if ((unsigned)ours < Party_GetCurrentCount(tradeRoom->playerParty) && Cfru_TransferBlocked(&Party_GetPokemonBySlotIndex(tradeRoom->playerParty, ours)->box)) return TRADE_CHECKSUM_YOUR_MON_INVALID;
+    if ((unsigned)theirs < Party_GetCurrentCount(tradeRoom->partnerParty) && Cfru_TransferBlocked(&Party_GetPokemonBySlotIndex(tradeRoom->partnerParty, theirs)->box)) return TRADE_CHECKSUM_PARTNER_MON_INVALID;
+#endif
     int partyCount = Party_GetCurrentCount(tradeRoom->playerParty);
 
     for (int i = 0; i < partyCount; i++) {

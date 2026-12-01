@@ -20,6 +20,43 @@
 #include "savedata_misc.h"
 #include "string_gf.h"
 
+#ifdef CFRU
+#include "cfru_field.h"
+static void CustomizeTrainerParty(FieldBattleDTO *setup, int id) {
+    static const struct { u16 trainer, species; u8 evs[6]; } spreads[] = {
+#include "../backport/trainer_evs.inc"
+    };
+    u8 ball = ITEM_POKE_BALL;
+    switch (setup->trainer[id].header.trainerType) {
+    case TRAINER_CLASS_BUG_CATCHER:
+    case TRAINER_CLASS_FISHERMAN:
+    case TRAINER_CLASS_ELITE_FOUR_AARON: ball = ITEM_NET_BALL; break;
+    case TRAINER_CLASS_NINJA_BOY:
+    case TRAINER_CLASS_GALACTIC_GRUNT_MALE:
+    case TRAINER_CLASS_GALACTIC_GRUNT_FEMALE: ball = ITEM_DUSK_BALL; break;
+    case TRAINER_CLASS_GENTLEMAN:
+    case TRAINER_CLASS_SOCIALITE:
+    case TRAINER_CLASS_CHAMPION_CYNTHIA: ball = ITEM_LUXURY_BALL; break;
+    case TRAINER_CLASS_DRAGON_TAMER: ball = ITEM_ULTRA_BALL; break;
+    }
+    for (int i = 0; i < Party_GetCurrentCount(setup->parties[id]); ++i) {
+        Pokemon *mon = Party_GetPokemonBySlotIndex(setup->parties[id], i);
+        int species = Pokemon_GetValue(mon, MON_DATA_SPECIES, NULL);
+        Pokemon_SetValue(mon, MON_DATA_POKEBALL, &ball);
+        for (int j = 0; j < NELEMS(spreads); ++j) {
+            if (spreads[j].trainer != setup->trainerIDs[id] || spreads[j].species != species) continue;
+            for (int stat = 0; stat < 6; ++stat) {
+                u8 value = spreads[j].evs[stat];
+                Pokemon_SetValue(mon, MON_DATA_HP_EV + stat, &value);
+            }
+            Pokemon_CalcStats(mon);
+            break;
+        }
+    }
+}
+
+#endif
+
 static void TrainerData_BuildParty(FieldBattleDTO *dto, int battler, enum HeapID heapID);
 
 void Trainer_Encounter(FieldBattleDTO *dto, const SaveData *saveData, enum HeapID heapID)
@@ -45,6 +82,9 @@ void Trainer_Encounter(FieldBattleDTO *dto, const SaveData *saveData, enum HeapI
         }
 
         TrainerData_BuildParty(dto, i, heapID);
+#ifdef CFRU
+        CustomizeTrainerParty(dto, i);
+#endif
     }
 
     dto->battleType |= trdata.header.battleType;
@@ -203,6 +243,9 @@ static void TrainerData_BuildParty(FieldBattleDTO *dto, int battler, enum HeapID
             u16 species = trmon[i].species & 0x3FF;
             u8 form = (trmon[i].species & 0xFC00) >> TRAINER_MON_FORM_SHIFT;
 
+#ifdef CFRU
+            trmon[i].level = CfruField_ScaledLevel(SaveData_Ptr(), CFRU_TRAINER_SCALE, trmon[i].level);
+#endif
             rnd = trmon[i].ivScale + trmon[i].level + species + dto->trainerIDs[battler];
             LCRNG_SetSeed(rnd);
 
@@ -228,6 +271,9 @@ static void TrainerData_BuildParty(FieldBattleDTO *dto, int battler, enum HeapID
             u16 species = trmon[i].species & 0x3FF;
             u8 form = (trmon[i].species & 0xFC00) >> TRAINER_MON_FORM_SHIFT;
 
+#ifdef CFRU
+            trmon[i].level = CfruField_ScaledLevel(SaveData_Ptr(), CFRU_TRAINER_SCALE, trmon[i].level);
+#endif
             rnd = trmon[i].ivScale + trmon[i].level + species + dto->trainerIDs[battler];
             LCRNG_SetSeed(rnd);
 
@@ -258,6 +304,9 @@ static void TrainerData_BuildParty(FieldBattleDTO *dto, int battler, enum HeapID
             u16 species = trmon[i].species & 0x3FF;
             u8 form = (trmon[i].species & 0xFC00) >> TRAINER_MON_FORM_SHIFT;
 
+#ifdef CFRU
+            trmon[i].level = CfruField_ScaledLevel(SaveData_Ptr(), CFRU_TRAINER_SCALE, trmon[i].level);
+#endif
             rnd = trmon[i].ivScale + trmon[i].level + species + dto->trainerIDs[battler];
             LCRNG_SetSeed(rnd);
 
@@ -284,6 +333,9 @@ static void TrainerData_BuildParty(FieldBattleDTO *dto, int battler, enum HeapID
             u16 species = trmon[i].species & 0x3FF;
             u8 form = (trmon[i].species & 0xFC00) >> TRAINER_MON_FORM_SHIFT;
 
+#ifdef CFRU
+            trmon[i].level = CfruField_ScaledLevel(SaveData_Ptr(), CFRU_TRAINER_SCALE, trmon[i].level);
+#endif
             rnd = trmon[i].ivScale + trmon[i].level + species + dto->trainerIDs[battler];
             LCRNG_SetSeed(rnd);
 

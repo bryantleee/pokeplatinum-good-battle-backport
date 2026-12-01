@@ -1,4 +1,8 @@
 #include "applications/pc_boxes/application_manager.h"
+#ifdef CFRU
+#include "cfru_tools.h"
+#include "cfru_storage.h"
+#endif
 
 #include <nitro.h>
 #include <string.h>
@@ -403,6 +407,15 @@ static int BoxAppMan_CursorInBoxInputHandler(BoxApplicationManager *boxAppMan)
 {
     switch (boxAppMan->cursorLocationHandlerState) {
     case CURSOR_IN_BOX_WAIT_FOR_INPUT:
+#ifdef CFRU
+        if (Cfru_ChoosingBoxMon() && JOY_NEW(PAD_BUTTON_A | PAD_BUTTON_B)) {
+            if (JOY_NEW(PAD_BUTTON_B) || BoxApp_IsMonAvailableToCursor(&boxAppMan->boxApp)) {
+                if (JOY_NEW(PAD_BUTTON_A)) Cfru_ChooseBoxMon(BoxApp_GetCurrentBox(&boxAppMan->boxApp), BoxApp_GetCursorBoxPosition(&boxAppMan->boxApp));
+                BoxAppMan_RegisterCursorLocationInputHandler(boxAppMan, BoxAppMan_LogOffScreenFade);
+            }
+            break;
+        }
+#endif
         if (JOY_NEW(PAD_BUTTON_A)) {
             if (BoxApp_IsMonAvailableToCursor(&boxAppMan->boxApp)) {
                 if (BoxApp_GetBoxMode(&boxAppMan->boxApp) != PC_MODE_MOVE_ITEMS) {
@@ -1954,6 +1967,12 @@ static BOOL BoxAppMan_OnLastAliveMon(BoxApplicationManager *boxAppMan)
 
 static BOOL BoxAppMan_CheckReleaseMonValid(BoxApplicationManager *boxAppMan, int *destBoxMessageID)
 {
+#ifdef CFRU
+    if (Cfru_TransferBlocked(BoxApp_GetPreviewedBoxMon(&boxAppMan->boxApp))) {
+        *destBoxMessageID = BoxText_CfruSeparateFusion;
+        return FALSE;
+    }
+#endif
     if (BoxApp_GetPreviewedMonValue(&boxAppMan->boxApp, MON_DATA_SANITY_IS_EGG, NULL)) {
         *destBoxMessageID = BoxText_CantReleaseEgg;
         return FALSE;

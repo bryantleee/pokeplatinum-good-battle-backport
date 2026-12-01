@@ -96,7 +96,11 @@ static BOOL FieldTask_RunScript(FieldTask *taskManager)
     case 0:
         scriptManager->ctx[SCRIPT_CONTEXT_MAIN] = ScriptContext_CreateAndStart(fieldSystem, scriptManager->scriptID);
         scriptManager->numActiveContexts = 1;
+#ifdef CFRU
+        scriptManager->strTemplate = StringTemplate_New(12, 128, HEAP_ID_FIELD2);
+#else
         scriptManager->strTemplate = StringTemplate_New(8, 64, HEAP_ID_FIELD2);
+#endif
         scriptManager->msgBuf = String_Init(1024, HEAP_ID_FIELD2);
         scriptManager->tmpBuf = String_Init(1024, HEAP_ID_FIELD2);
         scriptManager->state++;

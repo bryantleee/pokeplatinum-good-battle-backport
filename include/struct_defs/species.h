@@ -7,7 +7,17 @@
 
 #define MAX_EVOLUTIONS 7
 
-#define MAX_LEARNSET_ENTRIES        20
+#ifdef CFRU
+typedef u32 LevelUpEntry;
+#define MAX_LEARNSET_ENTRIES 50
+#define LEARNSET_LEVEL(v) ((v) >> 16)
+#define LEARNSET_MOVE(v) ((v) & 0xffff)
+#else
+typedef u16 LevelUpEntry;
+#define MAX_LEARNSET_ENTRIES 20
+#define LEARNSET_LEVEL(v) (((v) & 0xfe00) >> 9)
+#define LEARNSET_MOVE(v) ((v) & 0x1ff)
+#endif
 #define LEARNSET_NO_MOVE_TO_LEARN   0
 #define LEARNSET_MOVE_ALREADY_KNOWN 0xFFFE
 #define LEARNSET_ALL_SLOTS_FILLED   0xFFFF
@@ -64,8 +74,13 @@ typedef struct SpeciesEvolution {
 } SpeciesEvolution;
 
 typedef struct SpeciesLearnsetEntry {
+#ifdef CFRU
+    u16 move;
+    u16 level;
+#else
     u16 move : 9;
     u16 level : 7;
+#endif
 } SpeciesLearnsetEntry;
 
 // This struct is not explicitly used; it is provided to document and enforce the size of

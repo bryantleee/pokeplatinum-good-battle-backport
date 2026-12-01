@@ -149,6 +149,9 @@ static const SysTaskFunc sEncounterEffectTaskFuncs[] = {
 
     EncounterEffect_Frontier,
     EncounterEffect_Double
+#ifdef CFRU
+    , CfruMugshot_Render
+#endif
 };
 
 static const u8 Unk_ov5_021F9988[8] = {

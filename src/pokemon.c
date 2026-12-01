@@ -1,5 +1,12 @@
 #include "pokemon.h"
 
+#ifdef CFRU
+#include "cfru_field.h"
+#endif
+#ifdef CFRU
+#include "cfru_species.h"
+#endif
+
 #include <nitro.h>
 #include <string.h>
 
@@ -55,6 +62,31 @@
 
 #include "res/pokemon/regional_pokedex_size.h"
 #include "res/trainers/classes/trbgra.naix"
+
+#ifdef CFRU
+#include "constants/overworld_weather.h"
+#include "field_overworld_state.h"
+#include "cfru_evolution.inc.c"
+#include "battle/cfru/ability_popup.h"
+#include "cfru_field.h"
+#define PARTY_SIZE MAX_PARTY_SIZE
+#include "battle/cfru/mega.h"
+#undef PARTY_SIZE
+
+static void Cfru_LoadFusion(int species, int form, SpeciesData *data)
+{
+    const CfruMegaForm *fusion = Cfru_FusedForm(species, form);
+    if (fusion) {
+        memcpy(&data->baseStats.attack, fusion->baseStats, 5);
+        memcpy(data->types, fusion->types, 2);
+        data->abilities[0] = data->abilities[1] = fusion->ability;
+        if (species == SPECIES_CALYREX) {
+            data->tmLearnsetMasks[3] |= 1u << (Item_TMHMNumber(ITEM_TM96)-96);
+            if (form == 1) data->tmLearnsetMasks[3] |= 1u << (Item_TMHMNumber(ITEM_TM97)-96);
+        }
+    }
+}
+#endif
 
 #define FATEFUL_ENCOUNTER_LOCATION 3002
 
@@ -486,6 +518,13 @@ static void sub_02073E18(BoxPokemon *boxMon, int monSpecies, int monLevel, int m
     v1 = BoxPokemon_GetGender(boxMon);
 
     BoxPokemon_SetValue(boxMon, MON_DATA_GENDER, &v1);
+#ifdef CFRU
+    if (Cfru_GenderForm(monSpecies) && v1 == GENDER_FEMALE) {
+        u8 form = 1;
+        BoxPokemon_SetValue(boxMon, MON_DATA_FORM, &form);
+        BoxPokemon_CalcAbility(boxMon);
+    }
+#endif
     BoxPokemon_SetDefaultMoves(boxMon);
     BoxPokemon_ExitDecryptionContext(boxMon, reencrypt);
 }
@@ -1047,6 +1086,11 @@ static u32 BoxPokemon_GetDataInternal(BoxPokemon *boxMon, enum PokemonDataParam 
         break;
 
     case MON_DATA_FORM:
+#ifdef CFRU
+        if (monDataBlockA->species == SPECIES_XERNEAS) return 1;
+        if (monDataBlockA->species == SPECIES_SILVALLY && monDataBlockA->ability == ABILITY_RKS_SYSTEM)
+            return Cfru_MemoryType(monDataBlockA->heldItem);
+#endif
         result = monDataBlockB->form;
         break;
 
@@ -1218,6 +1262,12 @@ static u32 BoxPokemon_GetDataInternal(BoxPokemon *boxMon, enum PokemonDataParam 
 
     case MON_DATA_TYPE_1:
     case MON_DATA_TYPE_2:
+#ifdef CFRU
+        if (monDataBlockA->species == SPECIES_SILVALLY && monDataBlockA->ability == ABILITY_RKS_SYSTEM)
+            return Cfru_MemoryType(monDataBlockA->heldItem);
+        if (monDataBlockA->species == SPECIES_ARCEUS && monDataBlockA->ability == ABILITY_MULTITYPE && monDataBlockA->heldItem == ITEM_PIXIE_PLATE)
+            return TYPE_FAIRY;
+#endif
         if (monDataBlockA->species == SPECIES_ARCEUS && monDataBlockA->ability == ABILITY_MULTITYPE) {
             result = Pokemon_GetArceusTypeOf(Item_LoadParam(monDataBlockA->heldItem, ITEM_PARAM_HOLD_EFFECT, HEAP_ID_SYSTEM));
         } else {
@@ -1376,11 +1426,36 @@ static void BoxPokemon_SetDataInternal(BoxPokemon *boxMon, enum PokemonDataParam
         break;
 
     case MON_DATA_SPECIES:
+#ifdef CFRU
+        if (monDataBlockA->species != *u16Value) {
+            boxMon->hisuiProgress = 0;
+            monDataBlockB->form = Cfru_ResultForm(boxMon, monDataBlockA->species, monDataBlockB->form, *u16Value);
+        }
+#endif
         monDataBlockA->species = *u16Value;
         break;
 
     case MON_DATA_HELD_ITEM:
         monDataBlockA->heldItem = *u16Value;
+#ifdef CFRU
+        {
+            int species = monDataBlockA->species;
+            int form = Cfru_ItemForm(species, *u16Value);
+            if (form >= 0 && monDataBlockB->form != form
+                && (species != SPECIES_ARCEUS || monDataBlockA->ability == ABILITY_MULTITYPE)) {
+                monDataBlockB->form = form;
+                monDataBlockA->ability = SpeciesData_GetFormValue(species, form, SPECIES_DATA_ABILITY_1);
+                if (species == SPECIES_ZACIAN || species == SPECIES_ZAMAZENTA) {
+                    int move = species == SPECIES_ZACIAN ? MOVE_BEHEMOTH_BLADE : MOVE_BEHEMOTH_BASH;
+                    for (int i = 0; i < LEARNED_MOVES_MAX; i++)
+                        if (monDataBlockB->moves[i] == (form ? MOVE_IRON_HEAD : move))
+                            monDataBlockB->moves[i] = form ? move : MOVE_IRON_HEAD;
+                }
+            }
+            if (species == SPECIES_SILVALLY && monDataBlockA->ability == ABILITY_RKS_SYSTEM)
+                monDataBlockB->form = Cfru_MemoryType(*u16Value);
+        }
+#endif
         break;
 
     case MON_DATA_OT_ID:
@@ -2270,9 +2345,13 @@ void SpeciesData_Free(SpeciesData *speciesData)
 
 u32 SpeciesData_GetFormValue(int monSpecies, int monForm, enum SpeciesDataParam param)
 {
+#ifdef CFRU
+    SpeciesData *speciesData = SpeciesData_FromMonForm(monSpecies, monForm, HEAP_ID_SYSTEM);
+#else
     monSpecies = Pokemon_GetFormNarcIndex(monSpecies, monForm);
 
     SpeciesData *speciesData = SpeciesData_FromMonSpecies(monSpecies, HEAP_ID_SYSTEM);
+#endif
     u32 result = SpeciesData_GetValue(speciesData, param);
 
     SpeciesData_Free(speciesData);
@@ -2751,7 +2830,12 @@ static u8 BoxPokemon_IsShiny(BoxPokemon *boxMon)
 
 static inline BOOL Pokemon_InlineIsPersonalityShiny(u32 monOTID, u32 monPersonality)
 {
-    return (((monOTID & 0xFFFF0000) >> 16) ^ (monOTID & 0xFFFF) ^ ((monPersonality & 0xFFFF0000) >> 16) ^ (monPersonality & 0xFFFF)) < 8;
+    return (((monOTID & 0xFFFF0000) >> 16) ^ (monOTID & 0xFFFF) ^ ((monPersonality & 0xFFFF0000) >> 16) ^ (monPersonality & 0xFFFF))
+#ifdef CFRU
+        < 16;
+#else
+        < 8;
+#endif
 }
 
 u8 Pokemon_IsPersonalityShiny(u32 monOTID, u32 monPersonality)
@@ -2837,6 +2921,30 @@ void BuildPokemonSpriteTemplate(PokemonSpriteTemplate *spriteTemplate, u16 speci
     spriteTemplate->spindaSpots = 0;
     spriteTemplate->dummy = 0;
     spriteTemplate->personality = 0;
+#ifdef CFRU
+    if (form == 26) {
+        int original = Cfru_MaxArtwork(species, personality);
+        if ((original >= 0 || species != SPECIES_UNOWN) && original != 26) {
+            BuildPokemonSpriteTemplate(spriteTemplate, species, gender, face, shiny, original < 0 ? 0 : original, personality);
+            spriteTemplate->dummy = 0xd5;
+            return;
+        }
+    }
+    int addedForm = Cfru_FormSpriteIndex(species, form);
+    if (addedForm >= 0) {
+        spriteTemplate->narcID = NARC_INDEX_POKETOOL__POKEGRA__PL_OTHERPOKE;
+        if (form == 27 || form == 28) spriteTemplate->dummy = 0xd5;
+        spriteTemplate->character = 253 + 4 * addedForm + face / 2;
+        spriteTemplate->palette = 253 + 4 * addedForm + 2 + shiny;
+        return;
+    }
+    if (Cfru_HasExpandedSpecies(species)) {
+        spriteTemplate->narcID = NARC_INDEX_POKETOOL__POKEGRA__PL_POKEGRA;
+        spriteTemplate->character = species * 6 + face + (gender != GENDER_FEMALE);
+        spriteTemplate->palette = species * 6 + 4 + shiny;
+        return;
+    }
+#endif
     form = Pokemon_SanitizeFormId(species, form);
 
     switch (species) {
@@ -2939,6 +3047,9 @@ void BuildPokemonSpriteTemplate(PokemonSpriteTemplate *spriteTemplate, u16 speci
 
 u8 Pokemon_SanitizeFormId(u16 monSpecies, u8 monForm)
 {
+#ifdef CFRU
+    if (Cfru_FormSpriteIndex(monSpecies, monForm) >= 0) return monForm;
+#endif
     switch (monSpecies) {
     case SPECIES_BURMY:
         if (monForm > BURMY_FORM_COUNT - 1) {
@@ -3034,6 +3145,30 @@ static void BuildPokemonSpriteTemplateDP(PokemonSpriteTemplate *spriteTemplate, 
     spriteTemplate->dummy = 0;
     spriteTemplate->personality = 0;
 
+#ifdef CFRU
+    if (form == 26) {
+        int original = Cfru_MaxArtwork(species, personality);
+        if ((original >= 0 || species != SPECIES_UNOWN) && original != 26) {
+            BuildPokemonSpriteTemplate(spriteTemplate, species, gender, face, shiny, original < 0 ? 0 : original, personality);
+            spriteTemplate->dummy = 0xd5;
+            return;
+        }
+    }
+    int addedForm = Cfru_FormSpriteIndex(species, form);
+    if (addedForm >= 0) {
+        spriteTemplate->narcID = NARC_INDEX_POKETOOL__POKEGRA__PL_OTHERPOKE;
+        if (form == 27 || form == 28) spriteTemplate->dummy = 0xd5;
+        spriteTemplate->character = 253 + 4 * addedForm + face / 2;
+        spriteTemplate->palette = 253 + 4 * addedForm + 2 + shiny;
+        return;
+    }
+    if (Cfru_HasExpandedSpecies(species)) {
+        spriteTemplate->narcID = NARC_INDEX_POKETOOL__POKEGRA__PL_POKEGRA;
+        spriteTemplate->character = species * 6 + face + (gender != GENDER_FEMALE);
+        spriteTemplate->palette = species * 6 + 4 + shiny;
+        return;
+    }
+#endif
     form = Pokemon_SanitizeFormId(species, form);
 
     switch (species) {
@@ -3190,6 +3325,9 @@ u8 BoxPokemon_SpriteYOffset(BoxPokemon *boxMon, u8 face, BOOL preferDP)
 
 u8 LoadPokemonSpriteYOffset(u16 species, u8 gender, u8 face, u8 form, u32 personality)
 {
+#ifdef CFRU
+    if (Cfru_HasExpandedSpecies(species) || Cfru_FormSpriteIndex(species, form) >= 0) return 0;
+#endif
     form = Pokemon_SanitizeFormId(species, form);
 
     enum NarcID narcID;
@@ -3279,6 +3417,9 @@ u8 LoadPokemonSpriteYOffset(u16 species, u8 gender, u8 face, u8 form, u32 person
 static u8 LoadPokemonDPSpriteHeight(u16 species, u8 gender, u8 face, u8 form, u32 personality)
 {
     // TODO enum values?
+#ifdef CFRU
+    if (Cfru_HasExpandedSpecies(species) || Cfru_FormSpriteIndex(species, form) >= 0) return 0;
+#endif
     form = Pokemon_SanitizeFormId(species, form);
 
     enum NarcID narcID;
@@ -3553,14 +3694,47 @@ u16 Pokemon_GetEvolutionTargetSpecies(Party *party, Pokemon *mon, u8 evoClass, u
 
     SpeciesEvolution *speciesEvolutions = Heap_Alloc(HEAP_ID_SYSTEM, sizeof(SpeciesEvolution) * MAX_EVOLUTIONS);
     LoadSpeciesEvolutions(monSpecies, speciesEvolutions);
+#ifdef CFRU
+    int monForm = Pokemon_GetValue(mon, MON_DATA_FORM, NULL);
+    Cfru_RegionalEvolutions(monSpecies, monForm, speciesEvolutions);
+#endif
 
     switch (evoClass) {
     case EVO_CLASS_BY_LEVEL: {
         u8 monLevel = Pokemon_GetValue(mon, MON_DATA_LEVEL, NULL);
         monFriendship = Pokemon_GetValue(mon, MON_DATA_FRIENDSHIP, NULL);
+#ifdef CFRU
+        targetSpecies = Cfru_HisuiProgress(monSpecies, monForm, mon->box.hisuiProgress);
+        if (targetSpecies) { *evoTypeResult = EVO_LEVEL; break; }
+        if (monSpecies == SPECIES_EEVEE && monFriendship >= 220 && Cfru_KnowsFairyMove(mon)) {
+            targetSpecies = SPECIES_SYLVEON;
+            *evoTypeResult = EVO_LEVEL_KNOW_MOVE;
+            break;
+        }
+#endif
 
         for (i = 0; i < MAX_EVOLUTIONS; i++) {
             switch (speciesEvolutions[i].method) {
+#ifdef CFRU
+            case CFRU_EVO_DAY:
+            case CFRU_EVO_NIGHT:
+                if (monLevel >= speciesEvolutions[i].param && IsNight() == (speciesEvolutions[i].method == CFRU_EVO_NIGHT))
+                    targetSpecies = speciesEvolutions[i].targetSpecies;
+                if (targetSpecies) *evoTypeResult = speciesEvolutions[i].method;
+                break;
+            case CFRU_EVO_PARTY_TYPE:
+                if (monLevel >= (speciesEvolutions[i].param & 255) && Cfru_PartyHasType(party, speciesEvolutions[i].param >> 8)) {
+                    targetSpecies = speciesEvolutions[i].targetSpecies;
+                    *evoTypeResult = CFRU_EVO_PARTY_TYPE;
+                }
+                break;
+            case CFRU_EVO_WEATHER:
+                if (monLevel >= speciesEvolutions[i].param && Cfru_EvolutionWeather()) {
+                    targetSpecies = speciesEvolutions[i].targetSpecies;
+                    *evoTypeResult = CFRU_EVO_WEATHER;
+                }
+                break;
+#endif
             case EVO_LEVEL_HAPPINESS:
                 if (EVOLVE_FRIENDSHIP_THRESHOLD <= monFriendship) {
                     targetSpecies = speciesEvolutions[i].targetSpecies;
@@ -3748,7 +3922,22 @@ u16 Pokemon_GetEvolutionTargetSpecies(Party *party, Pokemon *mon, u8 evoClass, u
 
     case EVO_CLASS_UNUSED_02:
     case EVO_CLASS_BY_ITEM:
+#ifdef CFRU
+        targetSpecies = Cfru_HisuiStone(monSpecies, evoParam);
+        if (monSpecies == SPECIES_MILCERY && Cfru_SweetForm(evoParam) >= 0) targetSpecies = SPECIES_ALCREMIE;
+        if (monSpecies == SPECIES_EEVEE && (evoParam == ITEM_ICE_STONE || evoParam == ITEM_LEAF_STONE))
+            targetSpecies = evoParam == ITEM_ICE_STONE ? SPECIES_GLACEON : SPECIES_LEAFEON;
+        if (targetSpecies) { *evoTypeResult = EVO_NONE; break; }
+#endif
         for (i = 0; i < MAX_EVOLUTIONS; i++) {
+#ifdef CFRU
+            if ((speciesEvolutions[i].method == EVO_TRADE && evoParam == ITEM_LINK_STONE)
+                || (speciesEvolutions[i].method == EVO_LEVEL_MAGNETIC_FIELD && evoParam == ITEM_THUNDERSTONE)) {
+                targetSpecies = speciesEvolutions[i].targetSpecies;
+                *evoTypeResult = EVO_NONE;
+                break;
+            }
+#endif
             if (speciesEvolutions[i].method == EVO_USE_ITEM && speciesEvolutions[i].param == evoParam) {
                 targetSpecies = speciesEvolutions[i].targetSpecies;
                 *evoTypeResult = EVO_NONE;
@@ -3778,6 +3967,14 @@ u16 Pokemon_GetEvolutionTargetSpecies(Party *party, Pokemon *mon, u8 evoClass, u
         break;
     }
 
+#ifdef CFRU
+    if (targetSpecies && (evoParam == ITEM_HISUI_ROCK || monSpecies == SPECIES_KUBFU || monSpecies == SPECIES_MILCERY)) {
+        sEvolutionChoice.mon = Pokemon_GetBoxPokemon(mon);
+        sEvolutionChoice.personality = monPersonality;
+        sEvolutionChoice.form = monSpecies == SPECIES_MILCERY ? Cfru_SweetForm(evoParam)
+            : (evoParam == ITEM_HISUI_ROCK || evoParam == ITEM_WATER_STONE);
+    }
+#endif
     Heap_Free(speciesEvolutions);
     return targetSpecies;
 }
@@ -3785,7 +3982,11 @@ u16 Pokemon_GetEvolutionTargetSpecies(Party *party, Pokemon *mon, u8 evoClass, u
 u16 Pokemon_GetBaseSpeciesFromPersonalData(const u16 species)
 {
     u16 result = 0;
+#ifdef CFRU
+    GF_ASSERT(species <= SPECIES_ARCEUS || Cfru_HasExpandedSpecies(species));
+#else
     GF_ASSERT(NATIONAL_DEX_COUNT + 1 > species);
+#endif
 
     FSFile file;
     FS_InitFile(&file);
@@ -3819,7 +4020,7 @@ u16 Pokemon_GetBaseSpeciesForBattle(const u16 species)
 static void BoxPokemon_SetDefaultMoves(BoxPokemon *boxMon)
 {
     BOOL reencrypt; // must pre-declare to match
-    u16 *monLevelUpMoves = Heap_Alloc(HEAP_ID_SYSTEM, sizeof(SpeciesLearnset));
+    LevelUpEntry *monLevelUpMoves = Heap_Alloc(HEAP_ID_SYSTEM, sizeof(SpeciesLearnset));
     reencrypt = BoxPokemon_EnterDecryptionContext(boxMon);
 
     u16 monSpecies = BoxPokemon_GetValue(boxMon, MON_DATA_SPECIES, NULL);
@@ -3829,8 +4030,12 @@ static void BoxPokemon_SetDefaultMoves(BoxPokemon *boxMon)
     Pokemon_LoadLevelUpMovesOf(monSpecies, monForm, monLevelUpMoves);
 
     for (int i = 0; monLevelUpMoves[i] != LEARNSET_SENTINEL_ENTRY; i++) {
+#ifdef CFRU
+        if (LEARNSET_LEVEL(monLevelUpMoves[i]) <= monLevel) {
+#else
         if ((monLevelUpMoves[i] & 0xFE00) <= monLevel << 9) {
-            u16 monLevelUpMoveID = monLevelUpMoves[i] & 0x1FF;
+#endif
+            u16 monLevelUpMoveID = LEARNSET_MOVE(monLevelUpMoves[i]);
             if (BoxPokemon_AddMove(boxMon, monLevelUpMoveID) == LEARNSET_ALL_SLOTS_FILLED) {
                 BoxPokemon_ReplaceMove(boxMon, monLevelUpMoveID);
             }
@@ -3932,10 +4137,34 @@ static void BoxPokemon_SetMoveSlot(BoxPokemon *boxMon, u16 moveID, u8 moveSlot)
     BoxPokemon_SetValue(boxMon, MON_DATA_MOVE1_PP + moveSlot, &moveMaxPP);
 }
 
+#ifdef CFRU
+u16 Cfru_LearnNextMove(Pokemon *mon, int *index, u16 *moveID, BOOL evolution)
+{
+    int species = Pokemon_GetValue(mon, MON_DATA_SPECIES, NULL);
+    int level = Pokemon_GetValue(mon, MON_DATA_LEVEL, NULL);
+    LevelUpEntry *learnset = Heap_Alloc(HEAP_ID_SYSTEM,sizeof(SpeciesLearnset));
+    Pokemon_LoadLevelUpMovesOf(species, Pokemon_GetForm(mon), learnset);
+    u16 result = MOVE_NONE;
+    while (learnset[*index] != LEARNSET_SENTINEL_ENTRY) {
+        LevelUpEntry entry = learnset[(*index)++];
+        if (LEARNSET_LEVEL(entry) == level || (evolution && LEARNSET_LEVEL(entry) == 0)) {
+            *moveID = LEARNSET_MOVE(entry);
+            result = Pokemon_AddMove(mon,*moveID);
+            break;
+        }
+    }
+    Heap_Free(learnset);
+    return result;
+}
+#endif
+
 u16 Pokemon_LevelUpMove(Pokemon *mon, int *index, u16 *moveID)
 {
+#ifdef CFRU
+    return Cfru_LearnNextMove(mon,index,moveID,FALSE);
+#else
     u16 result = MOVE_NONE;
-    u16 *monLevelUpMoves = Heap_Alloc(HEAP_ID_SYSTEM, sizeof(SpeciesLearnset));
+    LevelUpEntry *monLevelUpMoves = Heap_Alloc(HEAP_ID_SYSTEM, sizeof(SpeciesLearnset));
     u16 monSpecies = Pokemon_GetValue(mon, MON_DATA_SPECIES, NULL);
     int monForm = Pokemon_GetValue(mon, MON_DATA_FORM, NULL);
     u8 monLevel = Pokemon_GetValue(mon, MON_DATA_LEVEL, NULL);
@@ -3956,13 +4185,14 @@ u16 Pokemon_LevelUpMove(Pokemon *mon, int *index, u16 *moveID)
     }
 
     if ((monLevelUpMoves[*index] & 0xFE00) == monLevel << 9) {
-        *moveID = monLevelUpMoves[*index] & 0x1FF;
+        *moveID = LEARNSET_MOVE(monLevelUpMoves[*index]);
         (*index)++;
         result = Pokemon_AddMove(mon, *moveID);
     }
 
     Heap_Free(monLevelUpMoves);
     return result;
+#endif
 }
 
 void Pokemon_SwapMoveSlots(Pokemon *mon, int moveSlot1, int moveSlot2)
@@ -4128,14 +4358,14 @@ s8 Pokemon_GetFlavorAffinityOf(u32 monPersonality, enum Flavor flavor)
 
 int Pokemon_LoadLevelUpMoveIdsOf(int monSpecies, int monForm, u16 *monLevelUpMoveIDs)
 {
-    u16 *monLevelUpMoves = Heap_Alloc(HEAP_ID_SYSTEM, sizeof(SpeciesLearnset));
+    LevelUpEntry *monLevelUpMoves = Heap_Alloc(HEAP_ID_SYSTEM, sizeof(SpeciesLearnset));
 
     Pokemon_LoadLevelUpMovesOf(monSpecies, monForm, monLevelUpMoves);
 
     int result = 0;
 
     while (monLevelUpMoves[result] != LEARNSET_ALL_SLOTS_FILLED) {
-        monLevelUpMoveIDs[result] = monLevelUpMoves[result] & 0x1FF;
+        monLevelUpMoveIDs[result] = LEARNSET_MOVE(monLevelUpMoves[result]);
         result++;
     }
 
@@ -4582,7 +4812,7 @@ BOOL Pokemon_SetRotomForm(Pokemon *mon, int form, int moveSlot)
     return TRUE;
 }
 
-void Pokemon_LoadLevelUpMovesOf(int monSpecies, int monForm, u16 *monLevelUpMoves)
+void Pokemon_LoadLevelUpMovesOf(int monSpecies, int monForm, LevelUpEntry *monLevelUpMoves)
 {
     monSpecies = Pokemon_GetFormNarcIndex(monSpecies, monForm);
     NARC_ReadWholeMemberByIndexPair(monLevelUpMoves, NARC_INDEX_POKETOOL__PERSONAL__WOTBL, monSpecies);
@@ -4653,6 +4883,17 @@ static void InitializeBoxPokemonAfterCapture(BoxPokemon *boxMon, TrainerInfo *tr
 {
     UpdateBoxMonStatusAndTrainerInfo(boxMon, trainer, 0, metLocation, heapID);
     BoxPokemon_SetValue(boxMon, MON_DATA_MET_GAME, &gGameVersion);
+#ifdef CFRU
+    if ((monPokeball >= ITEM_FAST_BALL && monPokeball <= ITEM_BEAST_BALL) || monPokeball == ITEM_PARK_BALL) {
+        u16 ball = monPokeball;
+        BoxPokemon_SetValue(boxMon, MON_DATA_UNUSED_114, &ball);
+        if (ball == ITEM_FRIEND_BALL) {
+            u8 friendship = 200;
+            BoxPokemon_SetValue(boxMon, MON_DATA_FRIENDSHIP, &friendship);
+        }
+        monPokeball = Cfru_BallGraphic(ball);
+    }
+#endif
     BoxPokemon_SetValue(boxMon, MON_DATA_POKEBALL, &monPokeball);
     BoxPokemon_SetValue(boxMon, MON_DATA_MET_TERRAIN, &metTerrain);
 }
@@ -4752,6 +4993,13 @@ static void BoxPokemon_CalcAbility(BoxPokemon *boxMon)
     int monAbility1 = SpeciesData_GetFormValue(monSpecies, monForm, SPECIES_DATA_ABILITY_1);
     int monAbility2 = SpeciesData_GetFormValue(monSpecies, monForm, SPECIES_DATA_ABILITY_2);
 
+#ifdef CFRU
+    if (boxMon->hiddenAbility && Cfru_SetHiddenAbility(boxMon)) {
+        BoxPokemon_ExitDecryptionContext(boxMon, reencrypt);
+        return;
+    }
+    if (boxMon->abilitySlotFlipped) monPersonality ^= 1;
+#endif
     if (monAbility2 != ABILITY_NONE) {
         if (monPersonality & 1) {
             BoxPokemon_SetValue(boxMon, MON_DATA_ABILITY, &monAbility2);
@@ -4801,12 +5049,24 @@ void sub_020780C4(Pokemon *mon, u32 monPersonality)
 static void SpeciesData_LoadSpecies(int monSpecies, SpeciesData *speciesData)
 {
     NARC_ReadWholeMemberByIndexPair(speciesData, NARC_INDEX_POKETOOL__PERSONAL__PL_PERSONAL, monSpecies);
+#ifdef CFRU_UNBOUND
+    if (monSpecies == SPECIES_MAGCARGO) speciesData->abilities[0] = ABILITY_STORM_DRAIN;
+#endif
 }
 
 static void SpeciesData_LoadForm(int monSpecies, int monForm, SpeciesData *speciesData)
 {
+#ifdef CFRU
+    int species = monSpecies;
+#endif
     monSpecies = Pokemon_GetFormNarcIndex(monSpecies, monForm);
     NARC_ReadWholeMemberByIndexPair(speciesData, NARC_INDEX_POKETOOL__PERSONAL__PL_PERSONAL, monSpecies);
+#ifdef CFRU
+    Cfru_LoadFusion(species, monForm, speciesData);
+#endif
+#ifdef CFRU_UNBOUND
+    if (species == SPECIES_MAGCARGO) speciesData->abilities[0] = ABILITY_STORM_DRAIN;
+#endif
 }
 
 static void LoadSpeciesEvolutions(int monSpecies, SpeciesEvolution speciesEvolutions[MAX_EVOLUTIONS])
@@ -4928,6 +5188,16 @@ static void *BoxPokemon_GetDataBlock(BoxPokemon *boxMon, u32 personality, enum P
 
 static int Pokemon_GetFormNarcIndex(int monSpecies, int monForm)
 {
+#ifdef CFRU
+    /* Species IDs 502–507 belong to the expanded roster. Platinum's six
+       existing personal variants occupy the final six archive members. */
+    if (monSpecies == SPECIES_SHAYMIN && monForm == 1) return 1109;
+    if (monSpecies == SPECIES_ROTOM && monForm >= 1 && monForm <= 5) return 1109 + monForm;
+    if (!(monSpecies == SPECIES_GIRATINA && monForm == 1)) {
+        int index = Cfru_RegionalIndex(monSpecies, monForm);
+        if (index >= 0) return CFRU_FIRST_FORM_PERSONAL + index;
+    }
+#endif
     // TODO enum values?
     switch (monSpecies) {
     case SPECIES_DEOXYS:
@@ -5065,6 +5335,17 @@ BOOL sub_0207884C(BoxPokemon *boxMon, TrainerInfo *param1, enum HeapID heapID)
 // Mapping to Back Sprites order. Returns player if not otherwise defined
 int SpriteSystem_TrainerClassBackSpriteIndex(enum TrainerClass trainerClass)
 {
+#ifdef CFRU
+    if (trainerClass == TRAINER_CLASS_PLAYER_MALE || trainerClass == TRAINER_CLASS_PLAYER_FEMALE
+        || trainerClass == TRAINER_CLASS_DP_PLAYER_MALE || trainerClass == TRAINER_CLASS_DP_PLAYER_FEMALE
+        || trainerClass == TRAINER_CLASS_DP_PLAYER_MALE_2 || trainerClass == TRAINER_CLASS_DP_PLAYER_FEMALE_2) {
+        int appearance = CfruField_Appearance(SaveData_Ptr());
+        if (appearance > 0 && appearance <= 10) {
+            // Platinum has three DP back sprites before the two added Hoenn backs.
+            return appearance <= 8 ? appearance - 1 : appearance + 2;
+        }
+    }
+#endif
     switch (trainerClass) {
     case TRAINER_CLASS_PLAYER_MALE:
     case TRAINER_CLASS_PLAYER_FEMALE:
@@ -5357,3 +5638,7 @@ void sub_02078E0C(UnkStruct_02078B40 *param0, Pokemon *mon)
     mon->box.checksum = Pokemon_GetDataChecksum(&mon->box.dataBlocks, sizeof(PokemonDataBlock) * 4);
     Pokemon_EncryptData(&mon->box.dataBlocks, sizeof(PokemonDataBlock) * 4, mon->box.checksum);
 }
+
+#ifdef CFRU
+#include "cfru_species.inc.c"
+#endif

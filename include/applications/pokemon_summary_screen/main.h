@@ -359,6 +359,9 @@ typedef struct PokemonSummaryMonData {
     u8 hideGender : 1;
     u8 gender : 2;
     u8 caughtBall : 6;
+#ifdef CFRU
+    u16 originalBall;
+#endif
 
     u32 OTID;
     u32 curExp;
@@ -372,7 +375,11 @@ typedef struct PokemonSummaryMonData {
     u16 spAttack;
     u16 spDefense;
     u16 speed;
+#ifdef CFRU
+    u16 ability;
+#else
     u8 ability;
+#endif
     u8 nature;
 
     u16 moves[LEARNED_MOVES_MAX];

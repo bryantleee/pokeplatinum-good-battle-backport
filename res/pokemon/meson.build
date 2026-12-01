@@ -232,7 +232,8 @@ species_data = custom_target('species_data',
         'species_height.json',
     ],
 
-    command: [
+    depend_files: cfru_resource_sources,
+    command: (get_option('cfru') ? cfru_resource_driver + ['species', '@OUTDIR@'] : []) + [
         speciesproc_exe,
         '-M', '@DEPFILE@',
         '-t', files('move_tutors.json'),
@@ -256,7 +257,8 @@ pokedex_listings = custom_target('pokedex_listings',
         'regional_pokedex_size.h',
     ],
 
-    command: [
+    depend_files: cfru_resource_sources,
+    command: (get_option('cfru') ? cfru_resource_driver + ['dexregional', '@OUTDIR@'] : []) + [
         dexproc_exe,
         '-M', '@DEPFILE@',
         '-o', meson.current_build_dir(),
@@ -280,7 +282,8 @@ pl_poke_icon_narc = custom_target('pl_poke_icon.narc',
         poke_icon_files
     ],
     depends: [ py_consts_generators ],
-    command: [
+    depend_files: cfru_resource_sources,
+    command: (get_option('cfru') ? cfru_resource_driver + ['icons', '@OUTDIR@'] : []) + [
         make_pl_poke_icon_py,
         '--nitrogfx', nitrogfx_exe,
         '--narc', nitroarc_exe,
@@ -298,7 +301,8 @@ pl_pokegra_narc = custom_target('pl_pokegra.narc',
     input: pokegra_files,
     env: species_env,
     depends: [ py_consts_generators ],
-    command: [
+    depend_files: cfru_resource_sources,
+    command: (get_option('cfru') ? cfru_resource_driver + ['sprites', '@OUTDIR@'] : []) + [
         make_pl_pokegra_py,
         '--nitrogfx', nitrogfx_exe,
         '--narc', nitroarc_exe,
@@ -318,7 +322,8 @@ pl_otherpoke_narc = custom_target('pl_otherpoke.narc',
         form_sprites_shared,
     ],
     depends: [ py_consts_generators ],
-    command: [
+    depend_files: cfru_resource_sources,
+    command: (get_option('cfru') ? cfru_resource_driver + ['forms', '@OUTDIR@'] : []) + [
         make_pl_otherpoke_py,
         '--nitrogfx', nitrogfx_exe,
         '--narc', nitroarc_exe,
@@ -385,7 +390,8 @@ pokefoot_narc = custom_target('pokefoot.narc',
         pokefoot_ncer_lz,
         pokefoot_ncgr_lz,
     ],
-    command: [
+    depend_files: cfru_resource_sources,
+    command: (get_option('cfru') ? cfru_resource_driver + ['foot', '@OUTDIR@'] : []) + [
         nitroarc_exe,
         '--create',
         '--index',

@@ -1,5 +1,11 @@
 #include "enc_effects.h"
 
+#ifdef CFRU
+#include "cfru_encounter_scripts.h"
+#include "cfru_mugshot.h"
+#include "inlines.h"
+#endif
+
 #include <nitro.h>
 #include <string.h>
 
@@ -197,9 +203,124 @@ static u32 EncEffects_BGMForPair(u32 effectPairID, const FieldBattleDTO *dto)
     return sEncEffectsTable[effectPairID].sdatBGMusic;
 }
 
+#ifdef CFRU
+static u16 sNextBattleMusic;
+
+BOOL ScrCmd_CfruBattleMusic(ScriptContext *ctx)
+{
+    u16 sequence = Cfru_ReadEncounterOperand(ctx);
+    sNextBattleMusic = sequence > SEQ_DUMMY_sseq && sequence <= SEQ_PL_WINMINI2_sseq ? sequence : 0;
+    return FALSE;
+}
+
+int Cfru_BattleMusic(int stock, const FieldBattleDTO *dto)
+{
+    if (dto->battleType & BATTLE_TYPE_LINK) {
+        return stock;
+    }
+    if (sNextBattleMusic) {
+        int sequence = sNextBattleMusic;
+        sNextBattleMusic = 0;
+        return sequence;
+    }
+    if (dto->battleType & BATTLE_TYPE_TRAINER) {
+        for (int slot = BATTLER_ENEMY_1; slot <= BATTLER_ENEMY_2; slot += 2) {
+            if (!dto->trainerIDs[slot]) {
+                continue;
+            }
+            u32 pair = EncEffects_TrainerClassEffect(dto->trainer[slot].header.trainerType);
+            if (EncEffects_Galactic(pair) || pair == ENCEFF_FRONTIER_BRAIN) {
+                return sEncEffectsTable[pair].sdatBGMusic;
+            }
+        }
+    } else if (stock == BATTLE_WILD_POKEMON_sseq && dto->parties[BATTLER_ENEMY_1]
+        && Party_GetCurrentCount(dto->parties[BATTLER_ENEMY_1])) {
+        Pokemon *mon = Party_GetPokemonBySlotIndex(dto->parties[BATTLER_ENEMY_1], 0);
+        switch (Pokemon_GetValue(mon, MON_DATA_SPECIES, NULL)) {
+        case SPECIES_RESHIRAM:
+        case SPECIES_ZEKROM:
+        case SPECIES_KYUREM:
+        case SPECIES_XERNEAS:
+        case SPECIES_YVELTAL:
+        case SPECIES_ZYGARDE:
+        case SPECIES_SOLGALEO:
+        case SPECIES_LUNALA:
+        case SPECIES_NECROZMA:
+        case SPECIES_ZACIAN:
+        case SPECIES_ZAMAZENTA:
+        case SPECIES_ETERNATUS:
+        case SPECIES_CALYREX:
+            return BATTLE_DIALGA_PALKIA_sseq;
+        }
+    }
+    return stock;
+}
+
+static CfruMugshot sRequest, sActive;
+const CfruMugshot *CfruMugshot_Active(void)
+{
+    return &sActive;
+}
+
+BOOL ScrCmd_CfruMugshot(ScriptContext *ctx)
+{
+    u16 mode = ScriptContext_GetVar(ctx);
+    u16 color = ScriptContext_GetVar(ctx);
+    u16 portrait = ScriptContext_GetVar(ctx);
+    sRequest.style = mode <= CFRU_MUGSHOT_STOCK ? mode : CFRU_MUGSHOT_DEFAULT;
+    sRequest.color = color <= 5 ? color : 0;
+    sRequest.trainerClass = portrait <= TRAINER_CLASS_DP_PLAYER_FEMALE_2 + 1 ? portrait : 0;
+    return FALSE;
+}
+
+static u32 SelectMugshot(u32 stock, const FieldBattleDTO *dto)
+{
+    if (!(dto->battleType & BATTLE_TYPE_TRAINER) || (dto->battleType & BATTLE_TYPE_LINK)) {
+        return stock;
+    }
+    sActive = sRequest;
+    memset(&sRequest, 0, sizeof(sRequest));
+    if (sActive.style == CFRU_MUGSHOT_STOCK || (dto->battleType & BATTLE_TYPE_2vs2)) {
+        return stock;
+    }
+    sActive.trainerClass = sActive.trainerClass ? sActive.trainerClass - 1 : dto->trainer[1].header.trainerType;
+    sActive.trainerID = dto->trainerIDs[1];
+    if (sActive.trainerClass > TRAINER_CLASS_DP_PLAYER_FEMALE_2 || !sActive.trainerID) {
+        return stock;
+    }
+    if (sActive.style == CFRU_MUGSHOT_DEFAULT) {
+        if (stock >= ENCEFF_CUTIN_LEADER_ROARK && stock <= ENCEFF_CUTIN_CHAMPION_CYNTHIA) {
+            return stock;
+        }
+        switch (sActive.trainerClass) {
+        case TRAINER_CLASS_ACE_TRAINER_MALE:
+        case TRAINER_CLASS_ACE_TRAINER_FEMALE:
+        case TRAINER_CLASS_ACE_TRAINER_SNOW_MALE:
+        case TRAINER_CLASS_ACE_TRAINER_SNOW_FEMALE:
+        case TRAINER_CLASS_GALACTIC_BOSS:
+        case TRAINER_CLASS_TOWER_TYCOON:
+        case TRAINER_CLASS_RIVAL:
+            sActive.style = CFRU_MUGSHOT_VERSUS;
+            break;
+        default:
+            sActive.style = CFRU_MUGSHOT_PORTRAIT;
+            break;
+        }
+    }
+    if (!sActive.color) {
+        sActive.color = 1 + sActive.trainerClass % 5;
+    }
+    return ENCEFF_CUTIN_CFRU_MUGSHOT;
+}
+#endif
+
 u32 EncEffects_CutInEffect(const FieldBattleDTO *dto)
 {
+#ifdef CFRU
+    return SelectMugshot(EncEffects_CutInEffectForPair(EncEffects_GetEffectPair(dto), dto), dto);
+#else
     return EncEffects_CutInEffectForPair(EncEffects_GetEffectPair(dto), dto);
+#endif
 }
 
 u32 EncEffects_BGM(const FieldBattleDTO *dto)

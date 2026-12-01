@@ -58,6 +58,9 @@ static void PartyMenu_SetBallCapsuleAction(PartyMenuApplication *application, in
 static void PartyMenu_SelectItem(PartyMenuApplication *application, int *partyMenuState);
 static void PartyMenu_SelectItemGive(PartyMenuApplication *application, int *partyMenuState);
 static void PartyMenu_SelectItemTake(PartyMenuApplication *application, int *partyMenuState);
+#ifdef CFRU
+static void PartyMenu_SelectMoveItem(PartyMenuApplication *application, int *partyMenuState);
+#endif
 static void PartyMenu_SelectMail(PartyMenuApplication *application, int *partyMenuState);
 static void PartyMenu_SelectMailRead(PartyMenuApplication *application, int *partyMenuState);
 static void PartyMenu_SelectMailTake(PartyMenuApplication *application, int *partyMenuState);
@@ -176,9 +179,17 @@ static void PartyMenu_SelectItem(PartyMenuApplication *application, int *partyMe
     PartyMenu_ClearContextWindow(application);
     PartyMenu_PrintMediumMessage(application, PartyMenu_Text_DoWhatWithAnItem, FALSE);
 
-    application->contextMenuChoices = StringList_New(3, HEAP_ID_PARTY_MENU);
+#ifdef CFRU
+    enum { nChoices = 4 };
+#else
+    enum { nChoices = 3 };
+#endif
+    application->contextMenuChoices = StringList_New(nChoices, HEAP_ID_PARTY_MENU);
     StringList_AddFromString(application->contextMenuChoices, application->menuStrings[PARTY_MENU_STR_ITEM_GIVE], PartyMenu_GetAction(ACTION_ITEM_GIVE));
     StringList_AddFromString(application->contextMenuChoices, application->menuStrings[PARTY_MENU_STR_ITEM_TAKE], PartyMenu_GetAction(ACTION_ITEM_TAKE));
+#ifdef CFRU
+    StringList_AddFromMessageBank(application->contextMenuChoices, application->messageLoader, PartyMenu_Text_CfruMoveItem, (u32)PartyMenu_SelectMoveItem);
+#endif
     StringList_AddFromString(application->contextMenuChoices, application->menuStrings[PARTY_MENU_STR_CANCEL], PartyMenu_GetAction(ACTION_CANCEL));
 
     MenuTemplate template;
@@ -186,7 +197,7 @@ static void PartyMenu_SelectItem(PartyMenuApplication *application, int *partyMe
     template.window = &application->windows[PARTY_MENU_WIN_GIVE_ITEM_OR_MAIL];
     template.fontID = FONT_SYSTEM;
     template.xSize = 1;
-    template.ySize = 3;
+    template.ySize = nChoices;
     template.lineSpacing = 0;
     template.suppressCursor = FALSE;
     template.loopAround = FALSE;
@@ -461,11 +472,29 @@ static void PartyMenu_SelectSwitch(PartyMenuApplication *application, int *party
     Sprite_SetDrawFlag(application->sprites[PARTY_MENU_SPRITE_CURSOR_SWITCH], TRUE);
     PartyMenu_UpdateSlotPalette(application, application->selectTargetSlot);
     Window_EraseMessageBox(&application->windows[PARTY_MENU_WIN_MEDIUM_MESSAGE], TRUE);
-    PartyMenu_ClearContextWindow(application);
-    PartyMenu_PrintShortMessage(application, PartyMenu_MoveToWhere, TRUE);
+#ifdef CFRU
+    if (application->choosingItemRecipient) {
+        Window_EraseStandardFrame(&application->windows[PARTY_MENU_WIN_GIVE_ITEM_OR_MAIL], TRUE);
+        Menu_Free(application->contextMenu, NULL);
+        StringList_Free(application->contextMenuChoices);
+        PartyMenu_PrintShortMessage(application, PartyMenu_Text_CfruChooseRecipient, TRUE);
+    } else
+#endif
+    {
+        PartyMenu_ClearContextWindow(application);
+        PartyMenu_PrintShortMessage(application, PartyMenu_MoveToWhere, TRUE);
+    }
 
     *partyMenuState = PARTY_MENU_STATE_SELECT_SWITCH_SLOT;
 }
+
+#ifdef CFRU
+static void PartyMenu_SelectMoveItem(PartyMenuApplication *application, int *partyMenuState)
+{
+    application->choosingItemRecipient = TRUE;
+    PartyMenu_SelectSwitch(application, partyMenuState);
+}
+#endif
 
 void PartyMenu_ResetCursor(PartyMenuApplication *application)
 {
@@ -493,6 +522,11 @@ enum {
 
 void PartyMenu_PrepareSwitch(PartyMenuApplication *application)
 {
+#ifdef CFRU
+    if (application->choosingItemRecipient) {
+        return;
+    }
+#endif
     application->orderSwitch.slots[0] = application->currPartySlot;
     application->orderSwitch.slots[1] = application->selectTargetSlot;
     application->orderSwitch.inProgress = TRUE;

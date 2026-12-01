@@ -8,11 +8,23 @@
 
 #define ITEM_POCKET_SIZE        165
 #define KEY_ITEM_POCKET_SIZE    50
+#ifdef CFRU
+#define TMHM_POCKET_SIZE 108
+#else
 #define TMHM_POCKET_SIZE        100
+#endif
 #define MAIL_POCKET_SIZE        12
 #define MEDICINE_POCKET_SIZE    40
+#ifdef CFRU
+#define BERRY_POCKET_SIZE 67
+#else
 #define BERRY_POCKET_SIZE       64
+#endif
+#ifdef CFRU
+#define POKEBALL_POCKET_SIZE 27
+#else
 #define POKEBALL_POCKET_SIZE    15
+#endif
 #define BATTLE_ITEM_POCKET_SIZE 30
 
 // clang-format off

@@ -494,7 +494,8 @@ battle_particles_narc = custom_target('battle_particles.narc',
         'battle_particles.naix',
     ],
     input: copy_gen.process(battle_particle_files),
-    command: [
+    depend_files: cfru_resource_sources,
+    command: (get_option('cfru') ? cfru_resource_driver + ['particles', '@OUTDIR@'] : []) + [
         nitroarc_exe,
         '--create',
         '--index',

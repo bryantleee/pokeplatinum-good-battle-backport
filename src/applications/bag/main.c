@@ -1,3 +1,6 @@
+#ifdef CFRU
+#include "field_overworld_state.h"
+#endif
 #include "applications/bag/main.h"
 
 #include <nitro.h>
@@ -2263,6 +2266,9 @@ static String *TryUseRepel(BagController *controller, u16 item)
 
     u32 stepCount = Item_LoadParam(item, ITEM_PARAM_EFFECT_PARAM, HEAP_ID_BAG);
     SetRepelSteps(controller, stepCount);
+#ifdef CFRU
+    SaveData_GetFieldOverworldState(controller->bagCtx->saveData)->padding_9A[5] = (u8)item;
+#endif
     controller->selectedItemCount = 1;
     Sound_PlayEffect(SEQ_SE_DP_CARD2_sseq);
 

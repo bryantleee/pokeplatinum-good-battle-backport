@@ -2,6 +2,9 @@
 
 #include <dwc.h>
 #include <nitro.h>
+#ifdef CFRU
+#include "cfru_storage.h"
+#endif
 
 #include "generated/items.h"
 #include "generated/species.h"
@@ -1268,6 +1271,11 @@ static int GTSSelectMon_GetSlotStatus(Party *party, PCBoxes *pcBoxes, int boxID,
         return GTS_SLOTSTATUS_NO_SPECIES;
     }
 
+#ifdef CFRU
+    if (Cfru_TransferBlocked(boxMon)) {
+        return GTS_SLOTSTATUS_NO_SPECIES;
+    }
+#endif
     if (!BoxPokemon_GetValue(boxMon, MON_DATA_SPECIES_EXISTS, NULL)) {
         return GTS_SLOTSTATUS_NO_SPECIES;
     }

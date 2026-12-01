@@ -758,7 +758,7 @@ void FieldMenu_PrintCoinsToWindow(FieldSystem *fieldSystem, Window *window)
     String *fmtString = MessageLoader_GetNewString(messageLoader, pl_msg_00000361_00197);
     u32 coins = Coins_GetValue(SaveData_GetCoins(fieldSystem->saveData));
 
-    StringTemplate_SetNumber(stringTemplate, 0, coins, 5, PADDING_MODE_SPACES, CHARSET_MODE_EN);
+    StringTemplate_SetNumber(stringTemplate, 0, coins, sizeof(CoinBalance) == 4 ? 9 : 5, PADDING_MODE_SPACES, CHARSET_MODE_EN);
     StringTemplate_Format(stringTemplate, string, fmtString);
 
     u32 printerOffset = (COIN_BP_WINDOW_WIDTH * TILE_WIDTH_PIXELS) - Font_CalcStringWidth(FONT_SYSTEM, string, 0);

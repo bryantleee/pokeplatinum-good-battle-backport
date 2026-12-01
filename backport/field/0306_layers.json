@@ -1,0 +1,12 @@
+{
+  "blocks": [
+    {
+      "xz": [-884736, -360448],
+      "layers": {
+        "base":   {"slot": 1, "model": 107, "height": -32306},
+        "middle": {"slot": 2, "model": 107, "height": 96919},
+        "cover":  {"slot": 3, "model": 107, "height": 227613}
+      }
+    }
+  ]
+}

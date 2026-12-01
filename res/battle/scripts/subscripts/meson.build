@@ -299,3 +299,7 @@ subscript_files = files(
     'subscript_overworld_trick_room.s',
     'subscript_giratina_form_change.s',
 )
+
+if get_option('cfru')
+    subdir('cfru')
+endif

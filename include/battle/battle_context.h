@@ -14,6 +14,10 @@
 #include "char_transfer.h"
 #include "sprite_system.h"
 
+#ifdef CFRU
+#include "battle/cfru/engine.h"
+#endif
+
 typedef struct BattleContext BattleContext;
 
 typedef struct BattleMessage {
@@ -318,6 +322,11 @@ struct BattleContext {
 
     u32 battleProgressFlag : 1;
     u32 padding3154_01 : 31;
+#ifdef CFRU
+    MoveTable cfruMoves[CFRU_MOVE_TABLE_SIZE];
+    CfruMoveState cfruMoveState;
+    CfruMegaState cfruMegaState;
+#endif
 };
 
 #endif // POKEPLATINUM_BATTLE_BATTLE_CONTEXT_H

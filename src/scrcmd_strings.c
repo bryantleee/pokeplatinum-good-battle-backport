@@ -1,3 +1,6 @@
+#ifdef CFRU
+#include "cfru_field_item.h"
+#endif
 #include "scrcmd_strings.h"
 
 #include <nitro.h>
@@ -103,6 +106,9 @@ BOOL ScrCmd_BufferItemName(ScriptContext *ctx)
     u8 templateArg = ScriptContext_ReadByte(ctx);
     u16 item = ScriptContext_GetVar(ctx);
 
+#ifdef CFRU
+    Cfru_BufferFieldItem(templateArg, item);
+#endif
     StringTemplate_SetItemName(*strTemplate, templateArg, item);
     return FALSE;
 }
@@ -367,7 +373,11 @@ BOOL ScrCmd_BufferBerryName(ScriptContext *ctx)
     u8 templateArg = ScriptContext_ReadByte(ctx);
     u16 item = ScriptContext_GetVar(ctx);
     u16 unused = ScriptContext_GetVar(ctx);
+#ifdef CFRU
+    String *berryName = BerryData_AllocAndGetName(Item_BerryNumber(item), HEAP_ID_FIELD3);
+#else
     String *berryName = BerryData_AllocAndGetName(item - FIRST_BERRY_IDX, HEAP_ID_FIELD3);
+#endif
 
     StringTemplate_SetString(*strTemplate, templateArg, berryName, 0, (unused < 2 ? 1 : 0), GAME_LANGUAGE);
     String_Free(berryName);
@@ -469,6 +479,9 @@ BOOL ScrCmd_BufferItemNameWithArticle(ScriptContext *ctx)
     u8 templateArg = ScriptContext_ReadByte(ctx);
     u16 item = ScriptContext_GetVar(ctx);
 
+#ifdef CFRU
+    Cfru_BufferFieldItem(templateArg, item);
+#endif
     StringTemplate_SetItemNameWithArticle(*strTemplate, templateArg, item);
     return FALSE;
 }
@@ -480,6 +493,9 @@ BOOL ScrCmd_BufferItemNamePlural(ScriptContext *ctx)
     u8 templateArg = ScriptContext_ReadByte(ctx);
     u16 item = ScriptContext_GetVar(ctx);
 
+#ifdef CFRU
+    Cfru_BufferFieldItem(templateArg, item);
+#endif
     StringTemplate_SetItemNamePlural(*strTemplate, templateArg, item);
     return FALSE;
 }

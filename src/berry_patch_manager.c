@@ -1,3 +1,6 @@
+#ifdef CFRU
+#include "item.h"
+#endif
 #include "berry_patch_manager.h"
 
 #include <nitro.h>
@@ -47,7 +50,11 @@ static u16 BerryPatches_ConvertTagNumberToItemID(int tagNumber)
         return ITEM_NONE;
     }
 
+#ifdef CFRU
+    return Item_ForBerryNumber(tagNumber - 1);
+#else
     return tagNumber + FIRST_BERRY_IDX - 1;
+#endif
 }
 
 static u16 BerryPatches_ConvertItemIDToTagNumber(int itemID)
@@ -56,7 +63,11 @@ static u16 BerryPatches_ConvertItemIDToTagNumber(int itemID)
         return BERRY_TAG_NONE;
     }
 
+#ifdef CFRU
+    return Item_BerryNumber(itemID) + 1;
+#else
     return itemID - FIRST_BERRY_IDX + 1;
+#endif
 }
 
 static u16 BerryPatches_ConvertMulchTypeToItemID(enum MulchType mulchType)

@@ -1,3 +1,6 @@
+#ifdef CFRU
+#include "item.h"
+#endif
 #include "berry_data.h"
 
 #include "constants/items.h"
@@ -29,7 +32,11 @@ BerryData *BerryData_Load(u32 memberIdx, u32 heapID)
 
 BerryData *BerryData_LoadDataByItemID(u32 itemID, u32 heapID)
 {
+#ifdef CFRU
+    return BerryData_Load(Item_BerryNumber(itemID), heapID);
+#else
     return BerryData_Load(itemID - FIRST_BERRY_IDX, heapID);
+#endif
 }
 
 u32 BerryData_GetAttribute(BerryData *berryData, u32 attributeID)

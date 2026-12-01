@@ -1,4 +1,12 @@
 #include "pokedex.h"
+#ifdef CFRU
+#include "cfru_storage.h"
+#include "cfru_species.h"
+typedef struct ExpandedDex {
+    u32 flags[4][13];
+    u8 languages[412];
+} ExpandedDex;
+#endif
 
 #include <nitro.h>
 #include <string.h>
@@ -52,6 +60,9 @@ static inline void CheckPokedexIntegrity(const Pokedex *pokedexData)
 
 static BOOL SpeciesInvalid(u16 species)
 {
+#ifdef CFRU
+    if (Cfru_HasExpandedSpecies(species)) return FALSE;
+#endif
     if (species == SPECIES_NONE || species > NATIONAL_DEX_COUNT) {
         GF_ASSERT(FALSE);
         return TRUE;
@@ -97,16 +108,48 @@ static inline void SetBit_3Forms(u8 *array, u8 value, u16 bitIndex)
 
 static inline void Write_SeenSpecies(Pokedex *pokedexData, u16 species)
 {
+#ifdef CFRU
+    if (Cfru_HasExpandedSpecies(species)) {
+        ExpandedDex *dex = Cfru_ExpandedPokedex();
+        if (dex) {
+            ActivateBit_2Forms((u8 *)dex->flags[1], species - CFRU_FIRST_SPECIES + 1);
+            SaveData_SetFullSaveRequired();
+        }
+        return;
+    }
+#endif
     ActivateBit_2Forms((u8 *)pokedexData->seenPokemon, species);
 }
 
 static inline void Write_CaughtSpecies(Pokedex *pokedexData, u16 species)
 {
+#ifdef CFRU
+    if (Cfru_HasExpandedSpecies(species)) {
+        ExpandedDex *dex = Cfru_ExpandedPokedex();
+        if (dex) {
+            ActivateBit_2Forms((u8 *)dex->flags[0], species - CFRU_FIRST_SPECIES + 1);
+            SaveData_SetFullSaveRequired();
+        }
+        return;
+    }
+#endif
     ActivateBit_2Forms((u8 *)pokedexData->caughtPokemon, species);
 }
 
 static void SetBit_Gender(Pokedex *pokedexData, u8 gender, u8 isSeen, u16 bitIndex)
 {
+#ifdef CFRU
+    if (Cfru_HasExpandedSpecies(bitIndex)) {
+        ExpandedDex *dex = Cfru_ExpandedPokedex();
+        if (dex) {
+            bitIndex = bitIndex - CFRU_FIRST_SPECIES + 1;
+            if (!isSeen) SetBit_2Forms((u8 *)dex->flags[3], gender, bitIndex);
+            SetBit_2Forms((u8 *)dex->flags[2 + isSeen], gender, bitIndex);
+            SaveData_SetFullSaveRequired();
+        }
+        return;
+    }
+#endif
     if (isSeen == FALSE) {
         SetBit_2Forms((u8 *)pokedexData->recordedGenders[1], gender, bitIndex);
     }
@@ -127,16 +170,34 @@ static void UpdateGender(Pokedex *pokedexData, u8 gender, u8 isSeen, u16 bitInde
 
 static inline BOOL SpeciesSeen(const Pokedex *pokedexData, u16 species)
 {
+#ifdef CFRU
+    if (Cfru_HasExpandedSpecies(species)) {
+        const ExpandedDex *dex = Cfru_ExpandedPokedex();
+        return dex && ReadBit_2Forms((const u8 *)dex->flags[1], species - CFRU_FIRST_SPECIES + 1);
+    }
+#endif
     return ReadBit_2Forms((const u8 *)pokedexData->seenPokemon, species);
 }
 
 static inline BOOL SpeciesCaught(const Pokedex *pokedexData, u16 species)
 {
+#ifdef CFRU
+    if (Cfru_HasExpandedSpecies(species)) {
+        const ExpandedDex *dex = Cfru_ExpandedPokedex();
+        return dex && ReadBit_2Forms((const u8 *)dex->flags[0], species - CFRU_FIRST_SPECIES + 1);
+    }
+#endif
     return ReadBit_2Forms((const u8 *)pokedexData->caughtPokemon, species);
 }
 
 static inline u8 GetGender(const Pokedex *pokedexData, u16 species, u8 bitIndex)
 {
+#ifdef CFRU
+    if (Cfru_HasExpandedSpecies(species)) {
+        const ExpandedDex *dex = Cfru_ExpandedPokedex();
+        return dex && ReadBit_2Forms((const u8 *)dex->flags[2 + bitIndex], species - CFRU_FIRST_SPECIES + 1);
+    }
+#endif
     return ReadBit_2Forms((const u8 *)pokedexData->recordedGenders[bitIndex], species);
 }
 
@@ -582,6 +643,16 @@ static void UpdateLanguage(Pokedex *pokedexData, u16 species, u32 language)
         return;
     }
 
+#ifdef CFRU
+    if (Cfru_HasExpandedSpecies(species)) {
+        ExpandedDex *dex = Cfru_ExpandedPokedex();
+        if (dex) {
+            dex->languages[species - CFRU_FIRST_SPECIES] |= 1 << languageIndex;
+            SaveData_SetFullSaveRequired();
+        }
+        return;
+    }
+#endif
     pokedexData->recordedLanguages[bitIndex] |= 1 << languageIndex;
 }
 
@@ -722,7 +793,12 @@ u16 Pokedex_CountCaught_National(const Pokedex *pokedexData)
 
     int species;
     int caughtCount = 0;
+#ifdef CFRU
+    for (int dexNum = 1; dexNum <= POKEDEX_ROSTER_COUNT; dexNum++) {
+        species = dexNum > SPECIES_ARCEUS ? dexNum + 8 : dexNum;
+#else
     for (species = 1; species <= NATIONAL_DEX_COUNT; species++) {
+#endif
         if (Pokedex_HasCaughtSpecies(pokedexData, species) == TRUE) {
             caughtCount++;
         }
@@ -737,7 +813,12 @@ u16 Pokedex_CountSeen_National(const Pokedex *pokedex)
 
     int species;
     int seenCount = 0;
+#ifdef CFRU
+    for (int dexNum = 1; dexNum <= POKEDEX_ROSTER_COUNT; dexNum++) {
+        species = dexNum > SPECIES_ARCEUS ? dexNum + 8 : dexNum;
+#else
     for (species = 1; species <= NATIONAL_DEX_COUNT; species++) {
+#endif
         if (Pokedex_HasSeenSpecies(pokedex, species) == TRUE) {
             seenCount++;
         }
@@ -814,7 +895,12 @@ u16 Pokedex_NumCaught_National(const Pokedex *pokedexData)
     int species;
     u16 numCaught = 0;
 
+#ifdef CFRU
+    for (int dexNum = 1; dexNum <= POKEDEX_ROSTER_COUNT; dexNum++) {
+        species = dexNum > SPECIES_ARCEUS ? dexNum + 8 : dexNum;
+#else
     for (species = 1; species <= NATIONAL_DEX_COUNT; species++) {
+#endif
         if (Pokedex_HasCaughtSpecies(pokedexData, species) == TRUE) {
             if (CountsForDexCompletion_National(species) == TRUE) {
                 numCaught++;
@@ -1090,6 +1176,12 @@ BOOL Pokedex_IsLanguageObtained(const Pokedex *pokedexData, u16 species, u32 lan
     bitIndex = species;
     languageIndex = PokedexLanguage_LanguageToIndex(languageIndex);
 
+#ifdef CFRU
+    if (Cfru_HasExpandedSpecies(species)) {
+        const ExpandedDex *dex = Cfru_ExpandedPokedex();
+        return dex && (dex->languages[species - CFRU_FIRST_SPECIES] & (1 << languageIndex));
+    }
+#endif
     return pokedexData->recordedLanguages[bitIndex] & (1 << languageIndex);
 }
 

@@ -4,7 +4,12 @@
 #include "pokemon.h"
 #include "string_gf.h"
 
-#define MAX_PC_BOXES              18
+#define RETAIL_PC_BOXES 18
+#ifdef CFRU
+#define MAX_PC_BOXES 25
+#else
+#define MAX_PC_BOXES RETAIL_PC_BOXES
+#endif
 #define MAX_PC_ROWS               5
 #define MAX_PC_COLS               6
 #define MAX_MONS_PER_BOX          (MAX_PC_ROWS * MAX_PC_COLS)
@@ -19,10 +24,13 @@
 
 typedef struct PCBoxes {
     u32 currentBoxID;
-    BoxPokemon boxMons[MAX_PC_BOXES][MAX_MONS_PER_BOX];
-    u16 names[MAX_PC_BOXES][PC_BOX_NAME_BUFFER_LEN];
-    u8 wallpapers[MAX_PC_BOXES];
+    BoxPokemon boxMons[RETAIL_PC_BOXES][MAX_MONS_PER_BOX];
+    u16 names[RETAIL_PC_BOXES][PC_BOX_NAME_BUFFER_LEN];
+    u8 wallpapers[RETAIL_PC_BOXES];
     u8 unlockedWallpapers;
+#ifdef CFRU
+    u8 extensionTag;
+#endif
 } PCBoxes;
 
 void PCBoxes_Init(PCBoxes *pcBoxes);

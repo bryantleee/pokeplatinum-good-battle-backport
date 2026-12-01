@@ -1,3 +1,6 @@
+#ifdef CFRU
+#include "cfru_species.h"
+#endif
 #include "evolution.h"
 
 #include <nitro.h>
@@ -461,7 +464,11 @@ static void Evolution_Main(EvolutionData *evolutionData)
     case EVOLUTION_STATE_CHECK_LEARN_MOVE:
         u16 moveID;
 
+#ifdef CFRU
+        switch (Cfru_LearnNextMove(evolutionData->mon, &evolutionData->levelUpMoveIndex, &moveID, TRUE)) {
+#else
         switch (Pokemon_LevelUpMove(evolutionData->mon, &evolutionData->levelUpMoveIndex, &moveID)) {
+#endif
         case LEARNSET_MOVE_ALREADY_KNOWN:
             break;
         case LEARNSET_NO_MOVE_TO_LEARN:

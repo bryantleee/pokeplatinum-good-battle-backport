@@ -1,3 +1,5 @@
 option('gdb_debugging', type : 'boolean', value : false)
 option('revision', type : 'combo', choices: ['0', '1'], value : '1')
 option('logging_enabled', type: 'boolean', value: false)
+option('cfru', type: 'boolean', value: false, description: 'Enable the Platinum battle and field expansion')
+option('cfru_unbound', type: 'boolean', value: false, description: 'Use the optional Unbound ability and Snowball rules')

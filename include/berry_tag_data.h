@@ -2,7 +2,11 @@
 #define POKEPLATINUM_BERRY_TAG_DATA_H
 
 typedef struct BerryTagData {
+#ifdef CFRU
+    u32 entries[3];
+#else
     u32 entries[2];
+#endif
     u8 currentBerryID;
     u8 scroll;
     u8 index;

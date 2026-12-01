@@ -22,5 +22,8 @@ u32 IsNationalDexObtained(const Pokedex *dex)
 
 u32 GetDexNumber(u32 isNationalDexObtained, u32 monSpecies)
 {
+#ifdef CFRU
+    if (isNationalDexObtained && monSpecies >= CFRU_FIRST_SPECIES && monSpecies <= CFRU_LAST_BASE_SPECIES) return monSpecies - 8;
+#endif
     return isNationalDexObtained == 0 ? Pokemon_SinnohDexNumber(monSpecies) : monSpecies;
 }

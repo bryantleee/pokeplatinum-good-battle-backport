@@ -1,5 +1,6 @@
 #include "overlay005/ov5_021ECE40.h"
 
+
 #include <nitro.h>
 #include <string.h>
 
@@ -1914,7 +1915,6 @@ static Billboard *ov5_021EE454(MapObject *param0, int param1, UnkFuncPtr_ov5_021
         v1 = 0;
         v3 = v2;
         v7 = gObjectEventGfxTexturesTable;
-
         do {
             if (v7->id == v3) {
                 break;

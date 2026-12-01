@@ -73,6 +73,27 @@ text_bank_consts = fs.read(text_banks_txt).splitlines()
 text_bank_files = []
 foreach text_bank : text_bank_consts
     text_bank_name = (text_bank.replace('TEXT_BANK_', '').to_lower() + '.json')
+    if get_option('cfru') and text_bank_name in ['box_messages.json', 'party_menu.json', 'mining_museum.json', 'pastoria_city_observatory_gate_1f.json']
+        text_bank_files += custom_target('cfru_' + text_bank_name,
+            input: files(text_bank_name, '../../backport/field/' + text_bank_name), output: text_bank_name,
+            command: [find_program('python3'), files('../../backport/field/merge_messages.py'), '@INPUT@', '@OUTPUT@'])
+        continue
+    elif get_option('cfru') and text_bank_name == 'common_strings.json'
+        cfru_messages = files('../../backport/field/messages.json')
+        text_bank_files += custom_target('cfru_field_messages',
+            input: files(text_bank_name) + cfru_messages, output: text_bank_name,
+            command: [find_program('python3'), files('../../backport/field/merge_messages.py'), '@INPUT@', '@OUTPUT@'])
+        continue
+    elif get_option('cfru') and ['ability_names.json','ability_names_uppercase.json','ability_descriptions.json','pokemon_type_names.json','berry_names.json','berry_descriptions.json','pokedex.json'].contains(text_bank_name)
+        text_bank_files += custom_target('cfru_' + text_bank_name,
+            input: files(text_bank_name), output: text_bank_name,
+            command: cfru_resource_driver + ['text', '@OUTDIR@', '@INPUT@', '@OUTPUT@'],
+            depend_files: cfru_resource_sources)
+        continue
+    elif get_option('cfru') and text_bank_name == 'battle_strings.json'
+        text_bank_files += files('cfru/battle_strings.json')
+        continue
+    endif
     if not generated_text_banks.contains(text_bank_name)
         text_bank_files += files(text_bank_name)
     endif

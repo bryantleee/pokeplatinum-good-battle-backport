@@ -5244,3 +5244,23 @@
     .text
     .globl _start
 _start:
+
+#ifdef CFRU
+    @ style: 0 automatic, 1 portrait, 2 versus, 3 original Platinum transition
+    @ color: 0 automatic, 1–5 theme; portrait: 0 opponent, otherwise its class ID plus one
+    .macro CfruMugshot style, color=0, portrait=0
+    .short SCRCMD_CFRUMUGSHOT, \style, \color, \portrait
+    .endm
+
+    .macro CfruBattleMusic sequence
+    .short SCRCMD_CFRUBATTLEMUSIC, \sequence
+    .endm
+
+    .macro CfruWildPreset slot, item=0xFFFF, flags=0, move1=0xFFFF, move2=0xFFFF, move3=0xFFFF, move4=0xFFFF
+    .short SCRCMD_CFRUWILDPRESET, \slot, \item, \flags, \move1, \move2, \move3, \move4
+    .endm
+
+    .macro CfruMarshCounter counter, operation, amount, result
+    .short SCRCMD_CFRUMARSHCOUNTER, \counter, \operation, \amount, \result
+    .endm
+#endif

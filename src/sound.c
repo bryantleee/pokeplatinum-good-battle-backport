@@ -1,5 +1,9 @@
 #include "sound.h"
 
+#ifdef CFRU
+#include "cfru_cry.h"
+#endif
+
 #include <nitro.h>
 #include <string.h>
 
@@ -1123,11 +1127,15 @@ const SNDWaveData *Sound_LoadPokedexDataForSpecies(int species)
 
     u16 waveArcID = species;
 
+#ifdef CFRU
+    waveArcID = CfruCry_GetBank(species);
+#else
     if (waveArcID != chatot_cry_swar) {
         if (species > MAX_SPECIES || species == SPECIES_NONE) {
             waveArcID = bulbasaur_cry_swar;
         }
     }
+#endif
 
     SoundSystem_LoadWaveArc(waveArcID);
 
@@ -1139,11 +1147,15 @@ static const SNDWaveData *Sound_Impl_GetWaveDataForSpecies(int species)
     const SNDWaveData **waveData = SoundSystem_GetParam(SOUND_SYSTEM_PARAM_CURRENT_WAVE_DATA);
 
     u16 waveArcID = species;
+#ifdef CFRU
+    waveArcID = CfruCry_GetBank(species);
+#else
     if (waveArcID != chatot_cry_swar) {
         if (species > MAX_SPECIES || species == SPECIES_NONE) {
             waveArcID = bulbasaur_cry_swar;
         }
     }
+#endif
 
     const NNSSndArcWaveArcInfo *info = NNS_SndArcGetWaveArcInfo(waveArcID);
     if (info == NULL) {

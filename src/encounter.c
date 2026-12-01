@@ -1,5 +1,21 @@
 #include "encounter.h"
 
+#ifdef CFRU
+#include "cfru_encounter_scripts.h"
+#include "battle/cfru/gimmick.h"
+#include "cfru_species.h"
+#include "constants/items.h"
+#include "constants/savedata/vars_flags.h"
+#include "constants/moves.h"
+#include "inlines.h"
+#include "item.h"
+#include "cfru_field_graphics.h"
+#endif
+#ifdef CFRU
+#include "cfru_field.h"
+#include "cfru_tools.h"
+#endif
+
 #include <nitro.h>
 
 #include "constants/battle.h"
@@ -91,6 +107,83 @@ static BOOL FieldTask_CatchingTutorialEncounter(FieldTask *task);
 static BOOL FieldTask_LinkEncounterWithRecording(FieldTask *task);
 static BOOL FieldTask_WildEncounter(FieldTask *task);
 
+#ifdef CFRU
+typedef struct {
+    u16 item;
+    u16 moves[LEARNED_MOVES_MAX];
+    u16 flags;
+} CfruWildPreset;
+
+static CfruWildPreset sWildPresets[2];
+static u8 sWildPresetMask;
+
+u16 Cfru_ReadEncounterOperand(ScriptContext *ctx)
+{
+    u16 value = ScriptContext_ReadHalfWord(ctx);
+    if ((value >= VARS_START && value < VARS_END) || (value >= SCRIPT_LOCAL_VARS_START && value <= SCRIPT_LOCAL_VARS_END)) {
+        return FieldSystem_TryGetVar(ctx->fieldSystem, value);
+    }
+    return value;
+}
+
+BOOL ScrCmd_CfruWildPreset(ScriptContext *ctx)
+{
+    u16 slot = Cfru_ReadEncounterOperand(ctx);
+    CfruWildPreset preset;
+    preset.item = Cfru_ReadEncounterOperand(ctx);
+    preset.flags = Cfru_ReadEncounterOperand(ctx);
+    for (int i = 0; i < LEARNED_MOVES_MAX; i++) {
+        preset.moves[i] = Cfru_ReadEncounterOperand(ctx);
+    }
+    if (slot < NELEMS(sWildPresets)) {
+        sWildPresets[slot] = preset;
+        sWildPresetMask |= 1 << slot;
+    } else if (slot == 0xFFFF) {
+        sWildPresetMask = 0;
+    }
+    return FALSE;
+}
+
+void Cfru_ApplyWildPresets(FieldBattleDTO *dto)
+{
+    Party *party = dto->parties[BATTLER_ENEMY_1];
+    if (!sWildPresetMask || !party || !Party_GetCurrentCount(party)
+        || (dto->battleType & (BATTLE_TYPE_TRAINER | BATTLE_TYPE_LINK | BATTLE_TYPE_PAL_PARK | BATTLE_TYPE_CATCH_TUTORIAL))) {
+        return;
+    }
+    for (int slot = 0; slot < NELEMS(sWildPresets); slot++) {
+        if (!(sWildPresetMask & (1 << slot))) {
+            continue;
+        }
+        Pokemon *mon;
+        if (slot < Party_GetCurrentCount(party)) {
+            mon = Party_GetPokemonBySlotIndex(party, slot);
+        } else if (slot == 1 && dto->parties[BATTLER_ENEMY_2] && Party_GetCurrentCount(dto->parties[BATTLER_ENEMY_2])) {
+            mon = Party_GetPokemonBySlotIndex(dto->parties[BATTLER_ENEMY_2], 0);
+        } else {
+            continue;
+        }
+        const CfruWildPreset *preset = &sWildPresets[slot];
+        if (preset->item == ITEM_NONE || (preset->item <= NUM_ITEMS && Item_FileID(preset->item, ITEM_FILE_TYPE_DATA))) {
+            Pokemon_SetValue(mon, MON_DATA_HELD_ITEM, &preset->item);
+        }
+        if (preset->flags & 1) {
+            Cfru_SetHiddenAbility(&mon->box);
+        }
+        if (preset->flags & 2) {
+            mon->box.gigantamax = Cfru_GmaxForm(Pokemon_GetValue(mon, MON_DATA_SPECIES, NULL), Pokemon_GetForm(mon), FALSE) != NULL;
+        }
+        for (int i = 0; i < LEARNED_MOVES_MAX; i++) {
+            u16 move = preset->moves[i];
+            if (move <= NUM_VALID_MOVES || (move >= CFRU_FIRST_MOVE && move <= CFRU_LAST_MOVE)) {
+                Pokemon_SetMoveSlot(mon, move, i);
+            }
+        }
+    }
+    sWildPresetMask = 0;
+}
+#endif
+
 static BOOL FieldTask_RunBattle(FieldTask *task)
 {
     FieldSystem *fieldSystem = FieldTask_GetFieldSystem(task);
@@ -99,6 +192,9 @@ static BOOL FieldTask_RunBattle(FieldTask *task)
 
     switch (*state) {
     case 0:
+#ifdef CFRU
+        Cfru_ApplyWildPresets(dto);
+#endif
         FieldSystem_StartBattleProcess(fieldSystem, dto);
         (*state)++;
         break;
@@ -128,7 +224,11 @@ static Encounter *NewEncounter(FieldBattleDTO *dto, int introEffectID, int battl
     }
 
     encounter->introEffectID = introEffectID;
+#ifdef CFRU
+    encounter->battleBGM = Cfru_BattleMusic(battleBGM, dto);
+#else
     encounter->battleBGM = battleBGM;
+#endif
     encounter->dto = dto;
 
     return encounter;
@@ -155,6 +255,9 @@ static void UpdateFieldSystemFromDTO(const FieldBattleDTO *dto, FieldSystem *fie
         return;
     }
 
+#ifdef CFRU
+    if (Cfru_ActiveFacilityMode()) return;
+#endif
     FieldBattleDTO_UpdateFieldSystem(dto, fieldSystem);
 }
 
@@ -195,7 +298,12 @@ static BOOL FieldTask_Encounter(FieldTask *task)
             return TRUE;
         }
 
+#ifdef CFRU
+        if (SystemFlag_CheckHasPartner(SaveData_GetVarsFlags(fieldSystem->saveData))
+            || ((encounter->dto->battleType & BATTLE_TYPE_2vs2) && CfruVisual_TravelTrainer(fieldSystem))) {
+#else
         if (SystemFlag_CheckHasPartner(SaveData_GetVarsFlags(fieldSystem->saveData))) {
+#endif
             Party_HealAllMembers(SaveData_GetParty(fieldSystem->saveData));
         }
 
@@ -327,7 +435,11 @@ static WildEncounter *NewWildEncounter(FieldBattleDTO *dto, int introEffectID, i
     }
 
     encounter->introEffectID = introEffectID;
+#ifdef CFRU
+    encounter->battleBGM = Cfru_BattleMusic(battleBGM, dto);
+#else
     encounter->battleBGM = battleBGM;
+#endif
     encounter->dto = dto;
     encounter->state = 0;
 
@@ -396,7 +508,12 @@ static BOOL FieldTask_WildEncounter(FieldTask *task)
             return FALSE;
         }
 
+#ifdef CFRU
+        if (SystemFlag_CheckHasPartner(SaveData_GetVarsFlags(fieldSystem->saveData))
+            || ((encounter->dto->battleType & BATTLE_TYPE_2vs2) && CfruVisual_TravelTrainer(fieldSystem))) {
+#else
         if (SystemFlag_CheckHasPartner(SaveData_GetVarsFlags(fieldSystem->saveData))) {
+#endif
             Party_HealAllMembers(SaveData_GetParty(fieldSystem->saveData));
         }
 
@@ -557,6 +674,9 @@ void Encounter_NewVsSpeciesAtLevel(FieldTask *task, u16 species, u8 level, int *
     FieldBattleDTO_Init(dto, fieldSystem);
 
     CreateWildMon_Scripted(fieldSystem, species, level, dto);
+#ifdef CFRU
+    Cfru_ConfigureRaidPokemon(Party_GetPokemonBySlotIndex(dto->parties[BATTLER_ENEMY_1], 0));
+#endif
 
     if (isLegendary) {
         dto->battleStatusMask |= BATTLE_STATUS_LEGENDARY;
@@ -663,6 +783,9 @@ void Encounter_NewVsFirstBattle(FieldTask *task, int trainerID, enum HeapID heap
     dto->trainerIDs[BATTLER_PLAYER_2] = 0;
 
     Trainer_Encounter(dto, fieldSystem->saveData, heapID);
+#ifdef CFRU
+    if (Cfru_ActiveFacilityMode()) Cfru_PrepareFacilityTeams(dto);
+#endif
     GameRecords_IncrementRecordValue(SaveData_GetGameRecords(fieldSystem->saveData), RECORD_TRAINER_BATTLES_FOUGHT);
     StartEncounter(task, dto, EncEffects_CutInEffect(dto), EncEffects_BGM(dto), resultMaskPtr);
 }
@@ -992,3 +1115,17 @@ void Encounter_NewVsGiratinaOrigin(FieldTask *task, u16 species, u8 level, int *
     GameRecords_IncrementRecordValue(SaveData_GetGameRecords(fieldSystem->saveData), RECORD_WILD_BATTLES_FOUGHT);
     StartEncounter(task, dto, EncEffects_CutInEffect(dto), EncEffects_BGM(dto), resultMaskPtr);
 }
+
+#ifdef CFRU
+void Cfru_StartWildPair(FieldTask *task, u16 boss, u8 bossLevel, u16 ally, u8 allyLevel, int *result)
+{
+    FieldSystem *field = FieldTask_GetFieldSystem(task);
+    RadarChain_Clear(field->chain);
+    FieldBattleDTO *dto = FieldBattleDTO_New(HEAP_ID_FIELD2, BATTLE_TYPE_DOUBLES);
+    FieldBattleDTO_Init(dto, field);
+    CreateWildMon_Scripted(field, boss, bossLevel, dto);
+    CreateWildMon_Scripted(field, ally, allyLevel, dto);
+    GameRecords_IncrementRecordValue(SaveData_GetGameRecords(field->saveData), RECORD_WILD_BATTLES_FOUGHT);
+    StartEncounter(task, dto, EncEffects_CutInEffect(dto), EncEffects_BGM(dto), result);
+}
+#endif

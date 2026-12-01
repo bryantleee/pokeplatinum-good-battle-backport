@@ -1594,6 +1594,13 @@ u8 BattleMessage_PrintTrainerMessage(BattleSystem *battleSys, int trainerID, int
     Window *window = BattleSystem_GetWindow(battleSys, 0);
     int printerID;
 
+#ifdef CFRU
+    if (msgType >= 192 && msgType < 224) {
+        Cfru_ReadSlideMessage(msgType, battleSys->msgBuffer);
+        Window_FillTilemap(window, 0xFF);
+        return Text_AddPrinterWithParams(window, FONT_MESSAGE, battleSys->msgBuffer, 0, 0, renderDelay, BattleMessage_Callback);
+    }
+#endif
     if (battleSys->battleType & BATTLE_TYPE_FRONTIER) {
         if (trainerID == 10000) {
             String *string;
@@ -2192,7 +2199,11 @@ static void BattleMessage_FillFormatBuffers(BattleSystem *battleSys, BattleMessa
 
 static void BattleMessage_SetNickname(BattleSystem *battleSys, u32 idx, int nicknameTag)
 {
+#ifdef CFRU
+    Pokemon *mon = Cfru_PresentedMon(battleSys, nicknameTag & 0xFF, (nicknameTag & 0xFF00) >> 8);
+#else
     Pokemon *mon = BattleSystem_GetPartyPokemon(battleSys, nicknameTag & 0xFF, (nicknameTag & 0xFF00) >> 8);
+#endif
     StringTemplate_SetNickname(battleSys->strFormatter, idx, &mon->box);
 }
 

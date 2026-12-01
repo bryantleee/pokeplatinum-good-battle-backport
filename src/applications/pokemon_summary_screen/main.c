@@ -1,3 +1,6 @@
+#ifdef CFRU
+#include "cfru_species.h"
+#endif
 #include "applications/pokemon_summary_screen/main.h"
 
 #include <nitro.h>
@@ -1084,6 +1087,9 @@ static void SetMonDataFromMon(PokemonSummaryScreen *summaryScreen, Pokemon *mon,
 
     monData->gender = Pokemon_GetGender(mon);
     monData->caughtBall = Pokemon_GetValue(mon, MON_DATA_POKEBALL, NULL);
+#ifdef CFRU
+    monData->originalBall = Cfru_StoredBall(mon);
+#endif
     monData->type1 = Pokemon_GetValue(mon, MON_DATA_TYPE_1, NULL);
     monData->type2 = Pokemon_GetValue(mon, MON_DATA_TYPE_2, NULL);
     monData->OTID = Pokemon_GetValue(mon, MON_DATA_OT_ID, NULL);
@@ -1104,7 +1110,11 @@ static void SetMonDataFromMon(PokemonSummaryScreen *summaryScreen, Pokemon *mon,
     monData->spAttack = Pokemon_GetValue(mon, MON_DATA_SP_ATK, NULL);
     monData->spDefense = Pokemon_GetValue(mon, MON_DATA_SP_DEF, NULL);
     monData->speed = Pokemon_GetValue(mon, MON_DATA_SPEED, NULL);
+#ifdef CFRU
+    monData->ability = Cfru_AbilityMessage(monData->species, Pokemon_GetValue(mon, MON_DATA_ABILITY, NULL), Pokemon_GetForm(mon));
+#else
     monData->ability = Pokemon_GetValue(mon, MON_DATA_ABILITY, NULL);
+#endif
     monData->nature = Pokemon_GetNature(mon);
 
     u16 i;
@@ -1540,9 +1550,15 @@ static s8 TryAdvanceMonIndex(PokemonSummaryScreen *summaryScreen, s8 delta)
     while (TRUE) {
         monIndex += delta;
 
+#ifdef CFRU
+        if (monIndex < 0) monIndex = summaryScreen->data->monMax - 1;
+        else if (monIndex >= summaryScreen->data->monMax) monIndex = 0;
+        if (monIndex == summaryScreen->data->monIndex || !summaryScreen->data->monMax) return -1;
+#else
         if (monIndex < 0 || monIndex >= summaryScreen->data->monMax) {
             return -1;
         }
+#endif
 
         mon = (Pokemon *)((u32)summaryScreen->data->monData + Pokemon_GetStructSize() * monIndex);
 
@@ -1567,9 +1583,15 @@ static s8 TryAdvancePartyMonIndex(PokemonSummaryScreen *summaryScreen, s8 delta)
     while (TRUE) {
         monIndex += delta;
 
+#ifdef CFRU
+        if (monIndex < 0) monIndex = summaryScreen->data->monMax - 1;
+        else if (monIndex >= summaryScreen->data->monMax) monIndex = 0;
+        if (monIndex == summaryScreen->data->monIndex || !summaryScreen->data->monMax) return -1;
+#else
         if (monIndex < 0 || monIndex >= summaryScreen->data->monMax) {
             return -1;
         }
+#endif
 
         Pokemon *mon = Party_GetPokemonBySlotIndex(summaryScreen->data->monData, monIndex);
 
@@ -1595,9 +1617,15 @@ static s8 TryAdvanceBoxMonIndex(PokemonSummaryScreen *summaryScreen, s8 delta)
     while (TRUE) {
         monIndex += delta;
 
+#ifdef CFRU
+        if (monIndex < 0) monIndex = summaryScreen->data->monMax - 1;
+        else if (monIndex >= summaryScreen->data->monMax) monIndex = 0;
+        if (monIndex == summaryScreen->data->monIndex || !summaryScreen->data->monMax) return -1;
+#else
         if (monIndex < 0 || monIndex >= summaryScreen->data->monMax) {
             return -1;
         }
+#endif
 
         boxMon = (BoxPokemon *)(summaryScreen->data->monData + BoxPokemon_GetStructSize() * monIndex);
 

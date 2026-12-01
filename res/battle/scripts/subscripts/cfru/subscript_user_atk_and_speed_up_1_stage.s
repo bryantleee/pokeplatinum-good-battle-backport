@@ -1,0 +1,95 @@
+#include "macros/btlcmd.inc"
+
+    CompareVarToValue OPCODE_GT, BTLVAR_CURRENT_MOVE, 1066, _115
+    CompareVarToValue OPCODE_GT, BTLVAR_CURRENT_MOVE, 923, _276
+    CompareVarToValue OPCODE_EQU, BTLVAR_CURRENT_MOVE, 806, _267
+    CompareVarToValue OPCODE_EQU, BTLVAR_CURRENT_MOVE, 809, _267
+    CompareVarToValue OPCODE_EQU, BTLVAR_CURRENT_MOVE, 810, _267
+    CompareVarToValue OPCODE_EQU, BTLVAR_CURRENT_MOVE, 808, _267
+    CompareVarToValue OPCODE_EQU, BTLVAR_CURRENT_MOVE, 829, _267
+    CompareVarToValue OPCODE_EQU, BTLVAR_CURRENT_MOVE, 824, _267
+    CompareVarToValue OPCODE_EQU, BTLVAR_CURRENT_MOVE, 821, _267
+    CompareVarToValue OPCODE_EQU, BTLVAR_CURRENT_MOVE, 848, _267
+    CompareVarToValue OPCODE_EQU, BTLVAR_CURRENT_MOVE, 842, _270
+    CompareVarToValue OPCODE_EQU, BTLVAR_CURRENT_MOVE, 875, _270
+    CompareVarToValue OPCODE_EQU, BTLVAR_CURRENT_MOVE, 876, _270
+    CompareVarToValue OPCODE_EQU, BTLVAR_CURRENT_MOVE, 882, _270
+    CompareVarToValue OPCODE_EQU, BTLVAR_CURRENT_MOVE, 874, _270
+    CompareVarToValue OPCODE_EQU, BTLVAR_CURRENT_MOVE, 917, _270
+    CompareVarToValue OPCODE_EQU, BTLVAR_CURRENT_MOVE, 916, _270
+    CompareVarToValue OPCODE_EQU, BTLVAR_CURRENT_MOVE, 915, _270
+    CompareVarToValue OPCODE_EQU, BTLVAR_CURRENT_MOVE, 818, _273
+    CompareVarToValue OPCODE_EQU, BTLVAR_CURRENT_MOVE, 861, _273
+    CompareVarToValue OPCODE_EQU, BTLVAR_CURRENT_MOVE, 857, _273
+    CompareVarToValue OPCODE_EQU, BTLVAR_CURRENT_MOVE, 871, _273
+    CompareVarToValue OPCODE_EQU, BTLVAR_CURRENT_MOVE, 833, _273
+_115:
+    CompareVarToValue OPCODE_EQU, BTLVAR_CURRENT_MOVE, 74, _183
+    CompareMonDataToValue OPCODE_NEQ, 7, 19, 12, _132
+    CompareMonDataToValue OPCODE_EQU, 7, 21, 12, _167
+_132:
+    Call 76
+    UpdateVar OPCODE_FLAG_ON, BTLVAR_BATTLE_CTX_STATUS, 0x200000
+    UpdateVar OPCODE_FLAG_ON, BTLVAR_BATTLE_CTX_STATUS, 16385
+    UpdateVar OPCODE_FLAG_ON, BTLVAR_BATTLE_CTX_STATUS_2, 128
+    UpdateVar OPCODE_SET, BTLVAR_SIDE_EFFECT_PARAM, 15
+    Call 12
+    UpdateVar OPCODE_SET, BTLVAR_SIDE_EFFECT_PARAM, 17
+    Call 12
+    UpdateVar OPCODE_FLAG_OFF, BTLVAR_BATTLE_CTX_STATUS_2, 2
+    UpdateVar OPCODE_FLAG_OFF, BTLVAR_BATTLE_CTX_STATUS_2, 128
+    End
+_167:
+    PrintAttackMessage
+    Wait
+    WaitButtonABTime 20
+    PrintMessage BattleStrings_Text_PokemonsStatsWontGoAnyHigher_Ally, TAG_NICKNAME, 7
+    Wait
+    WaitButtonABTime 20
+    UpdateVar OPCODE_FLAG_ON, BTLVAR_MOVE_STATUS_FLAGS, -2147483648
+    End
+_183:
+    CompareMonDataToValue OPCODE_NEQ, 7, 19, 12, _195
+    CompareMonDataToValue OPCODE_EQU, 7, 22, 12, _251
+_195:
+    Call 76
+    UpdateVar OPCODE_FLAG_ON, BTLVAR_BATTLE_CTX_STATUS, 0x200000
+    UpdateVar OPCODE_FLAG_ON, BTLVAR_BATTLE_CTX_STATUS, 16385
+    UpdateVar OPCODE_FLAG_ON, BTLVAR_BATTLE_CTX_STATUS_2, 128
+    CheckIgnoreWeather _230
+    CompareVarToValue OPCODE_FLAG_NOT, BTLVAR_FIELD_CONDITIONS, 48, _230
+    UpdateVar OPCODE_SET, BTLVAR_SIDE_EFFECT_PARAM, 39
+    Call 12
+    UpdateVar OPCODE_SET, BTLVAR_SIDE_EFFECT_PARAM, 42
+    Call 12
+    GoTo _242
+_230:
+    UpdateVar OPCODE_SET, BTLVAR_SIDE_EFFECT_PARAM, 15
+    Call 12
+    UpdateVar OPCODE_SET, BTLVAR_SIDE_EFFECT_PARAM, 18
+    Call 12
+_242:
+    UpdateVar OPCODE_FLAG_OFF, BTLVAR_BATTLE_CTX_STATUS_2, 2
+    UpdateVar OPCODE_FLAG_OFF, BTLVAR_BATTLE_CTX_STATUS_2, 128
+    End
+_251:
+    PrintAttackMessage
+    Wait
+    WaitButtonABTime 20
+    PrintMessage BattleStrings_Text_PokemonsStatsWontGoAnyHigher_Ally, TAG_NICKNAME, 7
+    Wait
+    WaitButtonABTime 20
+    UpdateVar OPCODE_FLAG_ON, BTLVAR_MOVE_STATUS_FLAGS, -2147483648
+    End
+_267:
+    Call 312
+    End
+_270:
+    Call 313
+    End
+_273:
+    Call 314
+    End
+_276:
+    Call 318
+    End
