@@ -178,7 +178,8 @@ static int press(int k)
 
 static int tap(int x, int y)
 {
-    int ret = CrUiInput(&editor, 0, 1, x, y);
+    CrUiInput(&editor, 0, 1, x, y);
+    int ret = CrUiInput(&editor, 0, 0, -1, -1);
     if (ret == 1) {
         draw();
     }
@@ -261,6 +262,39 @@ static void selectSpecies(void)
     draw();
     draw();
     assert(game.pictureCount == snapshots);
+}
+
+static void stylusNavigation(void)
+{
+    CrUiInit(&editor, &game);
+    tap(80, 49);
+    idle();
+    int original = editor.mon.species;
+    int topY = catalogTop(&editor);
+    int bottomY = topY + catalogRows(&editor) * 21 - 1;
+
+    // Jump to the end of the complete list and lift without selecting the last row.
+    CrUiInput(&editor, 0, 1, 242, topY);
+    CrUiInput(&editor, 0, 1, 242, bottomY);
+    CrUiInput(&editor, 0, 0, -1, -1);
+    assert(editor.mode == CATALOG && editor.mon.species == original);
+    assert(editor.firstVisibleMatch == 900);
+
+    // Drag the list back two rows. Jitter on a subsequent tap still chooses the row.
+    CrUiInput(&editor, 0, 1, 70, topY + 5);
+    CrUiInput(&editor, 0, 1, 73, topY + 49);
+    CrUiInput(&editor, 0, 0, -1, -1);
+    assert(editor.mode == CATALOG && editor.firstVisibleMatch == 898);
+    int species = editor.ids[editor.matches[898]];
+    CrUiInput(&editor, 0, 1, 78, topY + 4);
+    CrUiInput(&editor, 0, 1, 80, topY + 6);
+    CrUiInput(&editor, 0, 0, -1, -1);
+    assert(editor.mode == EDIT && editor.mon.species == species);
+
+    tap(230, 12);
+    tap(20, 177);
+    assert(editor.mode == CONFIRM && editor.dialog == KEEP_DRAFT);
+    assert(tap(180, 138) == 2);
 }
 
 static void chooseGearForm(void)
@@ -463,6 +497,7 @@ int main(void)
     compactMovesAndDates();
     identitiesAndAwards();
     confirmation();
+    stylusNavigation();
     printf("Passed creator input, matching, rendering, stat, identity, move, storage and cancellation tests (%u byte state).\n", CrUiSize());
     return 0;
 }

@@ -89,7 +89,7 @@ BOOL PokemonCreator_Main(ApplicationManager *manager, int *state)
 {
     CreatorApp *app = ApplicationManager_Data(manager);
     u32 keys = gSystem.pressedKeys | (gSystem.pressedKeysRepeatable & (PAD_KEY_UP | PAD_KEY_DOWN | PAD_KEY_LEFT | PAD_KEY_RIGHT));
-    int result = CrUiInput(app->editor, keys, gSystem.touchPressed, gSystem.touchX, gSystem.touchY);
+    int result = CrUiInput(app->editor, keys, gSystem.touchHeld, gSystem.touchX, gSystem.touchY);
     if (result == 1) {
         DrawEditor(app);
     }

@@ -211,6 +211,7 @@ typedef struct {
     int keyTarget, keyReturn, keyLayer, keyFocus, numberFocus, numberLimit, replaceNumber;
     int number, dialog, choice, partySlot, error, preset, portraitKey;
     int nextLabelSlot, labelCacheCount;
+    int touchDown, touchMoved, touchX, touchY, touchFirstRow, touchRow;
     char text[48], query[32];
     CachedLabel labelCache[32];
     u16 ids[INDEX_MAX], matches[INDEX_MAX];
@@ -1533,6 +1534,60 @@ static int handleDialog(Editor *editor, u32 k, int touch, int x, int y)
     return 0;
 }
 
+// Dispatch a tap on release so a drag across a row never chooses a Pokémon.
+// Keep the initial row under the pen stable even as the catalog finishes indexing.
+static int readStylus(Editor *editor, int held, int *x, int *y, int *redraw)
+{
+    if (!held) {
+        int tap = editor->touchDown && !editor->touchMoved;
+        if (editor->touchDown && editor->touchMoved && editor->mode == CATALOG) {
+            *redraw = 1;
+        }
+        editor->touchDown = 0;
+        *x = editor->touchX;
+        *y = editor->touchY;
+        return tap;
+    }
+
+    int catalog = editor->mode == CATALOG;
+    int top = catalogTop(editor), rows = catalogRows(editor);
+    if (!editor->touchDown) {
+        editor->touchDown = 1;
+        editor->touchMoved = 0;
+        editor->touchX = *x;
+        editor->touchY = *y;
+        editor->touchFirstRow = editor->firstVisibleMatch;
+        editor->touchRow = clamp((*y - top) / 21, 0, rows - 1);
+    }
+    int dx = *x - editor->touchX, dy = *y - editor->touchY;
+    if (dx > 6 || dx < -6 || dy > 6 || dy < -6) {
+        editor->touchMoved = 1;
+    }
+    if (!catalog || !hit(editor->touchX, editor->touchY, 5, top, 251, rows * 21)
+        || editor->matchCount <= rows) {
+        return 0;
+    }
+
+    int last = editor->matchCount - rows;
+    int first = editor->touchFirstRow;
+    if (editor->touchX >= 232) {
+        // The full track is touchable, including its endpoints.
+        int span = rows * 21 - 1;
+        first = (clamp(*y - top, 0, span) * last + span / 2) / span;
+        editor->touchMoved = 1;
+    } else if (editor->touchMoved) {
+        first = clamp(first - dy / 21, 0, last);
+    } else {
+        return 0;
+    }
+    if (editor->firstVisibleMatch != first) {
+        editor->firstVisibleMatch = first;
+        editor->selectedMatch = first + editor->touchRow;
+        *redraw = 1;
+    }
+    return 0;
+}
+
 int CrUiInput(void *state, u32 k, int touch, int x, int y)
 {
     Editor *editor = state;
@@ -1540,6 +1595,7 @@ int CrUiInput(void *state, u32 k, int touch, int x, int y)
     if (editor->mode == CATALOG || (editor->mode == KEYBOARD && editor->keyTarget == SEARCH_KEYBOARD)) {
         redraw = indexCatalogBatch(editor, 8);
     }
+    touch = readStylus(editor, touch, &x, &y, &redraw);
     if (!touch && !k) {
         return redraw;
     }
@@ -1780,6 +1836,10 @@ int CrUiInput(void *state, u32 k, int touch, int x, int y)
         }
         editor->cursor[t] = clamp(editor->cursor[t] + dy, 0, 5);
     } else if (t == REVIEW) {
+        if (touch && hit(x, y, 0, 166, 64, 26)) {
+            dialog(editor, KEEP_DRAFT);
+            return 1;
+        }
         if (touch && hit(x, y, 8, 124, 240, 36)) {
             k |= A;
         }
@@ -1823,6 +1883,11 @@ static void drawPreview(Editor *editor, u16 *p)
             view.form = id;
             preview = 1;
         }
+    }
+    if (preview) {
+        // Some retail species have art only for their legal gender. Preview the
+        // same gender that selecting this species or form will put in the draft.
+        view.gender = CrValue(editor->context, &view, CR_GENDER, 0);
     }
     int key = view.species | (view.form << 10) | (view.shiny << 18) | (view.gender << 19);
     if (key != editor->portraitKey) {
@@ -2020,7 +2085,7 @@ static void drawEditPage(Editor *editor, u16 *p)
         formatFieldValue(editor, F_OT, value, sizeof(value));
         textAt(p, 84, 96, value, INK, 1, 158);
         button(p, 8, 124, 240, 35, "Add to party", 1);
-        footer(p, "L Back", "A Confirm   B Exit", "");
+        footer(p, "Exit", "Tap to add or exit", "");
     }
 }
 
@@ -2038,6 +2103,7 @@ static void drawCatalogPage(Editor *editor, u16 *p)
     if (!editor->matchCount) {
         text1(p, 14, top + 12, editor->indexedCount < editor->count ? "Searching..." : "No matches", GRAY);
     }
+    int right = editor->matchCount > rows ? 227 : 250;
     for (int i = 0; i < rows && editor->firstVisibleMatch + i < editor->matchCount; i++) {
         int pos = editor->firstVisibleMatch + i, idx = editor->matches[pos], id = editor->ids[idx];
         char tail[20];
@@ -2048,13 +2114,20 @@ static void drawCatalogPage(Editor *editor, u16 *p)
             numberText(tail, "#", editor->catalog == CR_SPECIES ? nationalDexNumber(id) : id, "", sizeof(tail));
         }
         int y = top + i * 21, active = pos == editor->selectedMatch;
-        roundRect(p, 6, y, 244, 19, active ? PALE : WHITE);
+        roundRect(p, 6, y, right - 6, 19, active ? PALE : WHITE);
         if (active) {
             rect(p, 7, y + 3, 3, 13, SEA);
         }
-        textAt(p, 14, y + 6, editor->names[idx], INK, 1, tail[0] ? 193 : 226);
         int w = width(tail, 1);
-        textAt(p, 242 - w, y + 6, tail, TEAL, 1, w + 1);
+        textAt(p, 14, y + 6, editor->names[idx], INK, 1, right - 29 - w);
+        textAt(p, right - 8 - w, y + 6, tail, TEAL, 1, w + 1);
+    }
+    if (editor->matchCount > rows) {
+        int track = rows * 21 - 2;
+        int thumb = maxInt(12, track * rows / editor->matchCount);
+        int pos = (track - thumb) * editor->firstVisibleMatch / (editor->matchCount - rows);
+        roundRect(p, 237, top, 9, track, RULE);
+        roundRect(p, 234, top + pos, 15, thumb, TEAL);
     }
     char info[36];
     if (editor->field == F_RIBBONS) {
@@ -2207,7 +2280,11 @@ static void drawDialog(Editor *editor, u16 *p)
 void CrUiDraw(void *state, u16 *top, u16 *bottom)
 {
     Editor *editor = state;
-    drawPreview(editor, top);
+    // Keep the previous preview while the list is moving. Read the selected
+    // portrait from the cartridge once the stylus lifts.
+    if (!(editor->mode == CATALOG && editor->touchDown && editor->touchMoved)) {
+        drawPreview(editor, top);
+    }
     rect(bottom, 0, 0, W, H, PAPER);
     switch (editor->mode) {
     case EDIT:

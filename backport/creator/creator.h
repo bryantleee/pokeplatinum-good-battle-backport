@@ -57,6 +57,6 @@ void CrPortrait(void *context, const CrMon *mon, u16 *pixels);
  * and when CrUiInput returns 1. Return 2 closes, zero preserves the previous frame. */
 unsigned CrUiSize(void);
 void CrUiInit(void *state, void *context);
-int CrUiInput(void *state, u32 keys, int touched, int x, int y);
+int CrUiInput(void *state, u32 keys, int stylusHeld, int x, int y);
 void CrUiDraw(void *state, u16 *top, u16 *bottom);
 #endif

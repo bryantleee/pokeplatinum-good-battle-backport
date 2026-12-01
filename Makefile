@@ -173,7 +173,7 @@ skrewup: skrewrm skrew
 $(SKREW_EXE):
 	SKREW_SYS=$(SKREW_SYS) SKREW_VER=$(SKREW_VER) SKREW_DIR=$(SKREW_DIR) $(SKREW_GET)
 
-.PHONY: cfru cfru-unbound extra-enhanced check-first-battle
+.PHONY: cfru cfru-unbound extra-enhanced check-first-battle check-poketools
 cfru:
 	$(MAKE) BUILD=build-cfru PROFILE_OPTIONS="-Dcfru=true -Dcfru_followers=true" rom
 
@@ -191,4 +191,14 @@ check-first-battle: check cfru cfru-unbound extra-enhanced
 		$(PYTHON) tools/cfru/test_rival_intro.py $$profile $(BUILD); \
 		$(PYTHON) tools/cfru/test_starter_abilities.py $$profile; \
 		$(PYTHON) tools/cfru/test_battle_music.py $$profile; \
+	done
+
+check-poketools: cfru cfru-unbound extra-enhanced
+	$(CC) -std=c99 -O2 -Wall -Wextra -Werror backport/creator/test_editor.c -o build-extra-enhanced/creator-input-test
+	build-extra-enhanced/creator-input-test
+	@set -e; for profile in build-cfru build-cfru-unbound build-extra-enhanced; do \
+		echo "Checking Pokémon Creator and Storage in $$profile"; \
+		$(PYTHON) backport/creator/test_backend.py $$profile; \
+		$(PYTHON) tools/cfru/test_creator_portraits.py $$profile; \
+		$(PYTHON) tools/cfru/test_storage_menu.py $$profile; \
 	done

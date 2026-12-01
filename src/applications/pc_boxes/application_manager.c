@@ -1,5 +1,6 @@
 #include "applications/pc_boxes/application_manager.h"
 #ifdef CFRU
+#include "cfru_species.h"
 #include "cfru_tools.h"
 #include "cfru_storage.h"
 #endif
@@ -3064,7 +3065,12 @@ static void BoxAppMan_Load(BoxApplicationManager *boxAppMan, PokemonStorageSessi
     boxAppMan->boxMessagesLoader = MessageLoader_Init(MSG_LOADER_PRELOAD_ENTIRE_BANK, NARC_INDEX_MSGDATA__PL_MSG, TEXT_BANK_BOX_MESSAGES, HEAP_ID_BOX_DATA);
     boxAppMan->speciesNameLoader = MessageLoader_Init(MSG_LOADER_LOAD_ON_DEMAND, NARC_INDEX_MSGDATA__PL_MSG, TEXT_BANK_SPECIES_NAME, HEAP_ID_BOX_DATA);
     boxAppMan->natureNameLoader = MessageLoader_Init(MSG_LOADER_PRELOAD_ENTIRE_BANK, NARC_INDEX_MSGDATA__PL_MSG, TEXT_BANK_NATURE_NAMES, HEAP_ID_BOX_DATA);
+#ifdef CFRU
+    // Leave room in the data heap for a full box of selected Pokémon.
+    boxAppMan->abilityNameLoader = MessageLoader_Init(MSG_LOADER_LOAD_ON_DEMAND, NARC_INDEX_MSGDATA__PL_MSG, TEXT_BANK_ABILITY_NAMES, HEAP_ID_BOX_DATA);
+#else
     boxAppMan->abilityNameLoader = MessageLoader_Init(MSG_LOADER_PRELOAD_ENTIRE_BANK, NARC_INDEX_MSGDATA__PL_MSG, TEXT_BANK_ABILITY_NAMES, HEAP_ID_BOX_DATA);
+#endif
     boxAppMan->messageVariableBuffer = StringTemplate_Default(HEAP_ID_BOX_DATA);
     boxAppMan->mon = Heap_Alloc(HEAP_ID_BOX_DATA, Pokemon_StructSize());
 
@@ -3175,10 +3181,19 @@ static void Customization_Free(BoxCustomization *customization)
 static void PCMonPreview_Init(PCMonPreview *preview)
 {
     preview->nickname = String_Init(MON_NAME_LEN + 2, HEAP_ID_BOX_DATA);
+#ifdef CFRU
+    // Species labels can be twelve characters, independently of the saved nickname limit.
+    preview->speciesName = String_Init(12 + 1, HEAP_ID_BOX_DATA);
+#else
     preview->speciesName = String_Init(MON_NAME_LEN + 2, HEAP_ID_BOX_DATA);
+#endif
     preview->heldItemName = String_Init(ITEM_NAME_LEN, HEAP_ID_BOX_DATA);
     preview->nature = String_Init(NATURE_NAME_LEN, HEAP_ID_BOX_DATA);
+#ifdef CFRU
+    preview->ability = String_Init(ABILITY_NAME_LEN + 1, HEAP_ID_BOX_DATA);
+#else
     preview->ability = String_Init(ABILITY_NAME_LEN, HEAP_ID_BOX_DATA);
+#endif
 }
 
 static void PCMonPreview_Free(PCMonPreview *preview)
@@ -3894,6 +3909,9 @@ static void BoxApp_LoadBoxMonIntoPreview(BoxApplication *boxApp, BoxPokemon *box
     MessageLoader_GetString(boxAppMan->natureNameLoader, value, preview->nature);
 
     value = BoxPokemon_GetValue(boxMon, MON_DATA_ABILITY, NULL);
+#ifdef CFRU
+    value = Cfru_AbilityMessage(preview->species, value, BoxPokemon_GetValue(boxMon, MON_DATA_FORM, NULL));
+#endif
     MessageLoader_GetString(boxAppMan->abilityNameLoader, value, preview->ability);
 
     SpeciesData_Free(speciesData);
