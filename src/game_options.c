@@ -26,7 +26,11 @@ void Options_Init(Options *options)
 {
     MI_CpuFill8(options, 0, sizeof(Options));
 
+#ifdef CFRU_EXTRA_ENHANCED
+    options->textSpeed = OPTIONS_TEXT_SPEED_FAST;
+#else
     options->textSpeed = OPTIONS_TEXT_SPEED_NORMAL;
+#endif
     options->soundMode = OPTIONS_SOUND_MODE_STEREO;
     options->battleStyle = OPTIONS_BATTLE_STYLE_SHIFT;
     options->battleScene = OPTIONS_BATTLE_SCENE_ON;
@@ -71,9 +75,17 @@ u8 Options_TextFrameDelay(const Options *options)
     if (speed == OPTIONS_TEXT_SPEED_SLOW) {
         return TEXT_SPEED_SLOW;
     } else if (speed == OPTIONS_TEXT_SPEED_NORMAL) {
+#ifdef CFRU_EXTRA_ENHANCED
+        return TEXT_SPEED_QUICK;
+#else
         return TEXT_SPEED_NORMAL;
+#endif
     } else {
+#ifdef CFRU_EXTRA_ENHANCED
+        return TEXT_SPEED_BURST;
+#else
         return TEXT_SPEED_FAST;
+#endif
     }
 }
 

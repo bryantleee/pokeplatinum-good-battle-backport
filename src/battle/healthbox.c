@@ -1370,11 +1370,37 @@ static void HealthBox_DrawBallsLeftMessage(HealthBox *healthbox, u32 flags)
     String_Free(templateString);
 }
 
+#ifdef CFRU_EXTRA_ENHANCED
+// The renderer stores gauges narrower than one point per pixel in 24.8 format.
+static s32 UpdateFastGauge(s32 max, s32 cur, s32 diff, s32 *temp, u8 cells, int frames)
+{
+    int scale = max < cells * 8 ? 256 : 1;
+    int step = (max * scale + frames - 1) / frames;
+    int value = UpdateGauge(max * scale, cur * scale, diff * scale, temp, cells, step);
+
+    if (value == -1) {
+        return -1;
+    }
+
+    // Round up while draining and down while filling, like the native HP counter.
+    return (value + (diff > 0 ? scale - 1 : 0)) / scale;
+}
+#endif
+
 static s32 HealthBox_DrawGauge(HealthBox *healthbox, enum HealthBoxGaugeType gaugeType)
 {
     s32 result;
     s32 fillOffset;
 
+#ifdef CFRU_EXTRA_ENHANCED
+    if (BattleSystem_UsesFastPresentation(healthbox->battleSys)) {
+        if (gaugeType == HEALTHBOX_GAUGE_HP) {
+            result = UpdateFastGauge(healthbox->maxHP, healthbox->curHP, healthbox->damage, &healthbox->hpTemp, HEALTHBOX_HP_CELL_COUNT, 12);
+        } else {
+            result = UpdateFastGauge(healthbox->maxExp, healthbox->curExp, healthbox->expReward, &healthbox->expTemp, HEALTHBOX_EXP_CELL_COUNT, 16);
+        }
+    } else
+#endif
     if (gaugeType == HEALTHBOX_GAUGE_HP) {
         result = UpdateGauge(healthbox->maxHP, healthbox->curHP, healthbox->damage, &healthbox->hpTemp, HEALTHBOX_HP_CELL_COUNT, 1);
     } else {

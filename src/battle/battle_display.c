@@ -1737,7 +1737,11 @@ static void Task_SetEncounter(SysTask *task, void *data)
 
     switch (monEncounterData->state) {
     case 0:
+#ifdef CFRU_EXTRA_ENHANCED
+        monEncounterData->delay = BattleSystem_UsesFastPresentation(monEncounterData->battleSys) ? 12 : 28;
+#else
         monEncounterData->delay = 28;
+#endif
         monEncounterData->state++;
     case 1:
         if (--monEncounterData->delay) {
@@ -1894,7 +1898,11 @@ static void Task_SetGiratinaEncounter(SysTask *task, void *data)
 
     switch (monEncounterData->state) {
     case 0:
+#ifdef CFRU_EXTRA_ENHANCED
+        monEncounterData->delay = BattleSystem_UsesFastPresentation(monEncounterData->battleSys) ? 12 : 28;
+#else
         monEncounterData->delay = 28;
+#endif
         monEncounterData->state++;
     case 1:
         if (--monEncounterData->delay) {
@@ -2645,7 +2653,11 @@ static void Task_SetTrainerEncounter(SysTask *task, void *data)
             ManagedSprite_SetAnim(trainerEncounterData->managedSprite, 2);
         }
 
+#ifdef CFRU_EXTRA_ENHANCED
+        trainerEncounterData->delay = BattleSystem_UsesFastPresentation(trainerEncounterData->battleSys) ? 12 : 28;
+#else
         trainerEncounterData->delay = 28;
+#endif
         trainerEncounterData->state = 1;
     case 1:
         if (--trainerEncounterData->delay) {
@@ -4902,7 +4914,13 @@ static void Task_FlickerBattler(SysTask *task, void *data)
     FlickerBattlerData *flickerBattlerData = data;
     int hide;
 
+#ifdef CFRU_EXTRA_ENHANCED
+    // Two complete flashes retain the original separation and leave the sprite visible.
+    int toggles = BattleSystem_UsesFastPresentation(flickerBattlerData->battleSys) ? 4 : 6;
+    if (flickerBattlerData->counter < toggles) {
+#else
     if (flickerBattlerData->counter < 6) {
+#endif
         if (flickerBattlerData->delay == 0) {
             flickerBattlerData->delay = 2;
             flickerBattlerData->counter++;

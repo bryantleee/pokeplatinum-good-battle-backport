@@ -9,10 +9,15 @@ Set up the Platinum build tools and install Pillow in your build Python environm
 | Command | Cartridge |
 | --- | --- |
 | `make cfru` | `build-cfru/pokeplatinum.us.nds` |
+| `make extra-enhanced` | `build-extra-enhanced/pokeplatinum.us.nds` |
 | `make cfru-unbound` | `build-cfru-unbound/pokeplatinum.us.nds` |
 | `make check` | Builds and verifies the original US Platinum ROM |
 
-The optional Unbound profile enables Evaporate, Drill Beak, Grass Dash, Slippery Tail, Portal Power and the freezing Snowball rule. Both enhanced builds use the same save format. To continue an existing US Platinum game, give the enhanced ROM its own copy of the original 512 KiB save. The first full save adds the extra seven PC boxes, expanded Pokédex and Bag records. Keep that copy with the enhanced ROM because the original game only understands its original species, move and item IDs.
+Extra Enhanced uses the standard expansion rules, followers and PokéTools. New games start with **Fast** text, which prints up to four characters per frame. An existing save keeps its selection in **Options → Text Speed**. Mid prints one character every two frames. Slow keeps the original pace.
+
+In local battles, HP bars take up to 12 updates and EXP bars up to 16. Hit flashes and automatic message pauses are shorter. Move animations, manual prompts and level-up stat pages still play. Link battles, recordings and the catching tutorial use their original battle presentation timings. In the field, the game checks the party for Waterfall at a waterfall and checks trainer-battle eligibility when a trainer spots you. The Bag builds just the current pocket’s list, and the Bag, party and Pokédex use shorter opening fades.
+
+The optional Unbound profile enables Evaporate, Drill Beak, Grass Dash, Slippery Tail, Portal Power and the freezing Snowball rule. All three enhanced builds use the same save format. To continue an existing US Platinum game, give the enhanced ROM its own copy of the original 512 KiB save. The first full save adds the extra seven PC boxes, expanded Pokédex and Bag records. Keep that copy with the enhanced ROM because the original game only understands its original species, move and item IDs.
 
 ## Playing the expansion
 
@@ -44,14 +49,20 @@ The tests run the compiled Platinum ARM9 and battle overlay in Unicorn and inspe
 python3 tools/cfru/test_battle.py
 python3 tools/cfru/test_battle_presentation.py
 python3 tools/cfru/test_ai.py
-python3 tools/cfru/test_battle_presentation.py
 python3 tools/cfru/test_species_data.py build-cfru
 python3 tools/cfru/test_storage.py build-cfru
 python3 tools/cfru/test_field.py build-cfru
 python3 tools/cfru/test_encounter_scripts.py build-cfru
 ```
 
-For the optional profile pass `build-cfru-unbound` to the species, storage and field tests and set `PLATINUM_BUILD=build-cfru-unbound` for the battle tests.
+To check another profile, pass its build directory to the species, storage and field tests and set `PLATINUM_BUILD` to that directory for the battle tests. After building both the standard and Extra Enhanced cartridges, compare their timing and behavior with these tests.
+
+```sh
+python3 tools/cfru/test_extra_text.py
+PLATINUM_BUILD=build-extra-enhanced python3 tools/cfru/test_extra_battle_speed.py
+python3 tools/cfru/test_extra_engine.py
+python3 tools/cfru/test_extra_bag.py
+```
 
 The resource notes list numeric IDs, cartridge graphics, language coverage and Pokémon save fields. [Platinum resource notes](../res/cfru_data/README.md)
 

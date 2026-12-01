@@ -47,7 +47,12 @@ typedef BOOL (*TextPrinterCallback)(TextPrinterTemplate *, u16);
 typedef struct TextPrinterSubstruct {
     u8 fontID : 4;
     u8 speedUp : 1;
+#ifdef CFRU_EXTRA_ENHANCED
+    u8 batchGlyphs : 1;
+    u8 dummy : 2;
+#else
     u8 dummy : 3;
+#endif
     u8 scrollArrowDelay : 5;
     u8 scrollArrowYPosIdx : 2;
     u8 fontIDSet : 1;

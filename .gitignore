@@ -1,6 +1,7 @@
 # Build directory
 /build/
 /build-cfru*/
+/build-extra-enhanced/
 __pycache__/
 
 # Metroskrew artifacts

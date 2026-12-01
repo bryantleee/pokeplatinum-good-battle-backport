@@ -146,8 +146,10 @@ static u8 StepPocketSwitchPressedButtonAnim(BagController *controller);
 static u8 StepPocketSelectorAnim(BagController *controller);
 static void SetupTextLoaders(BagController *controller);
 static void MakeItemActionsMenu(BagController *controller);
+#ifndef CFRU_EXTRA_ENHANCED
 static void InitItemNameBuffers(BagController *controller);
 static void FreeItemNameBuffers(BagController *controller);
+#endif
 static int ItemActionFunc_Use(BagController *controller);
 static int ItemActionFunc_CheckTag(BagController *controller);
 static int ItemActionFunc_Confirm(BagController *controller);
@@ -436,12 +438,14 @@ int BagApplication_Init(ApplicationManager *appMan, int *state)
     controller->bgConfig = BgConfig_New(HEAP_ID_BAG);
     controller->trainerGender = TrainerInfo_Gender(controller->trainerInfo);
 
-    StartScreenFade(FADE_MAIN_THEN_SUB, FADE_TYPE_DOWNWARD_IN, FADE_TYPE_DOWNWARD_IN, COLOR_BLACK, 6, 1, HEAP_ID_BAG);
+    StartScreenFade(FADE_MAIN_THEN_SUB, FADE_TYPE_DOWNWARD_IN, FADE_TYPE_DOWNWARD_IN, COLOR_BLACK, MENU_FADE_STEPS, 1, HEAP_ID_BAG);
     SetAutorepeat(3, 8);
 
     RestoreCursorPosition(controller);
     SetupTextLoaders(controller);
+#ifndef CFRU_EXTRA_ENHANCED
     InitItemNameBuffers(controller);
+#endif
     CountAccessiblePockets(controller);
     CalcPocketSelectorIconsPos(controller);
     SetVRAMBanks();
@@ -610,7 +614,9 @@ int BagApplication_Exit(ApplicationManager *appMan, int *state)
     BagUI_FreeItemActionStrings(controller);
     BagUI_FreePocketNames(controller);
     BagUI_FreeItemCountStrings(controller);
+#ifndef CFRU_EXTRA_ENHANCED
     FreeItemNameBuffers(controller);
+#endif
 
     String_Free(controller->stringBuffer);
     MessageLoader_Free(controller->moveNamesLoader);
@@ -877,6 +883,7 @@ u16 BagInterface_GetItemSlotParam(BagController *controller, u16 slotIndex, u16 
     return pocket->items[slotIndex].quantity;
 }
 
+#ifndef CFRU_EXTRA_ENHANCED
 static void LoadItemName(MessageLoader *loader, String *dest, u16 item, u32 unused)
 {
     MessageLoader_GetString(loader, item, dest);
@@ -886,6 +893,7 @@ static void LoadTMHMMoveName(MessageLoader *loader, String *dest, u16 item, u32 
 {
     MessageLoader_GetString(loader, Item_MoveForTMHM(item), dest);
 }
+#endif
 
 static void RestoreCursorPosition(BagController *controller)
 {
@@ -955,6 +963,40 @@ static void SaveCursorPosition(BagController *controller)
     BagCursor_SetFieldPocket(controller->bagCtx->bagCursor, pocket[controller->bagCtx->currPocketIdx].pocketType);
 }
 
+#ifdef CFRU_EXTRA_ENHANCED
+static void SetPocketEntry(StringList *entry, const MessageLoader *loader, u32 message, u32 index)
+{
+    entry->entry = MessageLoader_GetNewString(loader, message);
+    entry->index = index;
+}
+
+static void LoadCurrentPocketItemNames(BagController *controller)
+{
+    BagApplicationPocket *pocket = &controller->bagCtx->accessiblePockets[controller->bagCtx->currPocketIdx];
+    BOOL showMoveNames = pocket->pocketType == POCKET_TMHMS;
+    BOOL canClose = showMoveNames || controller->bagCtx->mode != BAG_MODE_POFFIN_MULTIPLAYER;
+    u32 count = 0;
+    while (count < sPocketSizes[pocket->pocketType] && pocket->items[count].item != ITEM_NONE && pocket->items[count].quantity != 0) {
+        count++;
+    }
+
+    // Two hidden rows pad the scrolling window. The list owns each string.
+    pocket->listEntryCount = count + (canClose ? 3 : 2);
+    StringList *entries = StringList_New(pocket->listEntryCount, HEAP_ID_BAG);
+    controller->itemListEntries = entries;
+    SetPocketEntry(&entries[0], controller->bagStringsLoader, Bag_Text_Empty, ITEM_LIST_EMPTY_ENTRY);
+    const MessageLoader *names = showMoveNames ? controller->moveNamesLoader : controller->itemNamesLoader;
+    for (u32 i = 0; i < count; i++) {
+        u16 item = pocket->items[i].item;
+        SetPocketEntry(&entries[i + 1], names, showMoveNames ? Item_MoveForTMHM(item) : item, i);
+    }
+    if (canClose) {
+        u32 message = (showMoveNames || pocket->pocketType == POCKET_BERRIES) ? Bag_Text_Empty : Bag_Text_CloseBag;
+        SetPocketEntry(&entries[count + 1], controller->bagStringsLoader, message, MENU_CANCEL);
+    }
+    SetPocketEntry(&entries[pocket->listEntryCount - 1], controller->bagStringsLoader, Bag_Text_Empty, ITEM_LIST_EMPTY_ENTRY);
+}
+#else
 static void LoadCurrentPocketItemNames(BagController *controller)
 {
     BagApplicationPocket *pocket = &controller->bagCtx->accessiblePockets[controller->bagCtx->currPocketIdx];
@@ -1019,6 +1061,7 @@ static void FreeItemNameBuffers(BagController *controller)
         String_Free(controller->itemNames[i]);
     }
 }
+#endif
 
 static void LimitItemListScroll(u16 *cursorScroll, u16 *cursorPos, u8 numEntries)
 {

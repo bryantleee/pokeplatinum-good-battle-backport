@@ -101,6 +101,14 @@ Window *BattleSystem_GetWindow(BattleSystem *battleSys, int idx)
     return &battleSys->windows[idx];
 }
 
+#ifdef CFRU_EXTRA_ENHANCED
+BOOL BattleSystem_UsesFastPresentation(const BattleSystem *battleSys)
+{
+    return !(battleSys->battleType & (BATTLE_TYPE_LINK | BATTLE_TYPE_CATCH_TUTORIAL))
+        && !(battleSys->battleStatusMask & (BATTLE_STATUS_RECORDING | BATTLE_STATUS_RECORDED));
+}
+#endif
+
 u32 BattleSystem_GetBattleType(BattleSystem *battleSys)
 {
     return battleSys->battleType;

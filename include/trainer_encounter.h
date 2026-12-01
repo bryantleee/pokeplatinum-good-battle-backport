@@ -8,7 +8,11 @@
 #include "player_avatar.h"
 #include "sys_task_manager.h"
 
+#ifdef CFRU_EXTRA_ENHANCED
+BOOL FieldSystem_CheckForTrainersWantingBattle(FieldSystem *fieldSystem);
+#else
 BOOL FieldSystem_CheckForTrainersWantingBattle(FieldSystem *fieldSystem, BOOL hasTwoAliveMons);
+#endif
 int MapObject_GetDistanceToPlayer(const MapObject *mapObj, PlayerAvatar *playerAvatar, int direction, int range);
 int MapObject_GetTrainerID(MapObject *mapObj);
 BOOL FieldSystem_IsTrainerDefeated(FieldSystem *fieldSystem, MapObject *mapObj);

@@ -3,6 +3,9 @@
 #include <nitro.h>
 #include <string.h>
 
+#ifdef CFRU_EXTRA_ENHANCED
+#include "constants/charcode.h"
+#endif
 #include "constants/heap.h"
 #include "constants/narc.h"
 
@@ -174,7 +177,17 @@ u8 Text_AddPrinter(const TextPrinterTemplate *template, u32 renderDelay, TextPri
         return 0xFF;
     }
 
+#ifdef CFRU_EXTRA_ENHANCED
+    // Options previews and some Frontier messages free the source String immediately.
+    // Keep the asynchronous printer's copy in the same allocation as the task data.
+    u32 textSize = 0;
+    if (renderDelay != TEXT_SPEED_NO_TRANSFER && renderDelay != TEXT_SPEED_INSTANT) {
+        textSize = (String_Length(template->toPrint.string) + 1) * sizeof(charcode_t);
+    }
+    TextPrinter *printer = Heap_Alloc(HEAP_ID_SYSTEM, sizeof(TextPrinter) + textSize);
+#else
     TextPrinter *printer = Heap_Alloc(HEAP_ID_SYSTEM, sizeof(TextPrinter));
+#endif
 
     printer->active = TRUE;
     printer->state = 0;
@@ -195,6 +208,17 @@ u8 Text_AddPrinter(const TextPrinterTemplate *template, u32 renderDelay, TextPri
     Text_ZeroPrinterIconGfx(printer);
 
     if (renderDelay != TEXT_SPEED_NO_TRANSFER && renderDelay != TEXT_SPEED_INSTANT) {
+#ifdef CFRU_EXTRA_ENHANCED
+        charcode_t *ownedText = (charcode_t *)(printer + 1);
+        memcpy(ownedText, printer->template.toPrint.raw, textSize);
+        printer->template.toPrint.raw = ownedText;
+
+        if (renderDelay == TEXT_SPEED_BURST) {
+            TextPrinterSubstruct *substruct = (TextPrinterSubstruct *)printer->substruct;
+            substruct->batchGlyphs = TRUE;
+            printer->textSpeedBottom = TEXT_SPEED_FAST;
+        }
+#endif
         printer->textSpeedBottom--;
         printer->textSpeedTop = 1;
         printer->id = Text_CreatePrinterTask(SysTask_RunTextPrinter, printer, 1);
@@ -225,6 +249,27 @@ u8 Text_AddPrinter(const TextPrinterTemplate *template, u32 renderDelay, TextPri
     return MAX_TEXT_PRINTERS;
 }
 
+#ifdef CFRU_EXTRA_ENHANCED
+static enum RenderResult TextPrinter_RenderFrame(TextPrinter *printer)
+{
+    enum RenderResult result = TextPrinter_Render(printer);
+    TextPrinterSubstruct *substruct = (TextPrinterSubstruct *)printer->substruct;
+    if (!substruct->batchGlyphs) {
+        return result;
+    }
+
+    // Only batch consecutive glyphs. Give a following page break, sound callback,
+    // font command or terminator its own tick after the finished tiles are visible.
+    for (int glyphCount = 1; glyphCount < 4 && result == RENDER_PRINT; glyphCount++) {
+        if (*printer->template.toPrint.raw >= CHAR_CONTROL_CLEAR) {
+            break;
+        }
+        result = TextPrinter_Render(printer);
+    }
+    return result;
+}
+#endif
+
 static void SysTask_RunTextPrinter(SysTask *task, void *data)
 {
     if (sPausePrinter) {
@@ -237,7 +282,11 @@ static void SysTask_RunTextPrinter(SysTask *task, void *data)
         printer->callbackParam = 0;
         Text_GenerateFontHalfRowLookupTable(printer->template.fgColor, printer->template.bgColor, printer->template.shadowColor);
 
+#ifdef CFRU_EXTRA_ENHANCED
+        switch (TextPrinter_RenderFrame(printer)) {
+#else
         switch (TextPrinter_Render(printer)) {
+#endif
         case RENDER_PRINT:
             Window_CopyToVRAM(printer->template.window);
             // fall-through
@@ -270,6 +319,13 @@ static enum RenderResult TextPrinter_Render(TextPrinter *printer)
 
 void Text_GenerateFontHalfRowLookupTable(u8 fgColor, u8 bgColor, u8 shadowColor)
 {
+#ifdef CFRU_EXTRA_ENHANCED
+    // The shared lookup table is fully determined by these three colors.
+    if (sFgColor == fgColor && sBgColor == bgColor && sShadowColor == shadowColor) {
+        return;
+    }
+#endif
+
     u32 colors[4];
 
     colors[0] = 0;

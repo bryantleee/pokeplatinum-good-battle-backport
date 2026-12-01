@@ -8,6 +8,12 @@
 #include "hardware_window.h"
 #include "system.h"
 
+#ifdef CFRU_EXTRA_ENHANCED
+#define MENU_FADE_STEPS 3
+#else
+#define MENU_FADE_STEPS 6
+#endif
+
 enum FadeMode {
     FADE_BOTH_SCREENS = 0,
     FADE_MAIN_THEN_SUB,

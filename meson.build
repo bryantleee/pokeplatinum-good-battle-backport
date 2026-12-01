@@ -85,7 +85,11 @@ if get_option('cfru')
         pokeplatinum_args += '-DCFRU_FOLLOWERS'
         cfru_profile.set('CFRU_FOLLOWERS', 1)
     endif
-elif get_option('cfru_unbound') or get_option('cfru_followers')
+    if get_option('extra-enhanced')
+        pokeplatinum_args += '-DCFRU_EXTRA_ENHANCED'
+        cfru_profile.set('CFRU_EXTRA_ENHANCED', 1)
+    endif
+elif get_option('cfru_unbound') or get_option('cfru_followers') or get_option('extra-enhanced')
     error('The optional expansion features require -Dcfru=true')
 endif
 configure_file(output: 'cfru_profile.h', configuration: cfru_profile)

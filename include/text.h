@@ -28,6 +28,10 @@ typedef u32 TextColor;
 #define TEXT_SPEED_NORMAL      4
 #define TEXT_SPEED_SLOW        8
 #define TEXT_SPEED_NO_TRANSFER 0xFF
+#ifdef CFRU_EXTRA_ENHANCED
+// Asynchronous, multiple glyphs per frame. Fixed script and link delays retain their numeric meaning.
+#define TEXT_SPEED_BURST 0x7E
+#endif
 
 enum TextAlignment {
     TEXT_ALIGN_LEFT,

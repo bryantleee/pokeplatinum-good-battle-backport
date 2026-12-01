@@ -50,6 +50,9 @@ BgConfig *BattleSystem_GetBgConfig(BattleSystem *battleSys);
  */
 Window *BattleSystem_GetWindow(BattleSystem *battleSys, int idx);
 u32 BattleSystem_GetBattleType(BattleSystem *battleSys);
+#ifdef CFRU_EXTRA_ENHANCED
+BOOL BattleSystem_UsesFastPresentation(const BattleSystem *battleSys);
+#endif
 BattleContext *BattleSystem_GetBattleContext(BattleSystem *battleSys);
 BattlerData *BattleSystem_GetBattlerData(BattleSystem *battleSys, int battler);
 int BattleSystem_GetMaxBattlers(BattleSystem *battleSys);

@@ -109,7 +109,11 @@ static int GetGraphicsID(Pokemon *mon)
     return cache.gfx;
 }
 
+#ifdef CFRU_EXTRA_ENHANCED
+static Pokemon *LeadPokemon(SaveData *save, int *graphicsID)
+#else
 static Pokemon *LeadPokemon(SaveData *save)
+#endif
 {
     Party *party = SaveData_GetParty(save);
     for (int i = 0; i < Party_GetCurrentCount(party); i++) {
@@ -118,6 +122,12 @@ static Pokemon *LeadPokemon(SaveData *save)
         BOOL eligible = Pokemon_GetValue(mon, MON_DATA_HP, NULL)
             && Pokemon_GetValue(mon, MON_DATA_SPECIES, NULL)
             && !Pokemon_GetValue(mon, MON_DATA_IS_EGG, NULL);
+#ifdef CFRU_EXTRA_ENHANCED
+        if (eligible && graphicsID) {
+            // The lead's party and box data are already decrypted for the eligibility check.
+            *graphicsID = GetGraphicsID(mon);
+        }
+#endif
         Pokemon_ExitDecryptionContext(mon, decrypt);
         if (eligible) {
             return mon;
@@ -176,8 +186,15 @@ void CfruFollower_Sync(FieldSystem *field)
         return;
     }
     MapObject *object = CfruFollower_Find(field->mapObjMan);
+#ifdef CFRU_EXTRA_ENHANCED
+    int gfx = 0;
+    if (AllowsFollower(field)) {
+        LeadPokemon(field->saveData, &gfx);
+    }
+#else
     Pokemon *lead = AllowsFollower(field) ? LeadPokemon(field->saveData) : NULL;
     int gfx = lead ? GetGraphicsID(lead) : 0;
+#endif
     PlayerAvatar *avatar = field->playerAvatar;
     int x = PlayerAvatar_GetXPos(avatar);
     int z = PlayerAvatar_GetZPos(avatar);
@@ -215,7 +232,11 @@ BOOL ScrCmd_CfruFollowerGreeting(ScriptContext *ctx)
 {
     u16 *species = ScriptContext_GetVarPointer(ctx);
     u16 *mood = ScriptContext_GetVarPointer(ctx);
+#ifdef CFRU_EXTRA_ENHANCED
+    Pokemon *mon = LeadPokemon(ctx->fieldSystem->saveData, NULL);
+#else
     Pokemon *mon = LeadPokemon(ctx->fieldSystem->saveData);
+#endif
     *species = SPECIES_NONE;
     *mood = 0;
     if (mon) {

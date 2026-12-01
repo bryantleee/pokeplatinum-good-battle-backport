@@ -19,6 +19,12 @@
 #include "overlay005/ov5_021F5A10.h"
 #include "overlay008/gym_features.h"
 
+#ifdef CFRU_EXTRA_ENHANCED
+#include "cfru_field_graphics.h"
+#include "party.h"
+#include "unk_02054884.h"
+#endif
+
 #include "heap.h"
 #include "map_object.h"
 #include "map_object_move.h"
@@ -82,7 +88,11 @@ static const DistanceFunc sGetMapObjDistToPlayerFuncs[] = {
 
 int (*const sApproachingTrainerTask[])(ApproachingTrainerData *);
 
+#ifdef CFRU_EXTRA_ENHANCED
+BOOL FieldSystem_CheckForTrainersWantingBattle(FieldSystem *fieldSystem)
+#else
 BOOL FieldSystem_CheckForTrainersWantingBattle(FieldSystem *fieldSystem, BOOL hasTwoAliveMons)
+#endif
 {
     ApproachingTrainerTemplate trainer;
     MapObjectManager *mapObjMan = fieldSystem->mapObjMan;
@@ -100,6 +110,10 @@ BOOL FieldSystem_CheckForTrainersWantingBattle(FieldSystem *fieldSystem, BOOL ha
     if ((x == tx) != (z == tz)) {
         PlayerAvatar_TryFace(playerAvatar, GetDirectionBetweenPoints(x, z, tx, tz));
     }
+#endif
+#ifdef CFRU_EXTRA_ENHANCED
+    // Only a trainer who can actually see the player needs a doubles eligibility check.
+    BOOL hasTwoAliveMons = CfruVisual_TravelTrainer(fieldSystem) || Party_HasTwoAliveMons(SaveData_GetParty(fieldSystem->saveData));
 #endif
     if (!trainer.isDoubleBattle) {
         ApproachingTrainerTemplate trainerTwo;

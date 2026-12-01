@@ -123,7 +123,9 @@ struct BagController {
     Menu *menu;
     ListMenu *itemList;
     StringList *itemListEntries;
+#ifndef CFRU_EXTRA_ENHANCED
     String *itemNames[LARGEST_POCKET_SIZE];
+#endif
     String *stringBuffer;
     String *itemCountX;
     String *itemCountNumberFmt;

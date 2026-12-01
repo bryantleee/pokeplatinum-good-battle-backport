@@ -173,9 +173,12 @@ skrewup: skrewrm skrew
 $(SKREW_EXE):
 	SKREW_SYS=$(SKREW_SYS) SKREW_VER=$(SKREW_VER) SKREW_DIR=$(SKREW_DIR) $(SKREW_GET)
 
-.PHONY: cfru cfru-unbound
+.PHONY: cfru cfru-unbound extra-enhanced
 cfru:
 	$(MAKE) BUILD=build-cfru PROFILE_OPTIONS="-Dcfru=true -Dcfru_followers=true" rom
 
 cfru-unbound:
 	$(MAKE) BUILD=build-cfru-unbound PROFILE_OPTIONS="-Dcfru=true -Dcfru_unbound=true -Dcfru_followers=true" rom
+
+extra-enhanced:
+	$(MAKE) BUILD=build-extra-enhanced PROFILE_OPTIONS="-Dcfru=true -Dcfru_followers=true -Dextra-enhanced=true" rom

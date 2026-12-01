@@ -1856,6 +1856,11 @@ static BOOL BtlCmd_WaitButtonABTime(BattleSystem *battleSys, BattleContext *batt
 {
     BattleScript_Iter(battleCtx, 1);
     int frames = BattleScript_Read(battleCtx);
+#ifdef CFRU_EXTRA_ENHANCED
+    if (frames > 12 && BattleSystem_UsesFastPresentation(battleSys)) {
+        frames = frames < 24 ? 12 : (frames + 1) / 2;
+    }
+#endif
 
     if ((BattleSystem_GetBattleType(battleSys) & BATTLE_TYPE_LINK) == FALSE) {
         if ((gSystem.pressedKeys & (PAD_BUTTON_A | PAD_BUTTON_B | PAD_BUTTON_X | PAD_BUTTON_Y)) || TouchScreen_Tapped()) {
@@ -9573,6 +9578,14 @@ static BOOL BtlCmd_WaitTime(BattleSystem *battleSys, BattleContext *battleCtx)
 {
     BattleScript_Iter(battleCtx, 1);
     int wait = BattleScript_Read(battleCtx);
+#ifdef CFRU_EXTRA_ENHANCED
+    // Encounter and switch scripts overlap this delay with controller animations.
+    // Keep their original deadline while a sprite, cry or party gauge is still busy.
+    if (wait >= 24 && BattleSystem_UsesFastPresentation(battleSys)
+        && battleCtx->waitCounter >= (wait + 2) / 3 && BattleIO_QueueIsEmpty(battleCtx)) {
+        wait = battleCtx->waitCounter;
+    }
+#endif
 
     int inc;
     if ((battleSys->battleType & BATTLE_TYPE_LINK)

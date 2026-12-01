@@ -48,6 +48,9 @@
 #include "sys_task_manager.h"
 #include "system.h"
 #include "unk_020655F4.h"
+#ifdef CFRU_EXTRA_ENHANCED
+#include "unk_02054884.h"
+#endif
 
 typedef struct MonRideTask {
     BOOL playCutIn;
@@ -469,7 +472,10 @@ static int ov5_021DFE68(FieldSystem *fieldSystem, PlayerAvatar *playerAvatar, in
         }
     }
 
-    if (param3 & 1 << 1) {
+#ifndef CFRU_EXTRA_ENHANCED
+    if (param3 & PLAYER_EVENT_USED_WATERFALL)
+#endif
+    {
         if (ov5_021E04A8(fieldSystem, playerAvatar, param2, v0) == 1) {
             return 1;
         }
@@ -855,6 +861,12 @@ static int ov5_021E04A8(FieldSystem *fieldSystem, PlayerAvatar *playerAvatar, in
         }
     }
 
+#ifdef CFRU_EXTRA_ENHANCED
+    // Examining six encrypted party records is only necessary at a waterfall.
+    if (Party_HasMonWithMove(SaveData_GetParty(fieldSystem->saveData), MOVE_WATERFALL) == PARTY_SLOT_NONE) {
+        return 0;
+    }
+#endif
     ov5_021E097C(fieldSystem, param2);
     return 1;
 }
