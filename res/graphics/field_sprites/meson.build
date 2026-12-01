@@ -732,6 +732,14 @@ field_sprites_frame_seqs = frameseqproc_gen.process(files(
     'frame_sequences/unused_2.json',
 ))
 
+field_sprites_packer = [nitroarc_exe]
+field_sprites_dependencies = []
+if get_option('cfru_followers')
+    follower_compiler = files('../../../backport/followers/resources.py')
+    field_sprites_packer = [find_program('python3'), follower_compiler, '--create', nitroarc_exe]
+    field_sprites_dependencies += files('../../../backport/followers/walk_cycles.zip')
+endif
+
 field_sprites_narc = custom_target(field_sprites_target_name,
     output: [
         'field_sprites.narc',
@@ -742,8 +750,8 @@ field_sprites_narc = custom_target(field_sprites_target_name,
         field_sprites_nsbmds,
         field_sprites_frame_seqs,
     ],
-    command: [
-        nitroarc_exe,
+    depend_files: field_sprites_dependencies,
+    command: field_sprites_packer + [
         '--create',
         '--index',
         '--files-from', files('field_sprites.order'),

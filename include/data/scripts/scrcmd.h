@@ -848,7 +848,11 @@ ScriptCommand(SCRCMD_BUFFERFLOORNUMBER,                                    ScrCm
 
 #ifdef CFRU
 ScriptCommand(SCRCMD_CFRUTOOLS, ScrCmd_CfruTools)
+#ifdef CFRU_FOLLOWERS
+ScriptCommand(SCRCMD_CFRUFOLLOWERGREETING, ScrCmd_CfruFollowerGreeting)
+#else
 ScriptCommand(SCRCMD_CFRURESERVEDFOLLOWER, ScrCmd_Noop)
+#endif
 ScriptCommand(SCRCMD_CFRUMUGSHOT, ScrCmd_CfruMugshot)
 ScriptCommand(SCRCMD_CFRUBATTLEMUSIC, ScrCmd_CfruBattleMusic)
 ScriptCommand(SCRCMD_CFRUWILDPRESET, ScrCmd_CfruWildPreset)

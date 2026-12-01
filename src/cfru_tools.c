@@ -87,6 +87,12 @@ static BOOL Cfru_FieldOptions(ScriptContext *ctx)
     u16 id = ScriptContext_GetVar(ctx);
     SaveData *save = ctx->fieldSystem->saveData;
     u8 *settings = SaveData_GetFieldOverworldState(save)->padding_9A;
+#ifdef CFRU_FOLLOWERS
+    if (id == 9) {
+        *ScriptContext_GetVarPointer(ctx) = CfruField_FollowingEnabled(save);
+        return FALSE;
+    }
+#endif
     u16 value = ScriptContext_GetVar(ctx);
     switch (id) {
     case 0: {
@@ -109,6 +115,9 @@ static BOOL Cfru_FieldOptions(ScriptContext *ctx)
     case 5: settings[2] = value <= 5 ? value : 0; break;
     case 6: CfruField_SetOption(save, CFRU_HIDE_HP_BARS, value); break;
     case 7: settings[1] = (settings[1] & 15) | (value << 4); break;
+#ifdef CFRU_FOLLOWERS
+    case 8: CfruField_SetFollowing(save, value); break;
+#endif
     case 10: CfruField_SetOption(save, CFRU_TRAINER_SCALE, value); break;
     case 11: CfruField_SetOption(save, CFRU_WILD_SCALE, value); break;
     }

@@ -1,5 +1,8 @@
 #include "overlay005/ov5_021ECE40.h"
 
+#ifdef CFRU_FOLLOWERS
+#include "cfru_follower.h"
+#endif
 
 #include <nitro.h>
 #include <string.h>
@@ -502,6 +505,15 @@ static void ov5_021ED2AC(UnkStruct_ov5_021ED0A4 *param0)
 
 static const ObjectEventGfxFileEntry *ov5_021ED2D0(int param0, int param1, const ObjectEventGfxFileEntry *param2)
 {
+#ifdef CFRU_FOLLOWERS
+    // Callers immediately copy the member ID. Each variant keeps its own VRAM cache key.
+    if (param2 == gObjectEventGfxTexturesTable && CfruFollower_Texture(param0)) {
+        static ObjectEventGfxFileEntry followerTexture;
+        followerTexture.id = param0;
+        followerTexture.narcIdx = CfruFollower_Texture(param0);
+        return &followerTexture;
+    }
+#endif
     do {
         if (param2->id == param0) {
             return param2;
@@ -1277,6 +1289,9 @@ static void *ov5_021EDCF4(UnkStruct_ov5_021ED0A4 *param0, u32 param1, int param2
 static const ObjectEventGfxModelAnimEntry *ov5_021EDD04(int param0)
 {
     const ObjectEventGfxModelAnimEntry *v0 = gObjectEventGfxModelAnimsTable;
+#ifdef CFRU_FOLLOWERS
+    param0 = CfruFollower_Renderer(param0);
+#endif
 
     do {
         if (v0->graphicsID == param0) {
@@ -1915,6 +1930,10 @@ static Billboard *ov5_021EE454(MapObject *param0, int param1, UnkFuncPtr_ov5_021
         v1 = 0;
         v3 = v2;
         v7 = gObjectEventGfxTexturesTable;
+#ifdef CFRU_FOLLOWERS
+        v7 = ov5_021ED2D0(v3, 0xffff, v7);
+        GF_ASSERT(v7 != NULL);
+#else
         do {
             if (v7->id == v3) {
                 break;
@@ -1925,6 +1944,7 @@ static Billboard *ov5_021EE454(MapObject *param0, int param1, UnkFuncPtr_ov5_021
         } while (v7->id != 0xffff);
 
         GF_ASSERT(v7->id != 0xffff);
+#endif
         v11->unk_10 = ov5_021EDCF4(v8, v7->narcIdx, 0);
     }
 

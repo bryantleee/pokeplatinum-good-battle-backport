@@ -252,6 +252,7 @@ Static main
 	Object src/player_move.c
 	Object src/cfru_field_graphics.c
 	Object src/map_object.c
+	Object src/cfru_follower.c
 	Object src/unk_020EDBAC.c
 	Object src/map_object_move.c
 	Object src/unk_0206450C.c

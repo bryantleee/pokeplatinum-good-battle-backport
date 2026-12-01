@@ -175,7 +175,7 @@ $(SKREW_EXE):
 
 .PHONY: cfru cfru-unbound
 cfru:
-	$(MAKE) BUILD=build-cfru PROFILE_OPTIONS="-Dcfru=true" rom
+	$(MAKE) BUILD=build-cfru PROFILE_OPTIONS="-Dcfru=true -Dcfru_followers=true" rom
 
 cfru-unbound:
-	$(MAKE) BUILD=build-cfru-unbound PROFILE_OPTIONS="-Dcfru=true -Dcfru_unbound=true" rom
+	$(MAKE) BUILD=build-cfru-unbound PROFILE_OPTIONS="-Dcfru=true -Dcfru_unbound=true -Dcfru_followers=true" rom

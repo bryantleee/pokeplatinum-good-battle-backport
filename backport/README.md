@@ -24,6 +24,7 @@ The optional Unbound profile enables Evaporate, Drill Beak, Grass Dash, Slippery
 | Dynamax and Gigantamax | Carry a Dynamax Band and hold **Select** when choosing a move. Use **R + Select** for an eligible Pokémon with the Gigantamax factor. Max Powder changes the factor. |
 | Raids and Totems | Open PokéTools for Regional Dens and their encounter and reward tables, or choose a Totem and fight alongside a second party member. |
 | Battle Facility | PokéTools offers Singles, Doubles, Inverse, Sky, Sands, Circus and Mine battles, rental Pokémon, format streaks and BP rewards. |
+| Following Pokémon | Your first healthy party Pokémon walks behind you, including indoors. Face it and press **A** for a greeting and cry. Open **PokéTools → Field Options → Following Pokémon** to recall or re-enable it. [Follower art, credits and tests](followers/README.md) |
 | DexNav and storage | With the National Dex, choose a target for the Poké Radar. Open the PC from PokéTools or a Pokémon Center to access 25 boxes of 30. |
 | Field Options | Set wild or trainer level scaling, wild double encounters, HP bar visibility, Pokédex base stats, wardrobe and trainer back sprite. Travel Partner recruits one of the five Sinnoh partners. |
 | Battle Shop and held items | Buy transformation gear, Balls, reusable TMs and other expansion items from PokéTools. Eligible party members also unlock Mega Stones in normal Marts. Choose **Item → Move** from the party menu to move or swap held items. |

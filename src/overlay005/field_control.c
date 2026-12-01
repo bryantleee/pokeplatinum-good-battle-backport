@@ -7,6 +7,9 @@
 #include "cfru_field.h"
 #endif
 
+#ifdef CFRU_FOLLOWERS
+#include "cfru_follower.h"
+#endif
 
 #include <nitro.h>
 #include <string.h>
@@ -185,6 +188,9 @@ BOOL FieldInput_Process(const FieldInput *input, FieldSystem *fieldSystem)
 {
 #ifdef CFRU
     CfruVisual_SyncPartner(fieldSystem);
+#endif
+#ifdef CFRU_FOLLOWERS
+    CfruFollower_Sync(fieldSystem);
 #endif
     if (input->dummy5 == FALSE && FieldSystem_RunInitScript(fieldSystem, INIT_SCRIPT_ON_FRAME_TABLE) == TRUE) {
         return TRUE;

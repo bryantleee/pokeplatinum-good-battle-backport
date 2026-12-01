@@ -96,6 +96,9 @@
     ScriptEntry CommonScript_GriseousOrbCouldNotBeRemoved
 #ifdef CFRU
     ScriptEntry CommonScript_CfruPokeTools
+#ifdef CFRU_FOLLOWERS
+    ScriptEntry CommonScript_CfruFollowerGreeting
+#endif
 #endif
     ScriptEntryEnd
 
@@ -1731,4 +1734,7 @@ CommonScript_GriseousOrbCouldNotBeRemoved:
 
 #ifdef CFRU
 #include "../../../backport/field/tools.s"
+#ifdef CFRU_FOLLOWERS
+#include "../../../backport/field/follower.s"
+#endif
 #endif

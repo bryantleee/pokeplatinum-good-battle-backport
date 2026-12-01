@@ -4,6 +4,9 @@
 #include "cfru_field.h"
 #endif
 
+#ifdef CFRU_FOLLOWERS
+#include "cfru_follower.h"
+#endif
 
 #include <nitro.h>
 #include <string.h>
@@ -412,6 +415,11 @@ void PlayerAvatar_SetPlayerState(PlayerAvatar *playerAvatar, int playerState)
     playerAvatar->playerAvatarState = playerState;
 
     PlayerAvatar_PlayerData_SetAvatarState(playerAvatar, playerState);
+#ifdef CFRU_FOLLOWERS
+    if (playerState != PLAYER_AVATAR_WALKING) {
+        CfruFollower_Recall(playerAvatar);
+    }
+#endif
 }
 
 /**

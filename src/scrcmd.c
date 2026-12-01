@@ -1,4 +1,7 @@
 #include "scrcmd.h"
+#ifdef CFRU_FOLLOWERS
+#include "cfru_follower.h"
+#endif
 #ifdef CFRU
 #include "cfru_encounter_scripts.h"
 #include "cfru_tools.h"

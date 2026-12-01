@@ -1,5 +1,8 @@
 #include "overlay005/ov5_021ECC20.h"
 
+#ifdef CFRU_FOLLOWERS
+#include "cfru_follower.h"
+#endif
 
 #include <nitro.h>
 #include <string.h>
@@ -87,6 +90,9 @@ const ObjectEventGfxRenderDetailsEntry *ov5_021ECD04(const MapObject *param0)
 static const ObjectEventGfxRenderDetailsEntry *ov5_021ECD10(int param0)
 {
     const ObjectEventGfxRenderDetailsEntry *v0 = gObjectEventGfxRenderDetailsTable;
+#ifdef CFRU_FOLLOWERS
+    param0 = CfruFollower_Renderer(param0);
+#endif
 
     do {
         if (v0->graphicsID == param0) {

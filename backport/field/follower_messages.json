@@ -1,0 +1,42 @@
+[
+  {
+    "id": "CommonStrings_Text_CfruFollowerUnwell",
+    "en_US": [
+      "{STRVAR_1 1, 0, 0} is feeling unwell."
+    ]
+  },
+  {
+    "id": "CommonStrings_Text_CfruFollowerTired",
+    "en_US": [
+      "{STRVAR_1 1, 0, 0} pauses to\n",
+      "catch its breath."
+    ]
+  },
+  {
+    "id": "CommonStrings_Text_CfruFollowerAffectionate",
+    "en_US": [
+      "{STRVAR_1 1, 0, 0} presses close to you."
+    ]
+  },
+  {
+    "id": "CommonStrings_Text_CfruFollowerCurious",
+    "en_US": [
+      "{STRVAR_1 1, 0, 0} looks around\n",
+      "with curiosity."
+    ]
+  },
+  {
+    "id": "CommonStrings_Text_CfruFollowerKeepingPace",
+    "en_US": [
+      "{STRVAR_1 1, 0, 0} is keeping pace\n",
+      "with your footsteps."
+    ]
+  },
+  {
+    "id": "CommonStrings_Text_CfruFollowerPlaying",
+    "en_US": [
+      "{STRVAR_1 1, 0, 0} looks up at you,\n",
+      "ready to keep going."
+    ]
+  }
+]

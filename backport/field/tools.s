@@ -336,6 +336,9 @@ option 222, 3
 option 251, 4
 option 270, 5
 option 274, 6
+#ifdef CFRU_FOLLOWERS
+AddListMenuEntry CommonStrings_Text_Cfru328, 7
+#endif
     ShowListMenu
 if_equal choice, 0, wardrobe
 if_equal choice, 1, menu_keys
@@ -344,7 +347,27 @@ if_equal choice, 3, wild_pairs
 if_equal choice, 4, blackout_spawn
 if_equal choice, 5, animation_bars
 if_equal choice, 6, trainer_sprite
+#ifdef CFRU_FOLLOWERS
+if_equal choice, 7, follower
+#endif
 jump close
+#ifdef CFRU_FOLLOWERS
+follower:
+.short SCRCMD_CFRUTOOLS, 6, 9, units
+if_equal units, 0, follower_off
+.short SCRCMD_MESSAGEFROMBANK, TEXT_BANK_COMMON_STRINGS, CommonStrings_Text_Cfru329
+jump follower_choice
+follower_off:
+.short SCRCMD_MESSAGEFROMBANK, TEXT_BANK_COMMON_STRINGS, CommonStrings_Text_Cfru330
+follower_choice:
+list choice
+AddListMenuEntry CommonStrings_Text_Cfru331, 1
+AddListMenuEntry CommonStrings_Text_Cfru332, 0
+    ShowListMenu
+if_equal choice, 0xfffe, close
+.short SCRCMD_CFRUTOOLS, 6, 8, choice
+jump close
+#endif
 wardrobe:
 cfru_message 194
 list choice

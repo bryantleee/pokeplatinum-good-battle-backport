@@ -174,6 +174,10 @@ void CfruField_SetOption(SaveData *save, enum CfruFieldOption option, BOOL enabl
     if (enabled) settings[0] |= 1 << option;
     else settings[0] &= ~(1 << option);
 }
+#ifdef CFRU_FOLLOWERS
+BOOL CfruField_FollowingEnabled(SaveData *save) { return !CfruField_Option(save, CFRU_HIDE_FOLLOWER); }
+void CfruField_SetFollowing(SaveData *save, BOOL enabled) { CfruField_SetOption(save, CFRU_HIDE_FOLLOWER, !enabled); }
+#endif
 #include "party.h"
 #include "pokemon.h"
 int CfruField_ScaledLevel(SaveData *save, enum CfruFieldOption option, int original)

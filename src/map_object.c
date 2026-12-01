@@ -4,6 +4,9 @@
 #include "cfru_field_graphics.h"
 #endif
 
+#ifdef CFRU_FOLLOWERS
+#include "cfru_follower.h"
+#endif
 
 #include <nitro.h>
 #include <string.h>
@@ -248,6 +251,14 @@ MapObject *MapObjectMan_AddMapObjectFromHeader(const MapObjectManager *mapObjMan
     }
 
     mapObj = sub_02062120(mapObjMan);
+#ifdef CFRU_FOLLOWERS
+    if (!mapObj && localID != CFRU_FOLLOWER_LOCAL_ID) {
+        mapObj = CfruFollower_Find(mapObjMan);
+        if (mapObj != NULL) {
+            MapObject_Delete(mapObj);
+        }
+    }
+#endif
 
     if (mapObj == NULL) {
         return mapObj;
@@ -432,6 +443,11 @@ void MapObjectMan_SaveAll(FieldSystem *fieldSystem, const MapObjectManager *mapO
     MapObject *mapObj;
 
     while (MapObjectMan_FindObjectWithStatus(mapObjMan, &mapObj, &v0, MAP_OBJ_STATUS_0)) {
+#ifdef CFRU_FOLLOWERS
+        if (CfruFollower_IsObject(mapObj)) {
+            continue;
+        }
+#endif
 #ifdef CFRU
         if (CfruVisual_IsTravelPartner(mapObj)) {
             continue;
@@ -854,6 +870,9 @@ MapObject *MapObjMan_GetLocalMapObjByMovementType(const MapObjectManager *mapObj
 
     do {
         if (MapObject_CheckStatusFlag(mapObj, MAP_OBJ_STATUS_0) == TRUE && MapObject_GetMovementType(mapObj) == movementType) {
+#ifdef CFRU_FOLLOWERS
+            if (!CfruFollower_IsObject(mapObj))
+#endif
             {
                 return mapObj;
             }
@@ -2397,6 +2416,9 @@ static UnkFuncPtr_ov5_021FB0F0_4 sub_02063240(const UnkStruct_ov5_021FB0F0 *para
 static const UnkStruct_ov5_021FB0F0 *sub_02063244(u32 param0)
 {
     const ObjectEventGfxRendererEntry *v0 = gObjectEventGfxRenderersTable;
+#ifdef CFRU_FOLLOWERS
+    param0 = CfruFollower_Renderer(param0);
+#endif
 
     do {
         if (v0->graphicsID == param0) {
@@ -2414,9 +2436,24 @@ MapObject *sub_0206326C(const MapObjectManager *mapObjMan, int x, int z, int par
 {
     int maxObjects = MapObjectMan_GetMaxObjects(mapObjMan);
     MapObject *mapObj = MapObjectMan_GetMapObject(mapObjMan);
+#ifdef CFRU_FOLLOWERS
+    MapObject *lead = NULL;
+#endif
 
     do {
         if (MapObject_CheckStatus(mapObj, MAP_OBJ_STATUS_0)) {
+#ifdef CFRU_FOLLOWERS
+            if (CfruFollower_IsObject(mapObj)) {
+                if ((MapObject_GetX(mapObj) == x && MapObject_GetZ(mapObj) == z)
+                    || (param3 && MapObject_GetXPrev(mapObj) == x && MapObject_GetZPrev(mapObj) == z)) {
+                    // An authored NPC on this tile takes precedence.
+                    lead = mapObj;
+                }
+                mapObj++;
+                maxObjects--;
+                continue;
+            }
+#endif
             if (param3 && MapObject_GetXPrev(mapObj) == x && MapObject_GetZPrev(mapObj) == z) {
                 return mapObj;
             }
@@ -2430,7 +2467,11 @@ MapObject *sub_0206326C(const MapObjectManager *mapObjMan, int x, int z, int par
         maxObjects--;
     } while (maxObjects);
 
+#ifdef CFRU_FOLLOWERS
+    return lead;
+#else
     return NULL;
+#endif
 }
 
 void MapObject_SetPosDirFromVec(MapObject *mapObj, const VecFx32 *pos, int dir)
