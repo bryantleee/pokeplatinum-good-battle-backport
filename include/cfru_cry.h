@@ -8,6 +8,12 @@
 #define CFRU_FIRST_CRY_BANK 1024
 #define CFRU_LAST_CRY_BANK  (CFRU_FIRST_CRY_BANK + SPECIES_ENAMORUS - SPECIES_VICTINI)
 
+enum {
+    CFRU_CRY_ETERNATUS_ADPCM = CFRU_LAST_CRY_BANK + 1,
+    CFRU_CRY_GLASTRIER_ADPCM,
+    CFRU_CRY_ENAMORUS_ADPCM,
+};
+
 #define CFRU_CRY_FIRST_SLOT 495
 #define CFRU_CRY_SLOT_COUNT 4
 
@@ -23,6 +29,20 @@ static inline int CfruCry_GetBank(int species)
         return species;
     }
     return SPECIES_BULBASAUR;
+}
+
+static inline int CfruCry_GetPlaybackBank(int species)
+{
+    int bank = CfruCry_GetBank(species);
+    switch (bank) {
+    case CFRU_FIRST_CRY_BANK + SPECIES_ETERNATUS - SPECIES_VICTINI:
+        return CFRU_CRY_ETERNATUS_ADPCM;
+    case CFRU_FIRST_CRY_BANK + SPECIES_GLASTRIER - SPECIES_VICTINI:
+        return CFRU_CRY_GLASTRIER_ADPCM;
+    case CFRU_FIRST_CRY_BANK + SPECIES_ENAMORUS - SPECIES_VICTINI:
+        return CFRU_CRY_ENAMORUS_ADPCM;
+    }
+    return bank;
 }
 
 #endif

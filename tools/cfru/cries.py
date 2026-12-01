@@ -1,9 +1,11 @@
 """Stream later cries through four spare Platinum SDAT bank numbers."""
 
 import io
+import shutil
 import struct
 import subprocess
 import sys
+import tempfile
 import wave
 from pathlib import Path
 from zipfile import ZipFile
@@ -12,6 +14,8 @@ FIRST_SLOT = 495
 SLOT_COUNT = 4
 FIRST_DEX = 494
 LAST_DEX = 905
+# These three full-rate PCM waves exceed Platinum's 24,200-byte cry-player heap.
+ADPCM_DEX = (890, 896, 905)
 CRIES = Path(__file__).resolve().parents[2] / "res/cfru_data/cries.zip"
 
 
@@ -38,7 +42,7 @@ def make_wave(data):
     )
 
 
-def build(base, output):
+def build(base, output, nitrosfx):
     source = base.read_bytes()
     header = bytearray(source[:64])
     offsets = [struct.unpack_from("<II", header, 16 + i * 8) for i in range(4)]
@@ -79,11 +83,22 @@ def build(base, output):
         expected = {f"{dex}.wav" for dex in range(FIRST_DEX, LAST_DEX + 1)}
         if set(archive.namelist()) != expected:
             raise ValueError("incomplete set of new cry wave files")
-        for dex in range(FIRST_DEX, LAST_DEX + 1):
-            sample = make_wave(archive.read(f"{dex}.wav"))
+        def append_wave(sample):
             files.extend(bytes(-(file_offset + len(files)) % 32))
             index.extend(struct.pack("<II", file_offset + len(files), len(sample)))
             files.extend(sample)
+
+        for dex in range(FIRST_DEX, LAST_DEX + 1):
+            append_wave(make_wave(archive.read(f"{dex}.wav")))
+        # The Pokédex and reversed voices need raw PCM. Keep that data above and
+        # give only the oversized voices a separate hardware ADPCM playback bank.
+        with tempfile.TemporaryDirectory() as temporary:
+            path = Path(temporary) / "cry.wav"
+            swar = path.with_suffix(".swar")
+            for dex in ADPCM_DEX:
+                path.write_bytes(archive.read(f"{dex}.wav"))
+                subprocess.run([nitrosfx, path, swar, "-adpcm"], check=True)
+                append_wave(swar.read_bytes())
     files.extend(bytes(-(file_offset + len(files)) % 32))
     extra += struct.pack("<4I", file_offset + len(files), len(index), 0, 0)
     files.extend(index)
@@ -104,6 +119,11 @@ if __name__ == "__main__":
         subprocess.run(sys.argv[2:], check=True)
         # nitrosfx arguments are its private directory, SDAT output and JSON specification.
         output = Path(sys.argv[4])
-        build(output, output)
+        build(output, output, sys.argv[2])
     else:
-        build(*map(Path, sys.argv[1:]))
+        base, output = map(Path, sys.argv[1:3])
+        if len(sys.argv) > 3:
+            tool = sys.argv[3]
+        else:
+            tool = shutil.which("nitrosfx") or Path(__file__).resolve().parents[2] / "build/tools/nitrosfx/nitrosfx"
+        build(base, output, tool)

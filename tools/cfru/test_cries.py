@@ -6,7 +6,7 @@ import wave
 from pathlib import Path
 from zipfile import ZipFile
 
-from cries import CRIES, FIRST_SLOT, SLOT_COUNT, FIRST_DEX, LAST_DEX, word
+from cries import ADPCM_DEX, CRIES, FIRST_SLOT, SLOT_COUNT, FIRST_DEX, LAST_DEX, word
 
 
 def parts(path):
@@ -55,7 +55,7 @@ def verify(stock, extended):
         assert int.from_bytes(b[bank + 4 : bank + 6], "little") == slot
         assert word(b, entry(b, new_info, 3, slot)) == count + 2 * i + 1
     index = read_file(b, new_fat, count + 2 * SLOT_COUNT)
-    assert len(index) == (LAST_DEX - FIRST_DEX + 1) * 8
+    assert len(index) == (LAST_DEX - FIRST_DEX + 1 + len(ADPCM_DEX)) * 8
     with ZipFile(CRIES) as source:
         for dex in range(FIRST_DEX, LAST_DEX + 1):
             offset = word(index, (dex - FIRST_DEX) * 8)
@@ -67,6 +67,14 @@ def verify(stock, extended):
                 samples = wav.readframes(wav.getnframes())
                 assert int.from_bytes(encoded[66:68], "little") == wav.getframerate()
                 assert encoded[76 : 76 + len(samples)] == samples.translate(bytes(i ^ 128 for i in range(256)))
+        for i, dex in enumerate(ADPCM_DEX, LAST_DEX - FIRST_DEX + 1):
+            offset, size = word(index, i*8), word(index, i*8+4)
+            encoded = b[offset:offset+size]
+            assert offset % 32 == 0 and encoded[:4] == b"SWAR" and encoded[64] == 2
+            with wave.open(io.BytesIO(source.read(f"{dex}.wav"))) as wav:
+                assert int.from_bytes(encoded[66:68], "little") == wav.getframerate()
+                samples = word(encoded, 72) * 8
+                assert wav.getnframes() <= samples < wav.getnframes() + 8
     print(f"{count} retail files and {LAST_DEX - FIRST_DEX + 1} added cries verified")
 
 

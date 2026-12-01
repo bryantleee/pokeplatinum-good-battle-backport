@@ -1111,7 +1111,7 @@ int CfruCry_ResolveBank(int bank)
 {
     static u16 loaded[CFRU_CRY_SLOT_COUNT];
     static u8 nextSlot;
-    if (bank < CFRU_FIRST_CRY_BANK || bank > CFRU_LAST_CRY_BANK) {
+    if (bank < CFRU_FIRST_CRY_BANK || bank > CFRU_CRY_ENAMORUS_ADPCM) {
         return bank;
     }
 

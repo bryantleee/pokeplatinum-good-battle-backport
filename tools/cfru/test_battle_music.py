@@ -112,9 +112,34 @@ class BattleMusic(unittest.TestCase):
             self.assertEqual(self.run_native("SoundSystem_LoadSoundGroup", group), 1, group)
             self.assertEqual(self.run_native("SoundSystem_LoadSequence", seq), 1, seq)
 
-    def test_streamed_cry_lifetime_and_retry(self):
+    def prepare_cry_player(self):
         if "CfruCry_ResolveBank" not in self.g.symbols:
             self.skipTest("later Pokémon are only in the enhanced archive")
+        self.run_native("Sound_Set2PokemonCriesAllowed", 1)
+        banks = []
+        self.g.hook("SND_PrepareSeq", lambda player, base, offset, bank: banks.append(bank))
+        for name in ("SND_SetPlayerChannelPriority", "SND_SetTrackAllocatableChannel", "SND_SetTrackPitch", "SND_StopSeq"):
+            self.g.hook(name, lambda *_: 0)
+        return banks
+
+    def test_all_412_cries_reach_arm7(self):
+        banks = self.prepare_cry_player()
+        handle = self.run_native("SoundSystem_GetSoundHandle", 1)
+        for species in range(502, 914):
+            self.assertEqual(self.run_native("Sound_PlayPokemonCry", species, 0), 1, species)
+            wave = self.word(banks[-1] + 24)
+            # Three voices use hardware ADPCM to fit the native player's 24,200
+            # bytes, all other normal voices retain their donor PCM8.
+            encoding = 2 if species in (898, 904, 913) else 0
+            self.assertEqual(self.cpu.mem_read(wave + 64, 1), bytes([encoding]), species)
+            self.run_native("NNS_SndPlayerStopSeq", handle, 0, arm=True)
+        self.assertEqual(len(banks), 412)
+        self.assertEqual(self.run_native("Sound_PlayPokemonCry", 913, 0), 1)
+        self.assertEqual(self.run_native("Sound_Impl_PlayPokemonCryEcho", 898, 0, 0), 1)
+        self.assertEqual(self.run_native("Sound_GetNumberOfPlayingSequencesForPlayer", 0), 2)
+
+    def test_streamed_cry_lifetime_and_retry(self):
+        banks = self.prepare_cry_player()
         fat = struct.unpack_from("<I", self.sdat, 32)[0]
         files = struct.unpack_from("<I", self.sdat, fat + 8)[0]
         directory = struct.unpack_from("<I", self.sdat, fat + 12 + 16 * (files - 1))[0]
@@ -123,11 +148,6 @@ class BattleMusic(unittest.TestCase):
             offset, size = struct.unpack_from("<II", self.sdat, directory + 8 * index)
             return self.sdat[offset + 76:offset + size]
 
-        self.run_native("Sound_Set2PokemonCriesAllowed", 1)
-        banks = []
-        self.g.hook("SND_PrepareSeq", lambda player, base, offset, bank: banks.append(bank))
-        for name in ("SND_SetPlayerChannelPriority", "SND_SetTrackAllocatableChannel", "SND_SetTrackPitch", "SND_StopSeq"):
-            self.g.hook(name, lambda *_: 0)
         self.assertEqual(self.run_native("Sound_PlayPokemonCry", 502, 0), 1)
         self.assertEqual(self.run_native("Sound_Impl_PlayPokemonCryEcho", 503, 0, 0), 1)
         self.assertEqual(self.run_native("Sound_GetNumberOfPlayingSequencesForPlayer", 0), 2)
