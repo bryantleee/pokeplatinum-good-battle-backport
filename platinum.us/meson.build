@@ -1,5 +1,12 @@
 # Collect inputs for main.lcf
 main_lsf = files('main.lsf')
+if get_option('cfru')
+    main_lsf = [custom_target('Field shop overlay layout',
+        input: main_lsf,
+        output: 'field_shop.lsf',
+        command: [find_program('python3'), files('../tools/cfru/field_shop_layout.py'), '@INPUT@', '@OUTPUT@'],
+    )]
+endif
 main_lcf_template = subproject('NitroSDK').get_variable('main_lcf_template')
 
 # Generate main.lcf

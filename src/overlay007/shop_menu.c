@@ -631,18 +631,27 @@ static u32 Shop_GetItemId(ShopMenu *shopMenu, u16 itemId)
     return itemId;
 }
 
+// The expanded item and move name banks exceed the free field heap when preloaded together.
+#ifdef CFRU
+#define SHOP_NAMES_LOAD_MODE MSG_LOADER_LOAD_ON_DEMAND
+#else
+#define SHOP_NAMES_LOAD_MODE MSG_LOADER_PRELOAD_ENTIRE_BANK
+#endif
+
 static void Shop_InitItemsList(ShopMenu *shopMenu)
 {
     MessageLoader *itemNames;
+#ifndef CFRU
     String *string;
+#endif
     ListMenuTemplate listTemplate;
     u32 i, itemId;
     MessageLoader *moveNames;
     BOOL isTMShop = FALSE;
 
     if ((shopMenu->martType == MART_TYPE_NORMAL) || (shopMenu->martType == MART_TYPE_FRONTIER)) {
-        itemNames = MessageLoader_Init(MSG_LOADER_PRELOAD_ENTIRE_BANK, NARC_INDEX_MSGDATA__PL_MSG, TEXT_BANK_ITEM_NAMES, HEAP_ID_FIELD2);
-        moveNames = MessageLoader_Init(MSG_LOADER_PRELOAD_ENTIRE_BANK, NARC_INDEX_MSGDATA__PL_MSG, TEXT_BANK_MOVE_NAMES, HEAP_ID_FIELD2);
+        itemNames = MessageLoader_Init(SHOP_NAMES_LOAD_MODE, NARC_INDEX_MSGDATA__PL_MSG, TEXT_BANK_ITEM_NAMES, HEAP_ID_FIELD2);
+        moveNames = MessageLoader_Init(SHOP_NAMES_LOAD_MODE, NARC_INDEX_MSGDATA__PL_MSG, TEXT_BANK_MOVE_NAMES, HEAP_ID_FIELD2);
     } else if (shopMenu->martType == MART_TYPE_DECOR) {
         itemNames = MessageLoader_Init(MSG_LOADER_PRELOAD_ENTIRE_BANK, NARC_INDEX_MSGDATA__PL_MSG, TEXT_BANK_UNDERGROUND_GOODS, HEAP_ID_FIELD2);
     } else {
@@ -654,6 +663,16 @@ static void Shop_InitItemsList(ShopMenu *shopMenu)
     for (i = 0; i < shopMenu->itemsCount; i++) {
         itemId = Shop_GetItemId(shopMenu, shopMenu->itemsPtr[i]);
 
+#ifdef CFRU
+        // Build each owned label in its final slot. StringList_Free releases it.
+        if ((itemId <= ITEM_HM01) && (itemId >= ITEM_TM01)) {
+            shopMenu->itemsList[i].entry = MessageLoader_GetNewString(moveNames, Item_MoveForTMHM(itemId));
+            isTMShop = TRUE;
+        } else {
+            shopMenu->itemsList[i].entry = MessageLoader_GetNewString(itemNames, itemId);
+        }
+        shopMenu->itemsList[i].index = shopMenu->itemsPtr[i];
+#else
         if ((itemId <= ITEM_HM01) && (itemId >= ITEM_TM01)) {
             string = MessageLoader_GetNewString(moveNames, Item_MoveForTMHM(itemId));
             StringList_AddFromString(shopMenu->itemsList, string, shopMenu->itemsPtr[i]);
@@ -665,6 +684,7 @@ static void Shop_InitItemsList(ShopMenu *shopMenu)
             StringList_AddFromString(shopMenu->itemsList, string, shopMenu->itemsPtr[i]);
             String_Free(string);
         }
+#endif
     }
 
     if (isTMShop) {
@@ -783,7 +803,12 @@ static void Shop_MenuPrintCallback(ListMenu *menu, u32 index, u8 yOffset)
             fmtString = MessageLoader_GetNewString(shopMenu->msgLoader, pl_msg_00000543_00009);
         }
 
+#ifdef CFRU
+        // Expansion stock includes six-digit prices. The label is right-aligned below.
+        StringTemplate_SetNumber(shopMenu->strTemplate, 0, price, 6, PADDING_MODE_NONE, CHARSET_MODE_EN);
+#else
         StringTemplate_SetNumber(shopMenu->strTemplate, 0, price, 4, PADDING_MODE_SPACES, CHARSET_MODE_EN);
+#endif
         StringTemplate_Format(shopMenu->strTemplate, string, fmtString);
 
         strWidth = Font_CalcStringWidth(FONT_SYSTEM, string, 0);
@@ -921,11 +946,17 @@ static u8 Shop_SelectBuyMenu(ShopMenu *shopMenu)
             return Shop_ShowPurchaseMessage(shopMenu);
         }
 
+#ifdef CFRU
+        // Free gear can be claimed once per transaction.
+        u32 affordable = shopMenu->itemPrice == 0 ? 1 : currMoney / shopMenu->itemPrice;
+        shopMenu->itemAmountMax = affordable > 99 ? 99 : affordable;
+#else
         shopMenu->itemAmountMax = currMoney / shopMenu->itemPrice;
 
         if (shopMenu->itemAmountMax > 99) {
             shopMenu->itemAmountMax = 99;
         }
+#endif
 
         Shop_SetItemNameToIndex(shopMenu, shopMenu->itemId, 0);
 

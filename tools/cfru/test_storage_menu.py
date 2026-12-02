@@ -3,47 +3,20 @@
 import struct
 import unittest
 
-from unicorn import Uc, UC_ARCH_ARM, UC_MODE_ARM, UC_HOOK_CODE
-
-from test_starter_abilities import GLYPH, native
+from native_menu import NativeMenu
 
 APP, SESSION, SAVE, OPTIONS = 0x02375000, 0x02375100, 0x02375200, 0x02375300
-PARTY, TEMPLATES, VALUE = 0x02376000, 0x02377000, 0x02377100
+PARTY, VALUE = 0x02376000, 0x02377100
 BOX = 0x02360000
 APPLICATION_HEAP, BOX_HEAP = 3, 9
 BOX_CAPACITY = 30
 
 
-class StorageMenu(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls):
-        class Cartridge(native.Creator):
-            pass
-
-        Cartridge.setUpClass()
-        cls.cartridge = Cartridge
-        cls.overlay = Cartridge.rom.loadArm9Overlays([19])[19]
+class StorageMenu(NativeMenu):
+    overlay_ids = (19,)
 
     def setUp(self):
-        self.g = self.cartridge()
-        self.g.cpu = Uc(UC_ARCH_ARM, UC_MODE_ARM)
-        self.cpu = self.g.cpu
-        self.cpu.mem_map(0x01FF0000, 0x410000)
-        for section in self.g.rom.loadArm9().sections:
-            if 0x01FF0000 <= section.ramAddress < 0x02400000 and section.data:
-                self.cpu.mem_write(section.ramAddress, bytes(section.data))
-        self.cpu.mem_write(self.overlay.ramAddress, bytes(self.overlay.data))
-        self.arena = 0x02280000
-        self.g.hook("OS_AllocFromArenaLo", self.allocate_arena)
-
-        # Simulate card I/O below the NARC and message layers so the real heap
-        # sees the ROM bank sizes, and previews decode the cartridge's text.
-        self.files = {}
-        self.g.hook("FS_InitFile", lambda *_: 0)
-        self.g.hook("FS_OpenFile", self.open_file)
-        self.g.hook("FS_SeekFile", self.seek_file)
-        self.g.hook("FS_ReadFile", self.read_file)
-        self.g.hook("FS_CloseFile", self.close_file)
+        super().setUp()
         for name, address in (
             ("SaveData_GetParty", PARTY),
             ("SaveData_GetPCBoxes", BOX),
@@ -60,68 +33,11 @@ class StorageMenu(unittest.TestCase):
         self.cpu.mem_write(APP + 24, struct.pack("<I", SESSION))
         self.cpu.mem_write(SESSION, struct.pack("<2I", SAVE, 2))  # PC_MODE_MOVE_MONS
         self.cpu.mem_write(PARTY, struct.pack("<2I", 6, 0))
-        for i, size in enumerate((0x10000, 0x1800, 0x1800, 0x60000)):
-            self.cpu.mem_write(TEMPLATES + i * 8, struct.pack("<2I", size, 0))
-        self.call("Heap_InitSystem", TEMPLATES, 4, 140, 0)
         self.call("PCBoxes_Init", BOX)
-
-    def observe(self, symbol, events):
-        addr = self.g.symbols[symbol] & ~1
-        self.cpu.hook_add(
-            UC_HOOK_CODE,
-            lambda cpu, *_: events.append(cpu.reg_read(native.REGS[0])),
-            begin=addr,
-            end=addr,
-        )
-
-    def allocate_arena(self, arena_id, size, alignment, _):
-        self.assertEqual(arena_id, 0)
-        pointer = (self.arena + alignment - 1) & -alignment
-        self.arena = pointer + size
-        self.assertLess(self.arena, BOX)
-        return pointer
-
-    def open_file(self, handle, name, *_):
-        path = bytes(self.cpu.mem_read(name, 192)).split(b"\0")[0].decode()
-        self.files[handle] = [self.g.rom.getFileByName(path), 0]
-        return 1
-
-    def seek_file(self, handle, offset, origin, _):
-        data, old = self.files[handle]
-        offset = struct.unpack("<i", struct.pack("<I", offset))[0]
-        position = (0, old, len(data))[origin] + offset
-        self.assertTrue(0 <= position <= len(data))
-        self.files[handle][1] = position
-        return 1
-
-    def read_file(self, handle, target, count, _):
-        data, pos = self.files[handle]
-        chunk = data[pos : pos + count]
-        self.assertEqual(len(chunk), count)
-        self.cpu.mem_write(target, bytes(chunk))
-        self.files[handle][1] += len(chunk)
-        return len(chunk)
-
-    def close_file(self, handle, *_):
-        del self.files[handle]
-        return 1
-
-    def call(self, name, *args):
-        return self.g.call(name, *args)
-
-    def read(self, ptr, size=4):
-        return int.from_bytes(self.cpu.mem_read(ptr, size), "little")
 
     def set_mon(self, mon, field, value):
         self.cpu.mem_write(VALUE, struct.pack("<I", value))
         self.call("BoxPokemon_SetValue", mon, self.g.fields["MON_DATA_" + field], VALUE)
-
-    def label(self, string):
-        capacity, length = struct.unpack("<2H", self.cpu.mem_read(string, 4))
-        self.assertLess(length, capacity)
-        words = struct.unpack(f"<{length + 1}H", self.cpu.mem_read(string + 8, 2 * (length + 1)))
-        self.assertEqual(words[-1], 0xFFFF)
-        return "".join(GLYPH[word] for word in words[:-1])
 
     def test_close_each_empty_storage_mode(self):
         free_before = self.call("HeapExp_FndGetTotalFreeSize", APPLICATION_HEAP)

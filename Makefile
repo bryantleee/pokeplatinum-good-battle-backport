@@ -197,10 +197,11 @@ check-poketools: cfru cfru-unbound extra-enhanced
 	$(CC) -std=c99 -O2 -Wall -Wextra -Werror backport/creator/test_editor.c -o build-extra-enhanced/creator-input-test
 	build-extra-enhanced/creator-input-test
 	@set -e; for profile in build-cfru build-cfru-unbound build-extra-enhanced; do \
-		echo "Checking Pokémon Creator and Storage in $$profile"; \
+		echo "Checking Pokémon Creator, Storage and Battle Shop in $$profile"; \
 		$(PYTHON) backport/creator/test_backend.py $$profile; \
 		$(PYTHON) tools/cfru/test_creator_portraits.py $$profile; \
 		$(PYTHON) tools/cfru/test_storage_menu.py $$profile; \
+		$(PYTHON) tools/cfru/test_battle_shop.py $$profile; \
 	done
 
 .PHONY: check-animations
