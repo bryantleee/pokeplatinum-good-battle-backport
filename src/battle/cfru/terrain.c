@@ -463,13 +463,6 @@ void Cfru_AlternateDamageStats(const CfruPowerContext *ctx, int move, u32 *frame
     }
 }
 
-u16 Cfru_MoveAnimationMember(u16 move) {
-    if ((move >= CFRU_FIRST_MOVE && move <= CFRU_LAST_MOVE) ||
-        (move >= CFRU_FIRST_Z_MOVE && move <= CFRU_LAST_GIMMICK_MOVE) || (move > 0 && move <= MOVE_SHADOW_FORCE))
-        return move;
-    return MOVE_POUND;
-}
-
 enum {METRONOME = 1, INSTRUCT = 2, CALLS_MOVE = 4, ASSIST = 8, COPYCAT = 16,
       ME_FIRST = 32, SLEEP_TALK = 64, MIMIC = 128};
 static const u8 sMoveCallRules[CFRU_LAST_MOVE + 1] = {

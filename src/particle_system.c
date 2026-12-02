@@ -87,6 +87,13 @@ void ParticleSystem_ZeroAll(void)
 }
 
 ParticleSystem *ParticleSystem_New(SPLTexVRAMAllocFunc texAllocFunc, SPLPalVRAMAllocFunc palAllocFunc, void *heap, int heapSize, BOOL hasCamera, enum HeapID heapID)
+#ifdef CFRU
+{
+    return Cfru_ParticleSystemNew(texAllocFunc, palAllocFunc, heap, heapSize, hasCamera, heapID, MAX_EMITTERS, MAX_PARTICLES, 0);
+}
+
+ParticleSystem *Cfru_ParticleSystemNew(SPLTexVRAMAllocFunc texAllocFunc, SPLPalVRAMAllocFunc palAllocFunc, void *heap, int heapSize, BOOL hasCamera, enum HeapID heapID, int emitters, int particles, int extraKeys)
+#endif
 {
     ParticleSystem *particleSystem;
     int id;
@@ -142,12 +149,24 @@ ParticleSystem *ParticleSystem_New(SPLTexVRAMAllocFunc texAllocFunc, SPLPalVRAMA
 
     particleSystem->manager = SPLManager_New(
         sParticleSystemAllocFuncs[id],
+#ifdef CFRU
+        emitters,
+        particles,
+#else
         MAX_EMITTERS,
         MAX_PARTICLES,
+#endif
         FIXED_POLYGON_ID,
         MIN_POLYGON_ID,
         MAX_POLYGON_ID);
 
+#ifdef CFRU
+    if (extraKeys > 0) {
+        particleSystem->extendedKeyCount = extraKeys;
+        particleSystem->extendedTextures = ParticleSystem_AllocMemory(particleSystem, sizeof(NNSGfdTexKey) * extraKeys);
+        particleSystem->extendedPalettes = ParticleSystem_AllocMemory(particleSystem, sizeof(NNSGfdPlttKey) * extraKeys);
+    }
+#endif
     ParticleSystem_SetCameraUp(particleSystem, &sParticleSystemDefaultCameraUp);
 
     return particleSystem;
@@ -179,6 +198,16 @@ void ParticleSystem_Free(ParticleSystem *particleSystem)
         }
     }
 
+#ifdef CFRU
+    for (int i = 0; i < particleSystem->extendedKeyCount; i++) {
+        if (particleSystem->extendedTextures[i] != NNS_GFD_ALLOC_ERROR_TEXKEY) {
+            NNS_GfdFreeLnkTexVram(particleSystem->extendedTextures[i]);
+        }
+        if (particleSystem->extendedPalettes[i] != NNS_GFD_ALLOC_ERROR_PLTTKEY) {
+            NNS_GfdFreeLnkPlttVram(particleSystem->extendedPalettes[i]);
+        }
+    }
+#endif
     particleSystem->vramAutoRelease = VRAM_AUTO_RELEASE_NONE;
     particleSystem->lastAddedEmitter = NULL;
 
@@ -388,6 +417,14 @@ void ParticleSystem_RegisterTextureKey(NNSGfdTexKey key)
         }
     }
 
+#ifdef CFRU
+    for (int i = 0; i < particleSystem->extendedKeyCount; i++) {
+        if (particleSystem->extendedTextures[i] == NNS_GFD_ALLOC_ERROR_TEXKEY) {
+            particleSystem->extendedTextures[i] = key;
+            return;
+        }
+    }
+#endif
     GF_ASSERT(FALSE);
 }
 
@@ -405,6 +442,14 @@ void ParticleSystem_RegisterPaletteKey(NNSGfdPlttKey key)
         }
     }
 
+#ifdef CFRU
+    for (int i = 0; i < particleSystem->extendedKeyCount; i++) {
+        if (particleSystem->extendedPalettes[i] == NNS_GFD_ALLOC_ERROR_PLTTKEY) {
+            particleSystem->extendedPalettes[i] = key;
+            return;
+        }
+    }
+#endif
     GF_ASSERT(FALSE);
 }
 

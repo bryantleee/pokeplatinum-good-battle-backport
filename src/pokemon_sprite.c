@@ -1448,6 +1448,28 @@ static void BufferPokemonSpriteCharData(PokemonSpriteManager *monSpriteMan)
     monSpriteMan->needLoadChar = needLoadChar;
 }
 
+#ifdef CFRU
+void Cfru_SetSpritePaletteFilter(PokemonSprite *sprite, unsigned filter)
+{
+    if (sprite->cfruPaletteFilter != filter) {
+        sprite->cfruPaletteFilter = filter;
+        sprite->cfruPaletteDirty = TRUE;
+    }
+}
+
+static void CfruFilterColors(u16 *colors, int mode)
+{
+    for (int j = 1; j < PALETTE_SIZE; j++) {
+        int rgb = colors[j];
+        if (mode & 1) {
+            int gray = ((rgb & 31) + ((rgb >> 5) & 31) + ((rgb >> 10) & 31)) / 3;
+            rgb = gray | (gray << 5) | (gray << 10);
+        }
+        colors[j] = mode & 2 ? (rgb ^ 0x7fff) : rgb;
+    }
+}
+#endif
+
 static void BufferPokemonSpritePlttData(PokemonSpriteManager *monSpriteMan)
 {
     NNSG2dPaletteData *plttData;
@@ -1459,6 +1481,9 @@ static void BufferPokemonSpritePlttData(PokemonSpriteManager *monSpriteMan)
     for (i = 0; i < MAX_MON_SPRITES; i++) {
         if (monSpriteMan->sprites[i].active && monSpriteMan->sprites[i].needReloadPltt) {
             monSpriteMan->sprites[i].needReloadPltt = FALSE;
+#ifdef CFRU
+            monSpriteMan->sprites[i].cfruPaletteDirty = monSpriteMan->sprites[i].cfruPaletteFilter != 0;
+#endif
 
             needReloadPltt = TRUE;
             nclrFile = NARC_AllocAndReadWholeMemberByIndexPair(monSpriteMan->sprites[i].template.narcID, monSpriteMan->sprites[i].template.palette, monSpriteMan->heapID);
@@ -1498,6 +1523,16 @@ static void BufferPokemonSpritePlttData(PokemonSpriteManager *monSpriteMan)
             }
         }
 
+#ifdef CFRU
+        PokemonSprite *sprite = &monSpriteMan->sprites[i];
+        if (sprite->active && sprite->cfruPaletteDirty) {
+            u16 *colors = &monSpriteMan->plttRawData[PALETTE_SIZE * i];
+            memcpy(colors, &monSpriteMan->plttRawDataUnfaded[PALETTE_SIZE * i], PALETTE_SIZE * sizeof(*colors));
+            CfruFilterColors(colors, sprite->cfruPaletteFilter);
+            sprite->cfruPaletteDirty = FALSE;
+            needReloadPltt = TRUE;
+        }
+#endif
         if (monSpriteMan->sprites[i].active && monSpriteMan->sprites[i].transforms.fadeActive) {
             if (monSpriteMan->sprites[i].transforms.fadeDelayCounter == 0) {
                 needReloadPltt = TRUE;
@@ -1510,6 +1545,11 @@ static void BufferPokemonSpritePlttData(PokemonSpriteManager *monSpriteMan)
                     monSpriteMan->sprites[i].transforms.fadeInitAlpha,
                     monSpriteMan->sprites[i].transforms.fadeTargetColor);
 
+#ifdef CFRU
+                if (sprite->cfruPaletteFilter) {
+                    CfruFilterColors(&monSpriteMan->plttRawData[PALETTE_SIZE * i], sprite->cfruPaletteFilter);
+                }
+#endif
                 if (monSpriteMan->sprites[i].shadow.plttSlot) {
                     BlendPalette(
                         &monSpriteMan->plttRawDataUnfaded[PALETTE_SIZE * (MON_SHADOW_BASE_PLTT_SLOT + monSpriteMan->sprites[i].shadow.plttSlot)],

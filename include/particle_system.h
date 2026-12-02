@@ -52,9 +52,19 @@ typedef struct ParticleSystem {
     u8 unused2;
     u8 id;
     u8 cameraProjection;
+#ifdef CFRU
+    u16 extendedKeyCount;
+    NNSGfdTexKey *extendedTextures;
+    NNSGfdPlttKey *extendedPalettes;
+#endif
 } ParticleSystem;
 
 void ParticleSystem_ZeroAll(void);
+#ifdef CFRU
+#define CFRU_PARTICLE_BANK_MAGIC 0x55524643 // CFRU in little-endian
+#define CFRU_MAX_PARTICLE_TEXTURES 64
+ParticleSystem *Cfru_ParticleSystemNew(SPLTexVRAMAllocFunc texAllocFunc, SPLPalVRAMAllocFunc palAllocFunc, void *heap, int heapSize, BOOL hasCamera, enum HeapID heapID, int emitters, int particles, int extraKeys);
+#endif
 
 // When using a custom texture/palette allocator function, be sure to use
 // ParticleSystem_RegisterTextureKey or ParticleSystem_RegisterPaletteKey to register

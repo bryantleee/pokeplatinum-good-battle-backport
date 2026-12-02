@@ -91,6 +91,17 @@ ScriptCommand(BTLANIMCMD_STARTPOKEMONSPRITEDRAWTASK,        BattleAnimScriptCmd_
 ScriptCommand(BTLANIMCMD_STOPPOKEMONSPRITEDRAWTASK,         BattleAnimScriptCmd_StopPokemonSpriteDrawTask)
 ScriptCommand(BTLANIMCMD_WAITFORLRX,                        BattleAnimScriptCmd_WaitForLRX)
 
+#ifdef CFRU
+ScriptCommand(BTLANIMCMD_CFRU_PARTICLE,                     BattleAnimScriptCmd_CfruParticle)
+ScriptCommand(BTLANIMCMD_CFRU_BRANCH,                       BattleAnimScriptCmd_CfruBranch)
+ScriptCommand(BTLANIMCMD_CFRU_VISIBLE,                      BattleAnimScriptCmd_CfruVisible)
+ScriptCommand(BTLANIMCMD_CFRU_BURST,                        BattleAnimScriptCmd_CfruBurst)
+ScriptCommand(BTLANIMCMD_CFRU_SOUND,                        BattleAnimScriptCmd_CfruSound)
+ScriptCommand(BTLANIMCMD_CFRU_RESTORE,                      BattleAnimScriptCmd_CfruRestore)
+ScriptCommand(BTLANIMCMD_CFRU_MOTION,                       BattleAnimScriptCmd_CfruMotion)
+ScriptCommand(BTLANIMCMD_CFRU_VISUAL,                       BattleAnimScriptCmd_CfruVisual)
+#endif
+
 // clang-format on
 
 #endif // POKEPLATINUM_DATA_SCRIPTS_BTLANIMCMD_H

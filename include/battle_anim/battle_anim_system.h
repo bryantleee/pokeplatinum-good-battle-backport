@@ -221,6 +221,20 @@ typedef struct BattleAnimSystem {
     int baseBgPalettes;
     u8 bgLayerPriorities[4];
     NARC *arcs[BATTLE_ANIM_SYSTEM_ARC_COUNT];
+#ifdef CFRU
+    s16 cfruAnimOriginal[4][7];
+    u8 cfruAnimChannels[4];
+    u16 cfruAnimBgPalettes;
+    void *cfruAnimScroll;
+    void *cfruAnimTints;
+    u8 cfruAnimAlpha[4];
+    u8 cfruAnimExtras;
+    u8 cfruObjAlpha, cfruObjAlphaActive;
+    void *cfruPaletteCycle;
+    u16 cfruSpotlightRegs[8];
+    BOOL cfruSpotlightActive;
+    u8 cfruVisibilityMask, cfruHiddenActors;
+#endif
 } BattleAnimSystem;
 
 typedef void (*BattleAnimScriptCmd)(BattleAnimSystem *);

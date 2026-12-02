@@ -90,7 +90,13 @@ struct PokemonSprite {
     u32 polygonID : 6;
     u32 needReloadChar : 1;
     u32 needReloadPltt : 1;
+#ifdef CFRU
+    u32 cfruPaletteFilter : 2;
+    u32 cfruPaletteDirty : 1;
+    u32 padding_00_12 : 20;
+#else
     u32 padding_00_9 : 23;
+#endif
     PokemonSpriteTemplate template;
     PokemonSpriteTemplate templateBackup;
     PokemonSpriteTransforms transforms;
@@ -153,6 +159,9 @@ void PokemonSprite_SetAttribute(PokemonSprite *monSprite, enum PokemonSpriteAttr
 int PokemonSprite_GetAttribute(PokemonSprite *monSprite, enum PokemonSpriteAttribute attribute);
 void PokemonSprite_AddAttribute(PokemonSprite *monSprite, enum PokemonSpriteAttribute attribute, int delta);
 void PokemonSprite_SetPartialDraw(PokemonSprite *monSprite, int xOffset, int yOffset, int width, int height);
+#ifdef CFRU
+void Cfru_SetSpritePaletteFilter(PokemonSprite *sprite, unsigned filter);
+#endif
 void PokemonSprite_StartFade(PokemonSprite *monSprite, int initAlpha, int targetAlpha, int delay, int color);
 void PokemonSpriteManager_StartFadeAll(PokemonSpriteManager *monSpriteMan, int initAlpha, int targetAlpha, int delay, int color);
 void PokemonSprite_ClearFade(PokemonSprite *monSprite);

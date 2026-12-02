@@ -32,6 +32,9 @@
 #include "graphics.h"
 #include "heap.h"
 #include "inlines.h"
+#ifdef CFRU
+#include "constants/cfru_data.h"
+#endif
 #include "narc.h"
 #include "palette.h"
 #include "particle_system.h"
@@ -205,6 +208,16 @@ static void BattleAnimScriptCmd_JumpIfFriendlyFire(BattleAnimSystem *system);
 static void BattleAnimScriptCmd_PlayPokemonCry(BattleAnimSystem *system);
 static void BattleAnimScriptCmd_WaitForPokemonCries(BattleAnimSystem *system);
 static void BattleAnimScriptCmd_CallFunc(BattleAnimSystem *system);
+#ifdef CFRU
+static void BattleAnimScriptCmd_CfruParticle(BattleAnimSystem *system);
+static void BattleAnimScriptCmd_CfruBranch(BattleAnimSystem *system);
+static void BattleAnimScriptCmd_CfruBurst(BattleAnimSystem *system);
+static void BattleAnimScriptCmd_CfruRestore(BattleAnimSystem *system);
+static void BattleAnimScriptCmd_CfruMotion(BattleAnimSystem *system);
+static void BattleAnimScriptCmd_CfruVisual(BattleAnimSystem *system);
+static void BattleAnimScriptCmd_CfruSound(BattleAnimSystem *system);
+static void BattleAnimScriptCmd_CfruVisible(BattleAnimSystem *system);
+#endif
 static void BattleAnimScriptCmd_CreateEmitter(BattleAnimSystem *system);
 static void BattleAnimScriptCmd_CreateEmitterEx(BattleAnimSystem *system);
 static void BattleAnimScriptCmd_CreateEmitterForMove(BattleAnimSystem *system);
@@ -489,7 +502,14 @@ BOOL BattleAnimSystem_StartMove(BattleAnimSystem *system, MoveAnimation *moveAni
     }
 
     if (moveID == MOVE_NONE || moveID > NUM_VALID_MOVES) {
-        moveID = MOVE_POUND;
+#ifdef CFRU
+        BOOL expandedMove = (moveID >= CFRU_FIRST_MOVE && moveID <= CFRU_LAST_MOVE)
+            || (moveID >= CFRU_FIRST_Z_MOVE && moveID <= CFRU_LAST_GIMMICK_MOVE);
+        if (battlerContext->moveArcID != NARC_INDEX_WAZAEFFECT__WE || !expandedMove)
+#endif
+        {
+            moveID = MOVE_POUND;
+        }
     }
 
     system->moveArcID = battlerContext->moveArcID;
@@ -1097,6 +1117,12 @@ static void BattleAnimScriptCmd_End(BattleAnimSystem *system)
 
     system->moveActive = FALSE;
 }
+
+#ifdef CFRU
+#include "cfru_animation.h"
+#include "cfru_animation_motion.h"
+#include "cfru_animation_visual.h"
+#endif
 
 static void BattleAnimScriptCmd_CreateEmitter(BattleAnimSystem *system)
 {
@@ -3527,7 +3553,11 @@ static void BattleAnimScriptCmd_Nop11(BattleAnimSystem *)
 
 BattleAnimScriptCmd BattleAnimSystem_GetScriptCmd(u32 id)
 {
+#ifdef CFRU
+    if (id >= NELEMS(sBattleAnimScriptCmdTable)) {
+#else
     if (id > NELEMS(sBattleAnimScriptCmdTable)) {
+#endif
         return NULL;
     }
 
@@ -3815,6 +3845,14 @@ static const int sBgNarcIndices[][BG_NARC_MEMBER_COUNT] = {
 
 int BattleAnimSystem_GetBgNarcMemberIndex(int bgID, enum BgNarcMemberType type)
 {
+#ifdef CFRU
+    if (bgID >= NELEMS(sBgNarcIndices)) {
+        // The four terrain files follow the 342 retail members. Each imported
+        // animation BG stores tiles, palette, and forward/reversed tilemaps.
+        static const u8 offsets[BG_NARC_MEMBER_COUNT] = { 0, 1, 2, 3, 2 };
+        return 346 + (bgID - NELEMS(sBgNarcIndices)) * 4 + offsets[type];
+    }
+#endif
     return sBgNarcIndices[bgID][type];
 }
 

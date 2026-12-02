@@ -2,6 +2,11 @@
 
 #include <nitro.h>
 
+#ifdef CFRU
+#include "battle/cfru/battle.h"
+#include "battle/cfru/moves.h"
+#include "constants/battle/system_control.h"
+#endif
 #include "constants/battle/battle_controller.h"
 #include "constants/pokemon.h"
 #include "constants/species.h"
@@ -2083,6 +2088,31 @@ void BattleController_SetMoveAnimation(BattleSystem *battleSys, BattleContext *b
         }
 
         animation->effectChance = battleCtx->moveEffectChance;
+#ifdef CFRU
+        // This reserved byte is already transferred in Platinum's move packet.
+        // Each GBA animation interprets its first argument for its own move.
+        switch (move) {
+        case MOVE_TECHNO_BLAST:
+        case MOVE_TERRAIN_PULSE:
+            animation->unk_01 = Cfru_FieldMoveType(battleCtx, move, attacker, TYPE_NORMAL);
+            break;
+        case MOVE_SHELL_SIDE_ARM:
+            animation->unk_01 = Cfru_AdaptiveCategory(battleCtx, move, attacker, defender, 1);
+            break;
+        case MOVE_EXPANDING_FORCE:
+            animation->unk_01 = !!(battleCtx->fieldConditionsMask & (1 << 22))
+                && !!(battleSys->battleType & BATTLE_TYPE_DOUBLES);
+            break;
+        case MOVE_PHANTOM_FORCE: case MOVE_SOLAR_BLADE: case MOVE_ICE_BURN:
+        case MOVE_FREEZE_SHOCK: case MOVE_SKY_DROP: case MOVE_GEOMANCY: case MOVE_METEOR_BEAM:
+            animation->unk_01 = !(battleCtx->battleStatusMask & SYSCTL_FIRST_OF_MULTI_TURN);
+            break;
+        default:
+            animation->unk_01 = battleCtx->multiHitNumHits >= battleCtx->multiHitCounter
+                ? battleCtx->multiHitNumHits - battleCtx->multiHitCounter : 0;
+            break;
+        }
+#endif
         animation->isSubstitute = (battleCtx->battleMons[attacker].statusVolatile & VOLATILE_CONDITION_SUBSTITUTE) != 0;
         animation->isTransformed = (battleCtx->battleMons[attacker].statusVolatile & VOLATILE_CONDITION_TRANSFORM) != 0;
 
