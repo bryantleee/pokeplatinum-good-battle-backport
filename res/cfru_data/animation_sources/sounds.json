@@ -1,0 +1,1174 @@
+{
+  "sound_ids": {
+    "140": 1529,
+    "176": 2001,
+    "177": 1993,
+    "215": 1951,
+    "240": 2051,
+    "SE_BANG": 2111,
+    "SE_CONTEST_ICON_CHANGE": 1930,
+    "SE_ELEVATOR": 2068,
+    "SE_ESCALATOR": 2066,
+    "SE_FALL": 1917,
+    "SE_INTRO_BLAST": 2004,
+    "SE_LEDGE": 1925,
+    "SE_M_ABSORB_2": 1956,
+    "SE_M_ATTRACT": 2032,
+    "SE_M_BARRIER": 1987,
+    "SE_M_BELLY_DRUM": 2017,
+    "SE_M_BIND": 1918,
+    "SE_M_BITE": 1934,
+    "SE_M_BLIZZARD": 1946,
+    "SE_M_BONEMERANG": 2005,
+    "SE_M_BRICK_BREAK": 2055,
+    "SE_M_BUBBLE": 1997,
+    "SE_M_BUBBLE3": 1999,
+    "SE_M_BUBBLE_BEAM": 1531,
+    "SE_M_CHARGE": 1970,
+    "SE_M_CHARM": 2025,
+    "SE_M_COMET_PUNCH": 1905,
+    "SE_M_CONFUSE_RAY": 1985,
+    "SE_M_COSMIC_POWER": 2063,
+    "SE_M_CRABHAMMER": 2003,
+    "SE_M_CUT": 1913,
+    "SE_M_DETECT": 2020,
+    "SE_M_DIG": 1976,
+    "SE_M_DIVE": 2060,
+    "SE_M_DOUBLE_SLAP": 1904,
+    "SE_M_DOUBLE_TEAM": 1983,
+    "SE_M_DRAGON_RAGE": 1965,
+    "SE_M_EARTHQUAKE": 1973,
+    "SE_M_EMBER": 1937,
+    "SE_M_ENCORE": 2035,
+    "SE_M_EXPLOSION": 2004,
+    "SE_M_FAINT_ATTACK": 2016,
+    "SE_M_FIRE_PUNCH": 1907,
+    "SE_M_FLAMETHROWER": 1938,
+    "SE_M_FLAME_WHEEL": 2010,
+    "SE_M_FLAME_WHEEL2": 2011,
+    "SE_M_FLY": 1917,
+    "SE_M_GIGA_DRAIN": 2023,
+    "SE_M_GRASSWHISTLE": 2062,
+    "SE_M_GUST": 1914,
+    "SE_M_GUST2": 1915,
+    "SE_M_HAIL": 2052,
+    "SE_M_HARDEN": 2038,
+    "SE_M_HEADBUTT": 1925,
+    "SE_M_HEAL_BELL": 2033,
+    "SE_M_HORN_ATTACK": 1926,
+    "SE_M_HYDRO_PUMP": 1942,
+    "SE_M_HYPER_BEAM": 1951,
+    "SE_M_HYPER_BEAM2": 1952,
+    "SE_M_ICY_WIND": 2019,
+    "SE_M_JUMP_KICK": 1922,
+    "SE_M_LEER": 1930,
+    "SE_M_LOCK_ON": 2021,
+    "SE_M_MEGA_KICK": 1529,
+    "SE_M_MEGA_KICK2": 1920,
+    "SE_M_METRONOME": 1991,
+    "SE_M_MILK_DRINK": 2030,
+    "SE_M_MINIMIZE": 1984,
+    "SE_M_MIST": 1940,
+    "SE_M_MORNING_SUN": 2041,
+    "SE_M_NIGHTMARE": 2009,
+    "SE_M_PAY_DAY": 1906,
+    "SE_M_PETAL_DANCE": 1532,
+    "SE_M_POISON_POWDER": 1959,
+    "SE_M_PSYBEAM": 1948,
+    "SE_M_PSYBEAM2": 1950,
+    "SE_M_RAIN_DANCE": 2044,
+    "SE_M_RAZOR_WIND": 1910,
+    "SE_M_RAZOR_WIND2": 1911,
+    "SE_M_REFLECT": 1990,
+    "SE_M_REVERSAL": 2015,
+    "SE_M_ROCK_THROW": 1972,
+    "SE_M_SACRED_FIRE": 2034,
+    "SE_M_SACRED_FIRE2": 2034,
+    "SE_M_SANDSTORM": 2022,
+    "SE_M_SAND_ATTACK": 1923,
+    "SE_M_SAND_TOMB": 1923,
+    "SE_M_SCRATCH": 1908,
+    "SE_M_SCREECH": 1982,
+    "SE_M_SELF_DESTRUCT": 1993,
+    "SE_M_SKETCH": 2008,
+    "SE_M_SOLAR_BEAM": 1957,
+    "SE_M_SPIT_UP": 2047,
+    "SE_M_STAT_INCREASE": 2059,
+    "SE_M_STRENGTH": 1954,
+    "SE_M_STRING_SHOT": 1963,
+    "SE_M_STRING_SHOT2": 1964,
+    "SE_M_SUPERSONIC": 1936,
+    "SE_M_SURF": 1944,
+    "SE_M_SWAGGER": 2026,
+    "SE_M_SWAGGER2": 2027,
+    "SE_M_SWEET_SCENT": 2037,
+    "SE_M_SWIFT": 1996,
+    "SE_M_SWORDS_DANCE": 1912,
+    "SE_M_TAIL_WHIP": 1928,
+    "SE_M_TAKE_DOWN": 1927,
+    "SE_M_TEETER_DANCE": 2061,
+    "SE_M_TELEPORT": 1980,
+    "SE_M_THUNDERBOLT": 1968,
+    "SE_M_THUNDERBOLT2": 1969,
+    "SE_M_THUNDER_WAVE": 1971,
+    "SE_M_TOXIC": 1977,
+    "SE_M_TRI_ATTACK": 2006,
+    "SE_M_TRI_ATTACK2": 2007,
+    "SE_M_TWISTER": 2043,
+    "SE_M_UPROAR": 2046,
+    "SE_M_VITAL_THROW": 2039,
+    "SE_M_VITAL_THROW2": 2040,
+    "SE_M_WATERFALL": 1995,
+    "SE_M_WHIRLPOOL": 2045,
+    "SE_M_WING_ATTACK": 1916,
+    "SE_ORB": 1963,
+    "SE_ROTATING_GATE": 1883,
+    "SE_ROULETTE_BALL2": 1920,
+    "SE_SHINY": 1808,
+    "SE_SHIP": 2118,
+    "SE_SUCCESS": 1521,
+    "SE_WARP_IN": 1980,
+    "SOUND_PAN_ATTACKER": 2108
+  },
+  "pan": {
+    "SOUND_PAN_ATTACKER": -117,
+    "SOUND_PAN_MIDDLE": 0,
+    "SOUND_PAN_TARGET": 117,
+    "SOUND_PAN_ABOVE": 0,
+    "SOUND_PAN_BELOW": 117
+  },
+  "matches": {
+    "140": {
+      "sequence": "SEQ_SE_DP_W025",
+      "bank": "BANK_BASIC",
+      "source_symbol": "SE_M_MEGA_KICK",
+      "classification": "matching_sound_label",
+      "references": 1,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "176": {
+      "sequence": "SEQ_SE_DP_W146",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_M_DIZZY_PUNCH",
+      "classification": "matching_sound_label",
+      "references": 1,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "177": {
+      "sequence": "SEQ_SE_DP_W120",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_M_SELF_DESTRUCT",
+      "classification": "matching_sound_label",
+      "references": 1,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "215": {
+      "sequence": "SEQ_SE_DP_W063",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_M_HYPER_BEAM",
+      "classification": "matching_sound_label",
+      "references": 3,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "240": {
+      "sequence": "SEQ_SE_DP_W257",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_M_HEAT_WAVE",
+      "classification": "matching_sound_label",
+      "references": 3,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "SE_BANG": {
+      "sequence": "SEQ_SE_DP_BAN",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_BANG",
+      "classification": "matching_sound_label",
+      "references": 1,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "SE_CONTEST_ICON_CHANGE": {
+      "sequence": "SEQ_SE_DP_W043",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_CONTEST_ICON_CHANGE",
+      "classification": "native_equivalent",
+      "references": 1,
+      "reason": "Spotlight's flash; used by Platinum Flash"
+    },
+    "SE_ELEVATOR": {
+      "sequence": "SEQ_SE_DP_W360C",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_ELEVATOR",
+      "classification": "native_equivalent",
+      "references": 6,
+      "reason": "metallic movement in Autotomize and Prismatic Laser; Platinum Gyro Ball"
+    },
+    "SE_ESCALATOR": {
+      "sequence": "SEQ_SE_DP_W360",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_ESCALATOR",
+      "classification": "native_equivalent",
+      "references": 4,
+      "reason": "mechanical motion in Gear Grind, Shift Gear and Corkscrew Crash; Platinum Gyro Ball"
+    },
+    "SE_FALL": {
+      "sequence": "SEQ_SE_DP_W019",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_FALL",
+      "classification": "native_equivalent",
+      "references": 38,
+      "reason": "descending or swooping object; Platinum Fly"
+    },
+    "SE_INTRO_BLAST": {
+      "sequence": "SEQ_SE_DP_W153",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_INTRO_BLAST",
+      "classification": "native_equivalent",
+      "references": 1,
+      "reason": "Origin Pulse's explosive burst; Explosion move cue"
+    },
+    "SE_LEDGE": {
+      "sequence": "SEQ_SE_DP_W029",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_LEDGE",
+      "classification": "native_equivalent",
+      "references": 4,
+      "reason": "Pyro Ball bouncing on the ground; Platinum Bounce"
+    },
+    "SE_M_ABSORB_2": {
+      "sequence": "SEQ_SE_DP_W071B",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_M_ABSORB_2",
+      "classification": "matching_sound_label",
+      "references": 6,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "SE_M_ATTRACT": {
+      "sequence": "SEQ_SE_DP_W213",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_M_ATTRACT",
+      "classification": "matching_sound_label",
+      "references": 8,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "SE_M_BARRIER": {
+      "sequence": "SEQ_SE_DP_W112",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_M_BARRIER",
+      "classification": "matching_sound_label",
+      "references": 2,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "SE_M_BELLY_DRUM": {
+      "sequence": "SEQ_SE_DP_W187",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_M_BELLY_DRUM",
+      "classification": "matching_sound_label",
+      "references": 12,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "SE_M_BIND": {
+      "sequence": "SEQ_SE_DP_W020",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_M_BIND",
+      "classification": "matching_sound_label",
+      "references": 8,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "SE_M_BITE": {
+      "sequence": "SEQ_SE_DP_W044",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_M_BITE",
+      "classification": "matching_sound_label",
+      "references": 7,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "SE_M_BLIZZARD": {
+      "sequence": "SEQ_SE_DP_W059",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_M_BLIZZARD",
+      "classification": "matching_sound_label",
+      "references": 1,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "SE_M_BONEMERANG": {
+      "sequence": "SEQ_SE_DP_W155",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_M_BONEMERANG",
+      "classification": "matching_sound_label",
+      "references": 2,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "SE_M_BRICK_BREAK": {
+      "sequence": "SEQ_SE_DP_W280",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_M_BRICK_BREAK",
+      "classification": "matching_sound_label",
+      "references": 17,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "SE_M_BUBBLE": {
+      "sequence": "SEQ_SE_DP_W145",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_M_BUBBLE",
+      "classification": "matching_sound_label",
+      "references": 13,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "SE_M_BUBBLE3": {
+      "sequence": "SEQ_SE_DP_W145C",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_M_BUBBLE3",
+      "classification": "matching_sound_label",
+      "references": 34,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "SE_M_BUBBLE_BEAM": {
+      "sequence": "SEQ_SE_DP_W062",
+      "bank": "BANK_BASIC",
+      "source_symbol": "SE_M_BUBBLE_BEAM",
+      "classification": "matching_sound_label",
+      "references": 1,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "SE_M_CHARGE": {
+      "sequence": "SEQ_SE_DP_W085C",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_M_CHARGE",
+      "classification": "native_equivalent",
+      "references": 40,
+      "reason": "Platinum Charge uses this electric cue"
+    },
+    "SE_M_CHARM": {
+      "sequence": "SEQ_SE_DP_W204",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_M_CHARM",
+      "classification": "matching_sound_label",
+      "references": 13,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "SE_M_COMET_PUNCH": {
+      "sequence": "SEQ_SE_DP_W004",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_M_COMET_PUNCH",
+      "classification": "matching_sound_label",
+      "references": 41,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "SE_M_CONFUSE_RAY": {
+      "sequence": "SEQ_SE_DP_W109",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_M_CONFUSE_RAY",
+      "classification": "matching_sound_label",
+      "references": 2,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "SE_M_COSMIC_POWER": {
+      "sequence": "SEQ_SE_DP_W322",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_M_COSMIC_POWER",
+      "classification": "matching_sound_label",
+      "references": 2,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "SE_M_CRABHAMMER": {
+      "sequence": "SEQ_SE_DP_W152",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_M_CRABHAMMER",
+      "classification": "matching_sound_label",
+      "references": 75,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "SE_M_CUT": {
+      "sequence": "SEQ_SE_DP_W015",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_M_CUT",
+      "classification": "matching_sound_label",
+      "references": 27,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "SE_M_DETECT": {
+      "sequence": "SEQ_SE_DP_W197",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_M_DETECT",
+      "classification": "matching_sound_label",
+      "references": 26,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "SE_M_DIG": {
+      "sequence": "SEQ_SE_DP_W091",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_M_DIG",
+      "classification": "matching_sound_label",
+      "references": 18,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "SE_M_DIVE": {
+      "sequence": "SEQ_SE_DP_W291",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_M_DIVE",
+      "classification": "matching_sound_label",
+      "references": 3,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "SE_M_DOUBLE_SLAP": {
+      "sequence": "SEQ_SE_DP_W003",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_M_DOUBLE_SLAP",
+      "classification": "matching_sound_label",
+      "references": 36,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "SE_M_DOUBLE_TEAM": {
+      "sequence": "SEQ_SE_DP_W104",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_M_DOUBLE_TEAM",
+      "classification": "matching_sound_label",
+      "references": 25,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "SE_M_DRAGON_RAGE": {
+      "sequence": "SEQ_SE_DP_W082",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_M_DRAGON_RAGE",
+      "classification": "matching_sound_label",
+      "references": 32,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "SE_M_EARTHQUAKE": {
+      "sequence": "SEQ_SE_DP_W089",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_M_EARTHQUAKE",
+      "classification": "matching_sound_label",
+      "references": 4,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "SE_M_EMBER": {
+      "sequence": "SEQ_SE_DP_W052",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_M_EMBER",
+      "classification": "matching_sound_label",
+      "references": 5,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "SE_M_ENCORE": {
+      "sequence": "SEQ_SE_DP_W227",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_M_ENCORE",
+      "classification": "matching_sound_label",
+      "references": 3,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "SE_M_EXPLOSION": {
+      "sequence": "SEQ_SE_DP_W153",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_M_EXPLOSION",
+      "classification": "matching_sound_label",
+      "references": 191,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "SE_M_FAINT_ATTACK": {
+      "sequence": "SEQ_SE_DP_W185",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_M_FAINT_ATTACK",
+      "classification": "matching_sound_label",
+      "references": 8,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "SE_M_FIRE_PUNCH": {
+      "sequence": "SEQ_SE_DP_W007",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_M_FIRE_PUNCH",
+      "classification": "matching_sound_label",
+      "references": 8,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "SE_M_FLAMETHROWER": {
+      "sequence": "SEQ_SE_DP_W053",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_M_FLAMETHROWER",
+      "classification": "matching_sound_label",
+      "references": 12,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "SE_M_FLAME_WHEEL": {
+      "sequence": "SEQ_SE_DP_W172",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_M_FLAME_WHEEL",
+      "classification": "matching_sound_label",
+      "references": 58,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "SE_M_FLAME_WHEEL2": {
+      "sequence": "SEQ_SE_DP_W172B",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_M_FLAME_WHEEL2",
+      "classification": "matching_sound_label",
+      "references": 24,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "SE_M_FLY": {
+      "sequence": "SEQ_SE_DP_W019",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_M_FLY",
+      "classification": "matching_sound_label",
+      "references": 18,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "SE_M_GIGA_DRAIN": {
+      "sequence": "SEQ_SE_DP_W202",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_M_GIGA_DRAIN",
+      "classification": "matching_sound_label",
+      "references": 21,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "SE_M_GRASSWHISTLE": {
+      "sequence": "SEQ_SE_DP_W320",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_M_GRASSWHISTLE",
+      "classification": "matching_sound_label",
+      "references": 1,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "SE_M_GUST": {
+      "sequence": "SEQ_SE_DP_W016",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_M_GUST",
+      "classification": "matching_sound_label",
+      "references": 7,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "SE_M_GUST2": {
+      "sequence": "SEQ_SE_DP_W016B",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_M_GUST2",
+      "classification": "matching_sound_label",
+      "references": 6,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "SE_M_HAIL": {
+      "sequence": "SEQ_SE_DP_W258",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_M_HAIL",
+      "classification": "matching_sound_label",
+      "references": 4,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "SE_M_HARDEN": {
+      "sequence": "SEQ_SE_DP_W231",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_M_HARDEN",
+      "classification": "matching_sound_label",
+      "references": 5,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "SE_M_HEADBUTT": {
+      "sequence": "SEQ_SE_DP_W029",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_M_HEADBUTT",
+      "classification": "matching_sound_label",
+      "references": 9,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "SE_M_HEAL_BELL": {
+      "sequence": "SEQ_SE_DP_W215",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_M_HEAL_BELL",
+      "classification": "matching_sound_label",
+      "references": 13,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "SE_M_HORN_ATTACK": {
+      "sequence": "SEQ_SE_DP_W030",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_M_HORN_ATTACK",
+      "classification": "matching_sound_label",
+      "references": 30,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "SE_M_HYDRO_PUMP": {
+      "sequence": "SEQ_SE_DP_W056",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_M_HYDRO_PUMP",
+      "classification": "matching_sound_label",
+      "references": 16,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "SE_M_HYPER_BEAM": {
+      "sequence": "SEQ_SE_DP_W063",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_M_HYPER_BEAM",
+      "classification": "matching_sound_label",
+      "references": 7,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "SE_M_HYPER_BEAM2": {
+      "sequence": "SEQ_SE_DP_W063B",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_M_HYPER_BEAM2",
+      "classification": "matching_sound_label",
+      "references": 3,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "SE_M_ICY_WIND": {
+      "sequence": "SEQ_SE_DP_W196",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_M_ICY_WIND",
+      "classification": "matching_sound_label",
+      "references": 57,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "SE_M_JUMP_KICK": {
+      "sequence": "SEQ_SE_DP_W026",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_M_JUMP_KICK",
+      "classification": "matching_sound_label",
+      "references": 32,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "SE_M_LEER": {
+      "sequence": "SEQ_SE_DP_W043",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_M_LEER",
+      "classification": "matching_sound_label",
+      "references": 6,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "SE_M_LOCK_ON": {
+      "sequence": "SEQ_SE_DP_W199",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_M_LOCK_ON",
+      "classification": "matching_sound_label",
+      "references": 2,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "SE_M_MEGA_KICK": {
+      "sequence": "SEQ_SE_DP_W025",
+      "bank": "BANK_BASIC",
+      "source_symbol": "SE_M_MEGA_KICK",
+      "classification": "matching_sound_label",
+      "references": 31,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "SE_M_MEGA_KICK2": {
+      "sequence": "SEQ_SE_DP_W025B",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_M_MEGA_KICK2",
+      "classification": "matching_sound_label",
+      "references": 25,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "SE_M_METRONOME": {
+      "sequence": "SEQ_SE_DP_W118",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_M_METRONOME",
+      "classification": "matching_sound_label",
+      "references": 13,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "SE_M_MILK_DRINK": {
+      "sequence": "SEQ_SE_DP_W208",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_M_MILK_DRINK",
+      "classification": "matching_sound_label",
+      "references": 3,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "SE_M_MINIMIZE": {
+      "sequence": "SEQ_SE_DP_W107",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_M_MINIMIZE",
+      "classification": "matching_sound_label",
+      "references": 7,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "SE_M_MIST": {
+      "sequence": "SEQ_SE_DP_W054",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_M_MIST",
+      "classification": "matching_sound_label",
+      "references": 3,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "SE_M_MORNING_SUN": {
+      "sequence": "SEQ_SE_DP_W234",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_M_MORNING_SUN",
+      "classification": "matching_sound_label",
+      "references": 18,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "SE_M_NIGHTMARE": {
+      "sequence": "SEQ_SE_DP_W171",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_M_NIGHTMARE",
+      "classification": "matching_sound_label",
+      "references": 11,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "SE_M_PAY_DAY": {
+      "sequence": "SEQ_SE_DP_W006",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_M_PAY_DAY",
+      "classification": "matching_sound_label",
+      "references": 1,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "SE_M_PETAL_DANCE": {
+      "sequence": "SEQ_SE_DP_W080",
+      "bank": "BANK_BASIC",
+      "source_symbol": "SE_M_PETAL_DANCE",
+      "classification": "matching_sound_label",
+      "references": 20,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "SE_M_POISON_POWDER": {
+      "sequence": "SEQ_SE_DP_W077",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_M_POISON_POWDER",
+      "classification": "matching_sound_label",
+      "references": 4,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "SE_M_PSYBEAM": {
+      "sequence": "SEQ_SE_DP_W060",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_M_PSYBEAM",
+      "classification": "matching_sound_label",
+      "references": 16,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "SE_M_PSYBEAM2": {
+      "sequence": "SEQ_SE_DP_W060B",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_M_PSYBEAM2",
+      "classification": "matching_sound_label",
+      "references": 10,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "SE_M_RAIN_DANCE": {
+      "sequence": "SEQ_SE_DP_W240",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_M_RAIN_DANCE",
+      "classification": "matching_sound_label",
+      "references": 1,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "SE_M_RAZOR_WIND": {
+      "sequence": "SEQ_SE_DP_W013",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_M_RAZOR_WIND",
+      "classification": "matching_sound_label",
+      "references": 21,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "SE_M_RAZOR_WIND2": {
+      "sequence": "SEQ_SE_DP_W013B",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_M_RAZOR_WIND2",
+      "classification": "matching_sound_label",
+      "references": 10,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "SE_M_REFLECT": {
+      "sequence": "SEQ_SE_DP_W115",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_M_REFLECT",
+      "classification": "matching_sound_label",
+      "references": 8,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "SE_M_REVERSAL": {
+      "sequence": "SEQ_SE_DP_W179",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_M_REVERSAL",
+      "classification": "matching_sound_label",
+      "references": 9,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "SE_M_ROCK_THROW": {
+      "sequence": "SEQ_SE_DP_W088",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_M_ROCK_THROW",
+      "classification": "matching_sound_label",
+      "references": 28,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "SE_M_SACRED_FIRE": {
+      "sequence": "SEQ_SE_DP_W221B",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_M_SACRED_FIRE",
+      "classification": "native_equivalent",
+      "references": 3,
+      "reason": "Platinum Sacred Fire's opening fire cue"
+    },
+    "SE_M_SACRED_FIRE2": {
+      "sequence": "SEQ_SE_DP_W221B",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_M_SACRED_FIRE2",
+      "classification": "matching_sound_label",
+      "references": 10,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "SE_M_SANDSTORM": {
+      "sequence": "SEQ_SE_DP_W201",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_M_SANDSTORM",
+      "classification": "matching_sound_label",
+      "references": 2,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "SE_M_SAND_ATTACK": {
+      "sequence": "SEQ_SE_DP_W028",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_M_SAND_ATTACK",
+      "classification": "matching_sound_label",
+      "references": 9,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "SE_M_SAND_TOMB": {
+      "sequence": "SEQ_SE_DP_W028",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_M_SAND_TOMB",
+      "classification": "native_equivalent",
+      "references": 1,
+      "reason": "Platinum Sand Tomb's dust loop"
+    },
+    "SE_M_SCRATCH": {
+      "sequence": "SEQ_SE_DP_W010",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_M_SCRATCH",
+      "classification": "matching_sound_label",
+      "references": 20,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "SE_M_SCREECH": {
+      "sequence": "SEQ_SE_DP_W103",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_M_SCREECH",
+      "classification": "matching_sound_label",
+      "references": 3,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "SE_M_SELF_DESTRUCT": {
+      "sequence": "SEQ_SE_DP_W120",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_M_SELF_DESTRUCT",
+      "classification": "matching_sound_label",
+      "references": 118,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "SE_M_SKETCH": {
+      "sequence": "SEQ_SE_DP_W166",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_M_SKETCH",
+      "classification": "matching_sound_label",
+      "references": 1,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "SE_M_SOLAR_BEAM": {
+      "sequence": "SEQ_SE_DP_W076",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_M_SOLAR_BEAM",
+      "classification": "matching_sound_label",
+      "references": 13,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "SE_M_SPIT_UP": {
+      "sequence": "SEQ_SE_DP_W255",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_M_SPIT_UP",
+      "classification": "matching_sound_label",
+      "references": 1,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "SE_M_STAT_INCREASE": {
+      "sequence": "SEQ_SE_DP_W287",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_M_STAT_INCREASE",
+      "classification": "matching_sound_label",
+      "references": 1,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "SE_M_STRENGTH": {
+      "sequence": "SEQ_SE_DP_W070",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_M_STRENGTH",
+      "classification": "matching_sound_label",
+      "references": 31,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "SE_M_STRING_SHOT": {
+      "sequence": "SEQ_SE_DP_W081",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_M_STRING_SHOT",
+      "classification": "matching_sound_label",
+      "references": 7,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "SE_M_STRING_SHOT2": {
+      "sequence": "SEQ_SE_DP_W081B",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_M_STRING_SHOT2",
+      "classification": "matching_sound_label",
+      "references": 8,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "SE_M_SUPERSONIC": {
+      "sequence": "SEQ_SE_DP_W048",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_M_SUPERSONIC",
+      "classification": "matching_sound_label",
+      "references": 19,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "SE_M_SURF": {
+      "sequence": "SEQ_SE_DP_W057",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_M_SURF",
+      "classification": "matching_sound_label",
+      "references": 1,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "SE_M_SWAGGER": {
+      "sequence": "SEQ_SE_DP_W207",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_M_SWAGGER",
+      "classification": "matching_sound_label",
+      "references": 29,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "SE_M_SWAGGER2": {
+      "sequence": "SEQ_SE_DP_W207B",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_M_SWAGGER2",
+      "classification": "matching_sound_label",
+      "references": 2,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "SE_M_SWEET_SCENT": {
+      "sequence": "SEQ_SE_DP_W230",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_M_SWEET_SCENT",
+      "classification": "matching_sound_label",
+      "references": 1,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "SE_M_SWIFT": {
+      "sequence": "SEQ_SE_DP_W129",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_M_SWIFT",
+      "classification": "matching_sound_label",
+      "references": 24,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "SE_M_SWORDS_DANCE": {
+      "sequence": "SEQ_SE_DP_W014",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_M_SWORDS_DANCE",
+      "classification": "matching_sound_label",
+      "references": 4,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "SE_M_TAIL_WHIP": {
+      "sequence": "SEQ_SE_DP_W039",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_M_TAIL_WHIP",
+      "classification": "matching_sound_label",
+      "references": 10,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "SE_M_TAKE_DOWN": {
+      "sequence": "SEQ_SE_DP_W036",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_M_TAKE_DOWN",
+      "classification": "matching_sound_label",
+      "references": 11,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "SE_M_TEETER_DANCE": {
+      "sequence": "SEQ_SE_DP_W298",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_M_TEETER_DANCE",
+      "classification": "matching_sound_label",
+      "references": 5,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "SE_M_TELEPORT": {
+      "sequence": "SEQ_SE_DP_W100",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_M_TELEPORT",
+      "classification": "matching_sound_label",
+      "references": 8,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "SE_M_THUNDERBOLT": {
+      "sequence": "SEQ_SE_DP_W085",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_M_THUNDERBOLT",
+      "classification": "matching_sound_label",
+      "references": 9,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "SE_M_THUNDERBOLT2": {
+      "sequence": "SEQ_SE_DP_W085B",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_M_THUNDERBOLT2",
+      "classification": "matching_sound_label",
+      "references": 60,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "SE_M_THUNDER_WAVE": {
+      "sequence": "SEQ_SE_DP_W086",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_M_THUNDER_WAVE",
+      "classification": "matching_sound_label",
+      "references": 17,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "SE_M_TOXIC": {
+      "sequence": "SEQ_SE_DP_W092",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_M_TOXIC",
+      "classification": "matching_sound_label",
+      "references": 16,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "SE_M_TRI_ATTACK": {
+      "sequence": "SEQ_SE_DP_W161",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_M_TRI_ATTACK",
+      "classification": "matching_sound_label",
+      "references": 1,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "SE_M_TRI_ATTACK2": {
+      "sequence": "SEQ_SE_DP_W161B",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_M_TRI_ATTACK2",
+      "classification": "matching_sound_label",
+      "references": 13,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "SE_M_TWISTER": {
+      "sequence": "SEQ_SE_DP_W239",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_M_TWISTER",
+      "classification": "matching_sound_label",
+      "references": 5,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "SE_M_UPROAR": {
+      "sequence": "SEQ_SE_DP_W253",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_M_UPROAR",
+      "classification": "matching_sound_label",
+      "references": 9,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "SE_M_VITAL_THROW": {
+      "sequence": "SEQ_SE_DP_W233",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_M_VITAL_THROW",
+      "classification": "matching_sound_label",
+      "references": 18,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "SE_M_VITAL_THROW2": {
+      "sequence": "SEQ_SE_DP_W233B",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_M_VITAL_THROW2",
+      "classification": "matching_sound_label",
+      "references": 16,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "SE_M_WATERFALL": {
+      "sequence": "SEQ_SE_DP_W127",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_M_WATERFALL",
+      "classification": "matching_sound_label",
+      "references": 5,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "SE_M_WHIRLPOOL": {
+      "sequence": "SEQ_SE_DP_W250",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_M_WHIRLPOOL",
+      "classification": "matching_sound_label",
+      "references": 5,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "SE_M_WING_ATTACK": {
+      "sequence": "SEQ_SE_DP_W017",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_M_WING_ATTACK",
+      "classification": "matching_sound_label",
+      "references": 12,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "SE_ORB": {
+      "sequence": "SEQ_SE_DP_W081",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_ORB",
+      "classification": "native_equivalent",
+      "references": 4,
+      "reason": "charging orbs in Night Daze and Searing Sunraze Smash; Platinum Mist Ball"
+    },
+    "SE_ROTATING_GATE": {
+      "sequence": "SEQ_SE_DP_207",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_ROTATING_GATE",
+      "classification": "native_equivalent",
+      "references": 1,
+      "reason": "Topsy-Turvy rotation; Platinum Rapid Spin"
+    },
+    "SE_ROULETTE_BALL2": {
+      "sequence": "SEQ_SE_DP_W025B",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_ROULETTE_BALL2",
+      "classification": "native_equivalent",
+      "references": 7,
+      "reason": "Gear Up's spinning parts; Platinum Rollout's rotating impact"
+    },
+    "SE_SHINY": {
+      "sequence": "SEQ_SE_DP_REAPOKE",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_SHINY",
+      "classification": "matching_sound_label",
+      "references": 16,
+      "reason": "shared sound label in the GBA header and Platinum SDAT"
+    },
+    "SE_SHIP": {
+      "sequence": "SEQ_SE_DP_NAMI",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_SHIP",
+      "classification": "native_equivalent",
+      "references": 3,
+      "reason": "moving water or sludge; Platinum Water Sport's wave cue"
+    },
+    "SE_SUCCESS": {
+      "sequence": "SEQ_SE_DP_PINPON",
+      "bank": "BANK_BASIC",
+      "source_symbol": "SE_SUCCESS",
+      "classification": "native_equivalent",
+      "references": 1,
+      "reason": "short success chime available in the basic instrument bank"
+    },
+    "SE_WARP_IN": {
+      "sequence": "SEQ_SE_DP_W100",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SE_WARP_IN",
+      "classification": "native_equivalent",
+      "references": 1,
+      "reason": "Platinum Teleport"
+    },
+    "SOUND_PAN_ATTACKER": {
+      "sequence": "SEQ_SE_DP_W467",
+      "bank": "BANK_SE_BATTLE",
+      "source_symbol": "SOUND_PAN_ATTACKER",
+      "classification": "native_equivalent",
+      "references": 1,
+      "reason": "RHH puts a pan constant in the sound-ID field of Phantom Force; use Platinum Shadow Force"
+    }
+  }
+}

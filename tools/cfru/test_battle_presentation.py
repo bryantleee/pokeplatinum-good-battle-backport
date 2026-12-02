@@ -1,5 +1,8 @@
 """Exercise Platinum's battle buttons, terrain compositor and HP box controller."""
+import json
 import struct
+from pathlib import Path
+from zipfile import ZipFile
 import unittest
 
 from unicorn import UC_HOOK_CODE
@@ -142,7 +145,15 @@ class BattlePresentation(unittest.TestCase):
     def test_terrain_compositor(self):
         g = self.g
         bg = g.archive('battle/graphic/pl_batt_bg.narc')
-        self.assertEqual(len(bg), 346)
+        library = Path(__file__).resolve().parents[2] / "res/cfru_data/animation_backgrounds.zip"
+        with ZipFile(library) as archive:
+            ids = sorted(set(json.loads(archive.read("index.json")).values()))
+            self.assertEqual(len(bg), 346 + 4 * len(ids))
+            self.assertEqual(ids, list(range(58, 58 + len(ids))))
+            for bg_id in ids:
+                start = 346 + 4 * (bg_id - 58)
+                for index, suffix in enumerate(("ncgr", "nclr", "nscr", "reverse.nscr")):
+                    self.assertEqual(bg[start + index], archive.read(f"{bg_id}.{suffix}"))
         original, colors, packed = 0x02352000, 0x02364000, 0x02366000
         for off, addr in ((4, 0x02361000), (0x28, 0x02363000), (0x220, original), (0x224, colors)):
             g.put(g.sys + off, addr)

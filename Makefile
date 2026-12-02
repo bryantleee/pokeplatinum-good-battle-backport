@@ -202,3 +202,11 @@ check-poketools: cfru cfru-unbound extra-enhanced
 		$(PYTHON) tools/cfru/test_creator_portraits.py $$profile; \
 		$(PYTHON) tools/cfru/test_storage_menu.py $$profile; \
 	done
+
+.PHONY: check-animations
+check-animations: cfru cfru-unbound extra-enhanced
+	@set -e; for profile in build-cfru build-cfru-unbound build-extra-enhanced; do \
+		echo "Checking expanded move animations in $$profile"; \
+		$(PYTHON) tools/cfru/test_bulk_animations.py $$profile; \
+		$(PYTHON) tools/cfru/test_animation_motion.py $$profile; \
+	done

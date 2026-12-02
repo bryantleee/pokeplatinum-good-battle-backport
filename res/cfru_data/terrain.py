@@ -3,6 +3,8 @@ import itertools
 import struct
 import sys
 from pathlib import Path
+from zipfile import ZipFile
+import json
 
 from PIL import Image
 
@@ -38,4 +40,12 @@ if __name__ == "__main__":
     files, names = members(base.read_bytes())
     if len(files) != 342 or len(sheets) != 4:
         raise ValueError("Expected Platinum's 342 backgrounds and four terrain landscapes")
-    output.write_bytes(pack(files + [convert(p) for p in sheets], names))
+    files.extend(convert(p) for p in sheets)
+    with ZipFile(Path(__file__).with_name("animation_backgrounds.zip")) as archive:
+        ids = sorted(set(json.loads(archive.read("index.json")).values()))
+        for expected, bg in enumerate(ids, 58):
+            if expected != bg:
+                raise ValueError(f"Expected consecutive animation backgrounds, got {bg}")
+            for suffix in ("ncgr", "nclr", "nscr", "reverse.nscr"):
+                files.append(archive.read(f"{bg}.{suffix}"))
+    output.write_bytes(pack(files, names))

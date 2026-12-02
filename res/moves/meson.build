@@ -68,7 +68,7 @@ anim_scripts_narc = custom_target('anim_scripts.narc',
         ],
     ),
     depend_files: cfru_resource_sources,
-    command: (get_option('cfru') ? cfru_resource_driver + ['animations', '@OUTDIR@'] : []) + [
+    command: (get_option('cfru') ? cfru_resource_driver + ['animations', '@OUTDIR@', cfru_move_animations] : []) + [
         nitroarc_exe,
         '--create',
         '--files-from', move_anim_scripts_order,

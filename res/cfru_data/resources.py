@@ -42,7 +42,7 @@ def append_header(path, rows):
     path.write_text(text[:p] + "".join(row+"\n" for row in rows) + text[p:])
 
 
-def augment(kind, path, archive):
+def augment(kind, path, archive, animation_pack=None):
     def rows(name): return unbundle(archive.read(name))
     def data(name): return json.loads(archive.read(name))
     def patch(name, transform):
@@ -188,8 +188,27 @@ def augment(kind, path, archive):
                     f[index] = badge.read(name)
             return f
         patch("zukan.narc", badges)
-    if kind=="animations": patch("anim_scripts.narc",lambda f: f+rows("anim"))
-    if kind=="particles": patch("battle_particles.narc",lambda f: f+rows("particles"))
+    if kind in ("animations", "particles"):
+        with ZipFile(animation_pack) as programs:
+            if kind == "animations":
+                def apply_animations(stock):
+                    files = stock + rows("anim")
+                    for name, ids in json.loads(programs.read("index.json")).items():
+                        script = programs.read(f"scripts/{name}")
+                        for move in ids:
+                            files[move] = script
+                    return files
+                patch("anim_scripts.narc", apply_animations)
+            else:
+                def append_particles(stock):
+                    files = stock + rows("particles")
+                    order = sorted(int(path.split("/")[1]) for path in programs.namelist() if path.startswith("particles/"))
+                    for resource in order:
+                        if resource != len(files):
+                            raise ValueError(f"Non-contiguous particle member {resource}, expected {len(files)}")
+                        files.append(programs.read(f"particles/{resource}"))
+                    return files
+                patch("battle_particles.narc", append_particles)
     if kind=="waza":
         def scripts(f):
             for index,content in data("script.delta").items(): f[int(index)]=bytes.fromhex(content)
@@ -234,6 +253,7 @@ if __name__ == "__main__":
         with ZipFile(HERE/"catalog.zip") as archive:
             append_text(target,start,json.loads(archive.read("text"+str(number))))
         sys.exit()
+    animation_pack = command.pop(0) if kind in ("animations", "particles") else None
     subprocess.run(command,check=True)
     with ZipFile(HERE/"catalog.zip") as archive:
-        augment(kind,Path(out),archive)
+        augment(kind,Path(out),archive,animation_pack)

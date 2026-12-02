@@ -15,7 +15,7 @@ foreach f : prebuilt_files
                 '../../../cfru_data/terrain/BG_Grassy_Terrain.png', '../../../cfru_data/terrain/BG_Misty_Terrain.png',
                 '../../../cfru_data/terrain/BG_Psychic_Terrain.png'),
             output: f,
-            depend_files: files('../../../cfru_data/archive.py'),
+            depend_files: files('../../../cfru_data/archive.py', '../../../cfru_data/animation_backgrounds.zip'),
             command: [find_program('python3'), files('../../../cfru_data/terrain.py'), '@OUTPUT@', '@INPUT@'],
         )
     else

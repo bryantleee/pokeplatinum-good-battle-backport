@@ -16,6 +16,9 @@ DATA = ROOT / "res/cfru_data"
 SOURCES = DATA / "animation_sources"
 RETAIL_SCRIPTS = 501
 FIRST_PARTICLE = 536
+# The inherited Max Mindstorm program leaves an animation task running on
+# both sides in Platinum. A future repaired DS program can be retained.
+STALLED_HG_PROGRAM = "fe1d08650356a8dbb8f901017591a36ab9a6bbd8cdba9976ac4c9b5c6fab2ccf"
 sys.path.insert(0, str(DATA))
 from archive import members, unbundle
 
@@ -66,6 +69,8 @@ def build(dest):
                     reason = "stock with type flash"
                 elif duplicates[original] > 1:
                     reason = "shared DS program"
+                elif hashlib.sha256(original).hexdigest() == STALLED_HG_PROGRAM:
+                    reason = "stalled DS program"
                 elif name in retail:
                     reason = "stock DS program"
                 else:

@@ -1,0 +1,3988 @@
+{
+  "FAIRY_WIND": {
+    "name": "Fairy Wind",
+    "ids": [
+      768
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_FairyWind",
+    "source": "rhh",
+    "source_line": 7609
+  },
+  "MOONBLAST": {
+    "name": "Moonblast",
+    "ids": [
+      769
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_Moonblast",
+    "source": "rhh",
+    "source_line": 7635
+  },
+  "DAZZLING_GLEAM": {
+    "name": "Dazzling Gleam",
+    "ids": [
+      770
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_DazzlingGleam",
+    "source": "rhh",
+    "source_line": 8312
+  },
+  "PLAY_ROUGH": {
+    "name": "Play Rough",
+    "ids": [
+      771
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_PlayRough",
+    "source": "rhh",
+    "source_line": 7562
+  },
+  "BABY_DOLL_EYES": {
+    "name": "Baby-Doll Eyes",
+    "ids": [
+      772
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_BabyDollEyes",
+    "source": "rhh",
+    "source_line": 8392
+  },
+  "BULLDOZE": {
+    "name": "Bulldoze",
+    "ids": [
+      773
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_Bulldoze",
+    "source": "rhh",
+    "source_line": 5256
+  },
+  "ELECTROWEB": {
+    "name": "Electroweb",
+    "ids": [
+      774
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_Electroweb",
+    "source": "rhh",
+    "source_line": 5364
+  },
+  "STRUGGLE_BUG": {
+    "name": "Struggle Bug",
+    "ids": [
+      775
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_StruggleBug",
+    "source": "rhh",
+    "source_line": 5232
+  },
+  "HEART_STAMP": {
+    "name": "Heart Stamp",
+    "ids": [
+      776
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_HeartStamp",
+    "source": "rhh",
+    "source_line": 5444
+  },
+  "DRILL_RUN": {
+    "name": "Drill Run",
+    "ids": [
+      777
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_DrillRun",
+    "source": "rhh",
+    "source_line": 5415
+  },
+  "ICICLE_CRASH": {
+    "name": "Icicle Crash",
+    "ids": [
+      778
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_IcicleCrash",
+    "source": "rhh",
+    "source_line": 6663
+  },
+  "RAZOR_SHELL": {
+    "name": "Razor Shell",
+    "ids": [
+      779
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_RazorShell",
+    "source": "rhh",
+    "source_line": 5491
+  },
+  "DUAL_CHOP": {
+    "name": "Dual Chop",
+    "ids": [
+      780
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_DualChop",
+    "source": "rhh",
+    "source_line": 5425
+  },
+  "DRAGON_HAMMER": {
+    "name": "Dragon Hammer",
+    "ids": [
+      781
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_DragonHammer",
+    "source": "rhh",
+    "source_line": 10455
+  },
+  "LIQUIDATION": {
+    "name": "Liquidation",
+    "ids": [
+      782
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_Liquidation",
+    "source": "rhh",
+    "source_line": 10895
+  },
+  "LEAFAGE": {
+    "name": "Leafage",
+    "ids": [
+      783
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_Leafage",
+    "source": "rhh",
+    "source_line": 9515
+  },
+  "LEAF_TORNADO": {
+    "name": "Leaf Tornado",
+    "ids": [
+      784
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_LeafTornado",
+    "source": "rhh",
+    "source_line": 5524
+  },
+  "NIGHT_DAZE": {
+    "name": "Night Daze",
+    "ids": [
+      785
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_NightDaze",
+    "source": "rhh",
+    "source_line": 5607
+  },
+  "HIGH_HORSEPOWER": {
+    "name": "High Horsepower",
+    "ids": [
+      786
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_HighHorsepower",
+    "source": "rhh",
+    "source_line": 9397
+  },
+  "LUNGE": {
+    "name": "Lunge",
+    "ids": [
+      787
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_Lunge",
+    "source": "rhh",
+    "source_line": 9823
+  },
+  "TROP_KICK": {
+    "name": "Trop Kick",
+    "ids": [
+      788
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_TropKick",
+    "source": "rhh",
+    "source_line": 10354
+  },
+  "FIRE_LASH": {
+    "name": "Fire Lash",
+    "ids": [
+      789
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_FireLash",
+    "source": "rhh",
+    "source_line": 9869
+  },
+  "SPIRIT_BREAK": {
+    "name": "Spirit Break",
+    "ids": [
+      790
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_SpiritBreak",
+    "source": "rhh",
+    "source_line": 12907
+  },
+  "DRUM_BEATING": {
+    "name": "Drum Beating",
+    "ids": [
+      791
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_DrumBeating",
+    "source": "rhh",
+    "source_line": 12428
+  },
+  "BREAKING_SWIPE": {
+    "name": "Breaking Swipe",
+    "ids": [
+      792
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_BreakingSwipe",
+    "source": "rhh",
+    "source_line": 12763
+  },
+  "APPLE_ACID": {
+    "name": "Apple Acid",
+    "ids": [
+      793
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_AppleAcid",
+    "source": "rhh",
+    "source_line": 12824
+  },
+  "FALSE_SURRENDER": {
+    "name": "False Surrender",
+    "ids": [
+      794
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_FalseSurrender",
+    "source": "rhh",
+    "source_line": 13002
+  },
+  "SMART_STRIKE": {
+    "name": "Smart Strike",
+    "ids": [
+      795
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_SmartStrike",
+    "source": "rhh",
+    "source_line": 10034
+  },
+  "PETAL_BLIZZARD": {
+    "name": "Petal Blizzard",
+    "ids": [
+      796
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_PetalBlizzard",
+    "source": "rhh",
+    "source_line": 7250
+  },
+  "WILD_CHARGE": {
+    "name": "Wild Charge",
+    "ids": [
+      797
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_WildCharge",
+    "source": "rhh",
+    "source_line": 5383
+  },
+  "HEAD_CHARGE": {
+    "name": "Head Charge",
+    "ids": [
+      798
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_HeadCharge",
+    "source": "rhh",
+    "source_line": 5713
+  },
+  "BRUTAL_SWING": {
+    "name": "Brutal Swing",
+    "ids": [
+      799
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_BrutalSwing",
+    "source": "rhh",
+    "source_line": 10492
+  },
+  "WATER_SHURIKEN": {
+    "name": "Water Shuriken",
+    "ids": [
+      800
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_WaterShuriken",
+    "source": "rhh",
+    "source_line": 7898
+  },
+  "TAIL_SLAP": {
+    "name": "Tail Slap",
+    "ids": [
+      801
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_TailSlap",
+    "source": "rhh",
+    "source_line": 5659
+  },
+  "PSYCHIC_FANGS": {
+    "name": "Psychic Fangs",
+    "ids": [
+      802
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_PsychicFangs",
+    "source": "rhh",
+    "source_line": 10785
+  },
+  "LEECH_FANG": {
+    "name": "Leech Fang",
+    "ids": [
+      803
+    ],
+    "baseline": "diamond_plus_type_flash",
+    "entry": "CFRU_ANIM_LEECHFANG",
+    "source": "cfru",
+    "source_line": 1921,
+    "credit": "Skeli"
+  },
+  "FLAME_CHARGE": {
+    "name": "Flame Charge",
+    "ids": [
+      804
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_FlameCharge",
+    "source": "rhh",
+    "source_line": 4133
+  },
+  "FROST_BREATH": {
+    "name": "Frost Breath",
+    "ids": [
+      805
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_FrostBreath",
+    "source": "rhh",
+    "source_line": 5261
+  },
+  "HONE_CLAWS": {
+    "name": "Hone Claws",
+    "ids": [
+      806
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_HoneClaws",
+    "source": "rhh",
+    "source_line": 3634
+  },
+  "HORN_LEECH": {
+    "name": "Horn Leech",
+    "ids": [
+      807
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_HornLeech",
+    "source": "rhh",
+    "source_line": 5456
+  },
+  "COIL": {
+    "name": "Coil",
+    "ids": [
+      808
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_Coil",
+    "source": "rhh",
+    "source_line": 4164
+  },
+  "WORK_UP": {
+    "name": "Work Up",
+    "ids": [
+      809
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_WorkUp",
+    "source": "rhh",
+    "source_line": 5331
+  },
+  "QUIVER_DANCE": {
+    "name": "Quiver Dance",
+    "ids": [
+      810
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_QuiverDance",
+    "source": "rhh",
+    "source_line": 3998
+  },
+  "LOW_SWEEP": {
+    "name": "Low Sweep",
+    "ids": [
+      811
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_LowSweep",
+    "source": "rhh",
+    "source_line": 4173
+  },
+  "SNARL": {
+    "name": "Snarl",
+    "ids": [
+      812
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_Snarl",
+    "source": "rhh",
+    "source_line": 6622
+  },
+  "STEAMROLLER": {
+    "name": "Steamroller",
+    "ids": [
+      813
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_Steamroller",
+    "source": "rhh",
+    "source_line": 5553
+  },
+  "STORM_THROW": {
+    "name": "Storm Throw",
+    "ids": [
+      814
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_StormThrow",
+    "source": "rhh",
+    "source_line": 3938
+  },
+  "VENOSHOCK": {
+    "name": "Venoshock",
+    "ids": [
+      815
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_Venoshock",
+    "source": "rhh",
+    "source_line": 3829
+  },
+  "ACID_SPRAY": {
+    "name": "Acid Spray",
+    "ids": [
+      816
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_AcidSpray",
+    "source": "rhh",
+    "source_line": 4183
+  },
+  "FIERY_DANCE": {
+    "name": "Fiery Dance",
+    "ids": [
+      817
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_FieryDance",
+    "source": "rhh",
+    "source_line": 6504
+  },
+  "CLEAR_SMOG": {
+    "name": "Clear Smog",
+    "ids": [
+      818
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_ClearSmog",
+    "source": "rhh",
+    "source_line": 4354
+  },
+  "INFERNO": {
+    "name": "Inferno",
+    "ids": [
+      819
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_Inferno",
+    "source": "rhh",
+    "source_line": 4837
+  },
+  "HEX": {
+    "name": "Hex",
+    "ids": [
+      820
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_Hex",
+    "source": "rhh",
+    "source_line": 4541
+  },
+  "COTTON_GUARD": {
+    "name": "Cotton Guard",
+    "ids": [
+      821
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_CottonGuard",
+    "source": "rhh",
+    "source_line": 5578
+  },
+  "ACROBATICS": {
+    "name": "Acrobatics",
+    "ids": [
+      822
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_Acrobatics",
+    "source": "rhh",
+    "source_line": 4676
+  },
+  "VOLT_SWITCH": {
+    "name": "Volt Switch",
+    "ids": [
+      823
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_VoltSwitch",
+    "source": "rhh",
+    "source_line": 5201
+  },
+  "SHELL_SMASH": {
+    "name": "Shell Smash",
+    "ids": [
+      824
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_ShellSmash",
+    "source": "rhh",
+    "source_line": 4489
+  },
+  "SCALD": {
+    "name": "Scald",
+    "ids": [
+      825
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_Scald",
+    "source": "rhh",
+    "source_line": 4445
+  },
+  "DRAINING_KISS": {
+    "name": "Draining Kiss",
+    "ids": [
+      826
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_DrainingKiss",
+    "source": "rhh",
+    "source_line": 7366
+  },
+  "DISARMING_VOICE": {
+    "name": "Disarming Voice",
+    "ids": [
+      827
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_DisarmingVoice",
+    "source": "rhh",
+    "source_line": 7318
+  },
+  "BOOMBURST": {
+    "name": "Boomburst",
+    "ids": [
+      828
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_Boomburst",
+    "source": "rhh",
+    "source_line": 7654
+  },
+  "SHIFT_GEAR": {
+    "name": "Shift Gear",
+    "ids": [
+      829
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_ShiftGear",
+    "source": "rhh",
+    "source_line": 4588
+  },
+  "STORED_POWER": {
+    "name": "Stored Power",
+    "ids": [
+      830
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_StoredPower",
+    "source": "rhh",
+    "source_line": 4381
+  },
+  "PHANTOM_FORCE": {
+    "name": "Phantom Force",
+    "ids": [
+      831
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_PhantomForce",
+    "source": "rhh",
+    "source_line": 7034
+  },
+  "PLAY_NICE": {
+    "name": "Play Nice",
+    "ids": [
+      832
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_PlayNice",
+    "source": "rhh",
+    "source_line": 7727
+  },
+  "FINAL_GAMBIT": {
+    "name": "Final Gambit",
+    "ids": [
+      833
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_FinalGambit",
+    "source": "rhh",
+    "source_line": 4802
+  },
+  "NUZZLE": {
+    "name": "Nuzzle",
+    "ids": [
+      834
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_Nuzzle",
+    "source": "rhh",
+    "source_line": 8411
+  },
+  "STEELY_HIT": {
+    "name": "Steely Hit",
+    "ids": [
+      835
+    ],
+    "baseline": "diamond_plus_type_flash",
+    "entry": "gBattleAnimMove_IronTail",
+    "source": "firered_alias",
+    "source_line": 25525,
+    "alias": "Move_IRON_TAIL"
+  },
+  "GEAR_GRIND": {
+    "name": "Gear Grind",
+    "ids": [
+      836
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_GearGrind",
+    "source": "rhh",
+    "source_line": 5732
+  },
+  "ORIGIN_PULSE": {
+    "name": "Origin Pulse",
+    "ids": [
+      837
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_OriginPulse",
+    "source": "rhh",
+    "source_line": 8822
+  },
+  "PRECIPICE_BLADES": {
+    "name": "Precipice Blades",
+    "ids": [
+      838
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_PrecipiceBlades",
+    "source": "rhh",
+    "source_line": 8889
+  },
+  "STEAM_ERUPTION": {
+    "name": "Steam Eruption",
+    "ids": [
+      839
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_SteamEruption",
+    "source": "rhh",
+    "source_line": 7810
+  },
+  "DIAMOND_STORM": {
+    "name": "Diamond Storm",
+    "ids": [
+      840
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_DiamondStorm",
+    "source": "rhh",
+    "source_line": 7739
+  },
+  "SLUDGE_WAVE": {
+    "name": "Sludge Wave",
+    "ids": [
+      841
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_SludgeWave",
+    "source": "rhh",
+    "source_line": 3992
+  },
+  "ENTRAINMENT": {
+    "name": "Entrainment",
+    "ids": [
+      842
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_Entrainment",
+    "source": "rhh",
+    "source_line": 4269
+  },
+  "LANDS_WRATH": {
+    "name": "Land’s Wrath",
+    "ids": [
+      843
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_LandsWrath",
+    "source": "rhh",
+    "source_line": 8730
+  },
+  "OBLIVION_WING": {
+    "name": "Oblivion Wing",
+    "ids": [
+      844
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_OblivionWing",
+    "source": "rhh",
+    "source_line": 8487
+  },
+  "GLACIATE": {
+    "name": "Glaciate",
+    "ids": [
+      845
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_Glaciate",
+    "source": "rhh",
+    "source_line": 6369
+  },
+  "BOLT_STRIKE": {
+    "name": "Bolt Strike",
+    "ids": [
+      846
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_BoltStrike",
+    "source": "rhh",
+    "source_line": 6397
+  },
+  "BLUE_FLARE": {
+    "name": "Blue Flare",
+    "ids": [
+      847
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_BlueFlare",
+    "source": "rhh",
+    "source_line": 6436
+  },
+  "V_CREATE": {
+    "name": "V-create",
+    "ids": [
+      848
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_VCreate",
+    "source": "rhh",
+    "source_line": 6714
+  },
+  "NOBLE_ROAR": {
+    "name": "Noble Roar",
+    "ids": [
+      849
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_NobleRoar",
+    "source": "rhh",
+    "source_line": 7124
+  },
+  "DRAGON_ASCENT": {
+    "name": "Dragon Ascent",
+    "ids": [
+      850
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_DragonAscent",
+    "source": "rhh",
+    "source_line": 8943
+  },
+  "CONFIDE": {
+    "name": "Confide",
+    "ids": [
+      851
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_Confide",
+    "source": "rhh",
+    "source_line": 7732
+  },
+  "MYSTICAL_FIRE": {
+    "name": "Mystical Fire",
+    "ids": [
+      852
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_MysticalFire",
+    "source": "rhh",
+    "source_line": 7921
+  },
+  "EERIE_IMPULSE": {
+    "name": "Eerie Impulse",
+    "ids": [
+      853
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_EerieImpulse",
+    "source": "rhh",
+    "source_line": 7999
+  },
+  "HOLD_BACK": {
+    "name": "Hold Back",
+    "ids": [
+      854
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_HoldBack",
+    "source": "rhh",
+    "source_line": 8421
+  },
+  "INFESTATION": {
+    "name": "Infestation",
+    "ids": [
+      855
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_Infestation",
+    "source": "rhh",
+    "source_line": 8442
+  },
+  "POWER_UP_PUNCH": {
+    "name": "Power-Up Punch",
+    "ids": [
+      856
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_PowerUpPunch",
+    "source": "rhh",
+    "source_line": 8473
+  },
+  "THOUSAND_WAVES": {
+    "name": "Thousand Waves",
+    "ids": [
+      857
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_ThousandWaves",
+    "source": "rhh",
+    "source_line": 8605
+  },
+  "PARABOLIC_CHARGE": {
+    "name": "Parabolic Charge",
+    "ids": [
+      858
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_ParabolicCharge",
+    "source": "rhh",
+    "source_line": 7157
+  },
+  "SEARING_SHOT": {
+    "name": "Searing Shot",
+    "ids": [
+      859
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_SearingShot",
+    "source": "rhh",
+    "source_line": 5753
+  },
+  "ACCELEROCK": {
+    "name": "Accelerock",
+    "ids": [
+      860
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_Accelerock",
+    "source": "rhh",
+    "source_line": 10874
+  },
+  "ANCHOR_SHOT": {
+    "name": "Anchor Shot",
+    "ids": [
+      861
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_AnchorShot",
+    "source": "rhh",
+    "source_line": 9780
+  },
+  "CLANGING_SCALES": {
+    "name": "Clanging Scales",
+    "ids": [
+      862
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_ClangingScales",
+    "source": "rhh",
+    "source_line": 10428
+  },
+  "FIRST_IMPRESSION": {
+    "name": "First Impression",
+    "ids": [
+      863
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_FirstImpression",
+    "source": "rhh",
+    "source_line": 9072
+  },
+  "FLEUR_CANNON": {
+    "name": "Fleur Cannon",
+    "ids": [
+      864
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_FleurCannon",
+    "source": "rhh",
+    "source_line": 10734
+  },
+  "ICE_HAMMER": {
+    "name": "Ice Hammer",
+    "ids": [
+      865
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_IceHammer",
+    "source": "rhh",
+    "source_line": 9270
+  },
+  "NATURES_MADNESS": {
+    "name": "Nature’s Madness",
+    "ids": [
+      866
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_NaturesMadness",
+    "source": "rhh",
+    "source_line": 11346
+  },
+  "POWER_TRIP": {
+    "name": "Power Trip",
+    "ids": [
+      867
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_PowerTrip",
+    "source": "rhh",
+    "source_line": 9910
+  },
+  "PRISMATIC_LASER": {
+    "name": "Prismatic Laser",
+    "ids": [
+      868
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_PrismaticLaser",
+    "source": "rhh",
+    "source_line": 10910
+  },
+  "SHADOW_BONE": {
+    "name": "Shadow Bone",
+    "ids": [
+      869
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_ShadowBone",
+    "source": "rhh",
+    "source_line": 10850
+  },
+  "SOLAR_BLADE": {
+    "name": "Solar Blade",
+    "ids": [
+      870
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_SolarBlade",
+    "source": "rhh",
+    "source_line": 9482
+  },
+  "SPIRIT_SHACKLE": {
+    "name": "Spirit Shackle",
+    "ids": [
+      871
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_SpiritShackle",
+    "source": "rhh",
+    "source_line": 9123
+  },
+  "TEARFUL_LOOK": {
+    "name": "Tearful Look",
+    "ids": [
+      872
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_TearfulLook",
+    "source": "rhh",
+    "source_line": 11275
+  },
+  "ZING_ZAP": {
+    "name": "Zing Zap",
+    "ids": [
+      873
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_ZingZap",
+    "source": "rhh",
+    "source_line": 11299
+  },
+  "REFLECT_TYPE": {
+    "name": "Reflect Type",
+    "ids": [
+      874
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_ReflectType",
+    "source": "rhh",
+    "source_line": 4748
+  },
+  "SIMPLE_BEAM": {
+    "name": "Simple Beam",
+    "ids": [
+      875
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_SimpleBeam",
+    "source": "rhh",
+    "source_line": 4227
+  },
+  "SOAK": {
+    "name": "Soak",
+    "ids": [
+      876
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_Soak",
+    "source": "rhh",
+    "source_line": 4100
+  },
+  "MIND_BLOWN": {
+    "name": "Mind Blown",
+    "ids": [
+      877
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_MindBlown",
+    "source": "rhh",
+    "source_line": 11458
+  },
+  "LIGHT_OF_RUIN": {
+    "name": "Light of Ruin",
+    "ids": [
+      878
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_LightOfRuin",
+    "source": "rhh",
+    "source_line": 8767
+  },
+  "DOUBLE_IRON_BASH": {
+    "name": "Double Iron Bash",
+    "ids": [
+      879
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_DoubleIronBash",
+    "source": "rhh",
+    "source_line": 12049
+  },
+  "CELEBRATE": {
+    "name": "Celebrate",
+    "ids": [
+      880
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_Celebrate",
+    "source": "rhh",
+    "source_line": 8345
+  },
+  "HOLD_HANDS": {
+    "name": "Hold Hands",
+    "ids": [
+      881
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_HoldHands",
+    "source": "rhh",
+    "source_line": 8354
+  },
+  "MAGIC_POWDER": {
+    "name": "Magic Powder",
+    "ids": [
+      882
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_MagicPowder",
+    "source": "rhh",
+    "source_line": 12235
+  },
+  "SNAP_TRAP": {
+    "name": "Snap Trap",
+    "ids": [
+      883
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_SnapTrap",
+    "source": "rhh",
+    "source_line": 12485
+  },
+  "PYRO_BALL": {
+    "name": "Pyro Ball",
+    "ids": [
+      884
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_PyroBall",
+    "source": "rhh",
+    "source_line": 12505
+  },
+  "BRANCH_POKE": {
+    "name": "Branch Poke",
+    "ids": [
+      885
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_BranchPoke",
+    "source": "rhh",
+    "source_line": 12791
+  },
+  "OVERDRIVE": {
+    "name": "Overdrive",
+    "ids": [
+      886
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_Overdrive",
+    "source": "rhh",
+    "source_line": 12801
+  },
+  "GRAV_APPLE": {
+    "name": "Grav Apple",
+    "ids": [
+      887
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_GravApple",
+    "source": "rhh",
+    "source_line": 12858
+  },
+  "STRANGE_STEAM": {
+    "name": "Strange Steam",
+    "ids": [
+      888
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_StrangeSteam",
+    "source": "rhh",
+    "source_line": 12930
+  },
+  "METEOR_ASSAULT": {
+    "name": "Meteor Assault",
+    "ids": [
+      889
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_MeteorAssault",
+    "source": "rhh",
+    "source_line": 13038
+  },
+  "ETERNABEAM": {
+    "name": "Eternabeam",
+    "ids": [
+      890
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_Eternabeam",
+    "source": "rhh",
+    "source_line": 13074
+  },
+  "STEEL_BEAM": {
+    "name": "Steel Beam",
+    "ids": [
+      891
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_SteelBeam",
+    "source": "rhh",
+    "source_line": 13153
+  },
+  "SKITTER_SMACK": {
+    "name": "Skitter Smack",
+    "ids": [
+      892
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_SkitterSmack",
+    "source": "rhh",
+    "source_line": 13629
+  },
+  "FLIP_TURN": {
+    "name": "Flip Turn",
+    "ids": [
+      893
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_FlipTurn",
+    "source": "rhh",
+    "source_line": 13828
+  },
+  "DUAL_WINGBEAT": {
+    "name": "Dual Wingbeat",
+    "ids": [
+      894
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_DualWingbeat",
+    "source": "rhh",
+    "source_line": 13889
+  },
+  "SCORCHING_SANDS": {
+    "name": "Scorching Sands",
+    "ids": [
+      895
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_ScorchingSands",
+    "source": "rhh",
+    "source_line": 13943
+  },
+  "WICKED_BLOW": {
+    "name": "Wicked Blow",
+    "ids": [
+      896
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_WickedBlow",
+    "source": "rhh",
+    "source_line": 14005
+  },
+  "SURGING_STRIKES": {
+    "name": "Surging Strikes",
+    "ids": [
+      897
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_SurgingStrikes",
+    "source": "rhh",
+    "source_line": 14062
+  },
+  "FREEZING_GLARE": {
+    "name": "Freezing Glare",
+    "ids": [
+      898
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_FreezingGlare",
+    "source": "rhh",
+    "source_line": 14189
+  },
+  "THUNDEROUS_KICK": {
+    "name": "Thunderous Kick",
+    "ids": [
+      899
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_ThunderousKick",
+    "source": "rhh",
+    "source_line": 14281
+  },
+  "FIERY_WRATH": {
+    "name": "Fiery Wrath",
+    "ids": [
+      900
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_FieryWrath",
+    "source": "rhh",
+    "source_line": 14204
+  },
+  "THUNDER_CAGE": {
+    "name": "Thunder Cage",
+    "ids": [
+      901
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_ThunderCage",
+    "source": "rhh",
+    "source_line": 14106
+  },
+  "DRAGON_ENERGY": {
+    "name": "Dragon Energy",
+    "ids": [
+      902
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_DragonEnergy",
+    "source": "rhh",
+    "source_line": 14132
+  },
+  "ASTRAL_BARRAGE": {
+    "name": "Astral Barrage",
+    "ids": [
+      903
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_AstralBarrage",
+    "source": "rhh",
+    "source_line": 14336
+  },
+  "GLACIAL_LANCE": {
+    "name": "Glacial Lance",
+    "ids": [
+      904
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_GlacialLance",
+    "source": "rhh",
+    "source_line": 14314
+  },
+  "DRAGON_TAIL": {
+    "name": "Dragon Tail",
+    "ids": [
+      905
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_DragonTail",
+    "source": "rhh",
+    "source_line": 5298
+  },
+  "CIRCLE_THROW": {
+    "name": "Circle Throw",
+    "ids": [
+      906
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_CircleThrow",
+    "source": "rhh",
+    "source_line": 4597
+  },
+  "PSYSHOCK": {
+    "name": "Psyshock",
+    "ids": [
+      907
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_Psyshock",
+    "source": "rhh",
+    "source_line": 3756
+  },
+  "PSYSTRIKE": {
+    "name": "Psystrike",
+    "ids": [
+      908
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_Psystrike",
+    "source": "rhh",
+    "source_line": 5642
+  },
+  "HEAVY_SLAM": {
+    "name": "Heavy Slam",
+    "ids": [
+      909
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_HeavySlam",
+    "source": "rhh",
+    "source_line": 4015
+  },
+  "SYNCHRONOISE": {
+    "name": "Synchronoise",
+    "ids": [
+      910
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_Synchronoise",
+    "source": "rhh",
+    "source_line": 4043
+  },
+  "ELECTRO_BALL": {
+    "name": "Electro Ball",
+    "ids": [
+      911
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_ElectroBall",
+    "source": "rhh",
+    "source_line": 4076
+  },
+  "FOUL_PLAY": {
+    "name": "Foul Play",
+    "ids": [
+      912
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_FoulPlay",
+    "source": "rhh",
+    "source_line": 4208
+  },
+  "HEAT_CRASH": {
+    "name": "Heat Crash",
+    "ids": [
+      913
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_HeatCrash",
+    "source": "rhh",
+    "source_line": 5503
+  },
+  "SECRET_SWORD": {
+    "name": "Secret Sword",
+    "ids": [
+      914
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_SecretSword",
+    "source": "rhh",
+    "source_line": 6344
+  },
+  "SPEED_SWAP": {
+    "name": "Speed Swap",
+    "ids": [
+      915
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_SpeedSwap",
+    "source": "rhh",
+    "source_line": 10003
+  },
+  "GUARD_SPLIT": {
+    "name": "Guard Split",
+    "ids": [
+      916
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_GuardSplit",
+    "source": "rhh",
+    "source_line": 3698
+  },
+  "POWER_SPLIT": {
+    "name": "Power Split",
+    "ids": [
+      917
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_PowerSplit",
+    "source": "rhh",
+    "source_line": 3721
+  },
+  "BODY_PRESS": {
+    "name": "Body Press",
+    "ids": [
+      918
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_BodyPress",
+    "source": "rhh",
+    "source_line": 12410
+  },
+  "ELECTRIC_TERRAIN": {
+    "name": "Electric Terrain",
+    "ids": [
+      919
+    ],
+    "baseline": "diamond_plus_type_flash",
+    "entry": "gBattleAnimMove_ElectricTerrain",
+    "source": "rhh",
+    "source_line": 8289
+  },
+  "GRASSY_TERRAIN": {
+    "name": "Grassy Terrain",
+    "ids": [
+      920
+    ],
+    "baseline": "diamond_plus_type_flash",
+    "entry": "gBattleAnimMove_GrassyTerrain",
+    "source": "rhh",
+    "source_line": 7451
+  },
+  "MISTY_TERRAIN": {
+    "name": "Misty Terrain",
+    "ids": [
+      921
+    ],
+    "baseline": "diamond_plus_type_flash",
+    "entry": "gBattleAnimMove_MistyTerrain",
+    "source": "rhh",
+    "source_line": 7474
+  },
+  "PSYCHIC_TERRAIN": {
+    "name": "Psychic Terrain",
+    "ids": [
+      922
+    ],
+    "baseline": "diamond_plus_type_flash",
+    "entry": "gBattleAnimMove_PsychicTerrain",
+    "source": "rhh",
+    "source_line": 9800
+  },
+  "RISING_VOLTAGE": {
+    "name": "Rising Voltage",
+    "ids": [
+      923
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_RisingVoltage",
+    "source": "rhh",
+    "source_line": 13479
+  },
+  "HURRICANE": {
+    "name": "Hurricane",
+    "ids": [
+      924
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_Hurricane",
+    "source": "rhh",
+    "source_line": 5677
+  },
+  "FLAME_BURST": {
+    "name": "Flame Burst",
+    "ids": [
+      925
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_FlameBurst",
+    "source": "rhh",
+    "source_line": 3961
+  },
+  "HEAL_PULSE": {
+    "name": "Heal Pulse",
+    "ids": [
+      926
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_HealPulse",
+    "source": "rhh",
+    "source_line": 4513
+  },
+  "INCINERATE": {
+    "name": "Incinerate",
+    "ids": [
+      927
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_Incinerate",
+    "source": "rhh",
+    "source_line": 4621
+  },
+  "FREEZE_SHOCK": {
+    "name": "Freeze Shock",
+    "ids": [
+      928
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_FreezeShock",
+    "source": "rhh",
+    "source_line": 6523
+  },
+  "ICE_BURN": {
+    "name": "Ice Burn",
+    "ids": [
+      929
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_IceBurn",
+    "source": "rhh",
+    "source_line": 6560
+  },
+  "FELL_STINGER": {
+    "name": "Fell Stinger",
+    "ids": [
+      930
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_FellStinger",
+    "source": "rhh",
+    "source_line": 7015
+  },
+  "TOPSY_TURVY": {
+    "name": "Topsy-Turvy",
+    "ids": [
+      931
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_TopsyTurvy",
+    "source": "rhh",
+    "source_line": 7350
+  },
+  "BURN_UP": {
+    "name": "Burn Up",
+    "ids": [
+      932
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_BurnUp",
+    "source": "rhh",
+    "source_line": 9947
+  },
+  "FLORAL_HEALING": {
+    "name": "Floral Healing",
+    "ids": [
+      933
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_FloralHealing",
+    "source": "rhh",
+    "source_line": 9297
+  },
+  "POLLEN_PUFF": {
+    "name": "Pollen Puff",
+    "ids": [
+      934
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_PollenPuff",
+    "source": "rhh",
+    "source_line": 9676
+  },
+  "SHORE_UP": {
+    "name": "Shore Up",
+    "ids": [
+      935
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_ShoreUp",
+    "source": "rhh",
+    "source_line": 9064
+  },
+  "SPARKLING_ARIA": {
+    "name": "Sparkling Aria",
+    "ids": [
+      936
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_SparklingAria",
+    "source": "rhh",
+    "source_line": 9181
+  },
+  "STRENGTH_SAP": {
+    "name": "Strength Sap",
+    "ids": [
+      937
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_StrengthSap",
+    "source": "rhh",
+    "source_line": 9420
+  },
+  "TOXIC_THREAD": {
+    "name": "Toxic Thread",
+    "ids": [
+      938
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_ToxicThread",
+    "source": "rhh",
+    "source_line": 9539
+  },
+  "AROMATIC_MIST": {
+    "name": "Aromatic Mist",
+    "ids": [
+      939
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_AromaticMist",
+    "source": "rhh",
+    "source_line": 7983
+  },
+  "VENOM_DRENCH": {
+    "name": "Venom Drench",
+    "ids": [
+      940
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_VenomDrench",
+    "source": "rhh",
+    "source_line": 8038
+  },
+  "HAPPY_HOUR": {
+    "name": "Happy Hour",
+    "ids": [
+      941
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_HappyHour",
+    "source": "rhh",
+    "source_line": 8254
+  },
+  "DYNAMAX_CANNON": {
+    "name": "Dynamax Cannon",
+    "ids": [
+      942
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_DynamaxCannon",
+    "source": "rhh",
+    "source_line": 12078
+  },
+  "JAW_LOCK": {
+    "name": "Jaw Lock",
+    "ids": [
+      943
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_JawLock",
+    "source": "rhh",
+    "source_line": 12151
+  },
+  "NO_RETREAT": {
+    "name": "No Retreat",
+    "ids": [
+      944
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_NoRetreat",
+    "source": "rhh",
+    "source_line": 12204
+  },
+  "CLANGOROUS_SOUL": {
+    "name": "Clangorous Soul",
+    "ids": [
+      945
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_ClangorousSoul",
+    "source": "rhh",
+    "source_line": 12377
+  },
+  "DECORATE": {
+    "name": "Decorate",
+    "ids": [
+      946
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "CFRU_ANIM_DECORATE",
+    "source": "cfru",
+    "source_line": 16685,
+    "credit": "Skeli"
+  },
+  "BEHEMOTH_BLADE": {
+    "name": "Behemoth Blade",
+    "ids": [
+      947
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_BehemothBlade",
+    "source": "rhh",
+    "source_line": 12531
+  },
+  "BEHEMOTH_BASH": {
+    "name": "Behemoth Bash",
+    "ids": [
+      948
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_BehemothBash",
+    "source": "rhh",
+    "source_line": 12634
+  },
+  "STEEL_ROLLER": {
+    "name": "Steel Roller",
+    "ids": [
+      949
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_SteelRoller",
+    "source": "rhh",
+    "source_line": 13318
+  },
+  "SCALE_SHOT": {
+    "name": "Scale Shot",
+    "ids": [
+      950
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_ScaleShot",
+    "source": "rhh",
+    "source_line": 13337
+  },
+  "MISTY_EXPLOSION": {
+    "name": "Misty Explosion",
+    "ids": [
+      951
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_MistyExplosion",
+    "source": "rhh",
+    "source_line": 13452
+  },
+  "BURNING_JEALOUSY": {
+    "name": "Burning Jealousy",
+    "ids": [
+      952
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_BurningJealousy",
+    "source": "rhh",
+    "source_line": 13673
+  },
+  "POLTERGEIST": {
+    "name": "Poltergeist",
+    "ids": [
+      953
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_Poltergeist",
+    "source": "rhh",
+    "source_line": 13761
+  },
+  "CORROSIVE_GAS": {
+    "name": "Corrosive Gas",
+    "ids": [
+      954
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_CorrosiveGas",
+    "source": "rhh",
+    "source_line": 13794
+  },
+  "COACHING": {
+    "name": "Coaching",
+    "ids": [
+      955
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_Coaching",
+    "source": "rhh",
+    "source_line": 13818
+  },
+  "TRIPLE_AXEL": {
+    "name": "Triple Axel",
+    "ids": [
+      956
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_TripleAxel",
+    "source": "rhh",
+    "source_line": 13848
+  },
+  "EERIE_SPELL": {
+    "name": "Eerie Spell",
+    "ids": [
+      957
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_EerieSpell",
+    "source": "rhh",
+    "source_line": 14461
+  },
+  "RETALIATE": {
+    "name": "Retaliate",
+    "ids": [
+      958
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_Retaliate",
+    "source": "rhh",
+    "source_line": 4782
+  },
+  "FREEZE_DRY": {
+    "name": "Freeze-Dry",
+    "ids": [
+      959
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_FreezeDry",
+    "source": "rhh",
+    "source_line": 7294
+  },
+  "CHIP_AWAY": {
+    "name": "Chip Away",
+    "ids": [
+      960
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_ChipAway",
+    "source": "rhh",
+    "source_line": 4337
+  },
+  "HYPERSPACE_HOLE": {
+    "name": "Hyperspace Hole",
+    "ids": [
+      961
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_HyperspaceHole",
+    "source": "rhh",
+    "source_line": 7849
+  },
+  "HYPERSPACE_FURY": {
+    "name": "Hyperspace Fury",
+    "ids": [
+      962
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_HyperspaceFury",
+    "source": "rhh",
+    "source_line": 8981
+  },
+  "AUTOTOMIZE": {
+    "name": "Autotomize",
+    "ids": [
+      963
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_Autotomize",
+    "source": "rhh",
+    "source_line": 3855
+  },
+  "SACRED_SWORD": {
+    "name": "Sacred Sword",
+    "ids": [
+      964
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_SacredSword",
+    "source": "rhh",
+    "source_line": 5469
+  },
+  "FUSION_FLARE": {
+    "name": "Fusion Flare",
+    "ids": [
+      965
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_FusionFlare",
+    "source": "rhh",
+    "source_line": 6790
+  },
+  "FUSION_BOLT": {
+    "name": "Fusion Bolt",
+    "ids": [
+      966
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_FusionBolt",
+    "source": "rhh",
+    "source_line": 6842
+  },
+  "DARKEST_LARIAT": {
+    "name": "Darkest Lariat",
+    "ids": [
+      967
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_DarkestLariat",
+    "source": "rhh",
+    "source_line": 9145
+  },
+  "LASER_FOCUS": {
+    "name": "Laser Focus",
+    "ids": [
+      968
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_LaserFocus",
+    "source": "rhh",
+    "source_line": 9579
+  },
+  "MOONGEIST_BEAM": {
+    "name": "Moongeist Beam",
+    "ids": [
+      969
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_MoongeistBeam",
+    "source": "rhh",
+    "source_line": 11200
+  },
+  "PURIFY": {
+    "name": "Purify",
+    "ids": [
+      970
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_Purify",
+    "source": "rhh",
+    "source_line": 10066
+  },
+  "REVELATION_DANCE": {
+    "name": "Revelation Dance",
+    "ids": [
+      971
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_RevelationDance",
+    "source": "rhh",
+    "source_line": 10091
+  },
+  "SUNSTEEL_STRIKE": {
+    "name": "Sunsteel Strike",
+    "ids": [
+      972
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_SunsteelStrike",
+    "source": "rhh",
+    "source_line": 11139
+  },
+  "THROAT_CHOP": {
+    "name": "Throat Chop",
+    "ids": [
+      973
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_ThroatChop",
+    "source": "rhh",
+    "source_line": 9644
+  },
+  "MAGIC_ROOM": {
+    "name": "Magic Room",
+    "ids": [
+      974
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_MagicRoom",
+    "source": "rhh",
+    "source_line": 3916
+  },
+  "WONDER_ROOM": {
+    "name": "Wonder Room",
+    "ids": [
+      975
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_WonderRoom",
+    "source": "rhh",
+    "source_line": 3744
+  },
+  "BESTOW": {
+    "name": "Bestow",
+    "ids": [
+      976
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_Bestow",
+    "source": "rhh",
+    "source_line": 4826
+  },
+  "ION_DELUGE": {
+    "name": "Ion Deluge",
+    "ids": [
+      977
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_IonDeluge",
+    "source": "rhh",
+    "source_line": 7144
+  },
+  "PLASMA_FISTS": {
+    "name": "Plasma Fists",
+    "ids": [
+      978
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_PlasmaFists",
+    "source": "rhh",
+    "source_line": 11510
+  },
+  "ELECTRIFY": {
+    "name": "Electrify",
+    "ids": [
+      979
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_Electrify",
+    "source": "rhh",
+    "source_line": 7504
+  },
+  "TAR_SHOT": {
+    "name": "Tar Shot",
+    "ids": [
+      980
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_TarShot",
+    "source": "rhh",
+    "source_line": 12212
+  },
+  "BOLT_BEAK": {
+    "name": "Bolt Beak",
+    "ids": [
+      981
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_BoltBeak",
+    "source": "rhh",
+    "source_line": 12273
+  },
+  "FISHIOUS_REND": {
+    "name": "Fishious Rend",
+    "ids": [
+      982
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_FishiousRend",
+    "source": "rhh",
+    "source_line": 12322
+  },
+  "LIFE_DEW": {
+    "name": "Life Dew",
+    "ids": [
+      983
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_LifeDew",
+    "source": "rhh",
+    "source_line": 12960
+  },
+  "TERRAIN_PULSE": {
+    "name": "Terrain Pulse",
+    "ids": [
+      984
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_TerrainPulse",
+    "source": "rhh",
+    "source_line": 13547
+  },
+  "JUNGLE_HEALING": {
+    "name": "Jungle Healing",
+    "ids": [
+      985
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_JungleHealing",
+    "source": "rhh",
+    "source_line": 13965
+  },
+  "GEOMANCY": {
+    "name": "Geomancy",
+    "ids": [
+      986
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_Geomancy",
+    "source": "rhh",
+    "source_line": 8103
+  },
+  "FLOWER_SHIELD": {
+    "name": "Flower Shield",
+    "ids": [
+      987
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_FlowerShield",
+    "source": "rhh",
+    "source_line": 7439
+  },
+  "ROTOTILLER": {
+    "name": "Rototiller",
+    "ids": [
+      988
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_Rototiller",
+    "source": "rhh",
+    "source_line": 6963
+  },
+  "STICKY_WEB": {
+    "name": "Sticky Web",
+    "ids": [
+      989
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_StickyWeb",
+    "source": "rhh",
+    "source_line": 6979
+  },
+  "ROUND": {
+    "name": "Round",
+    "ids": [
+      990
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_Round",
+    "source": "rhh",
+    "source_line": 4297
+  },
+  "SMACK_DOWN": {
+    "name": "Smack Down",
+    "ids": [
+      991
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_SmackDown",
+    "source": "rhh",
+    "source_line": 3928
+  },
+  "KINGS_SHIELD": {
+    "name": "King’s Shield",
+    "ids": [
+      992
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_KingsShield",
+    "source": "rhh",
+    "source_line": 7723
+  },
+  "ECHOED_VOICE": {
+    "name": "Echoed Voice",
+    "ids": [
+      993
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_EchoedVoice",
+    "source": "rhh",
+    "source_line": 4318
+  },
+  "CORE_ENFORCER": {
+    "name": "Core Enforcer",
+    "ids": [
+      994
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_CoreEnforcer",
+    "source": "rhh",
+    "source_line": 10140
+  },
+  "SPIKY_SHIELD": {
+    "name": "Spiky Shield",
+    "ids": [
+      995
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_SpikyShield",
+    "source": "rhh",
+    "source_line": 7950
+  },
+  "THOUSAND_ARROWS": {
+    "name": "Thousand Arrows",
+    "ids": [
+      996
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_ThousandArrows",
+    "source": "rhh",
+    "source_line": 8524
+  },
+  "AURORA_VEIL": {
+    "name": "Aurora Veil",
+    "ids": [
+      997
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_AuroraVeil",
+    "source": "rhh",
+    "source_line": 10525
+  },
+  "BANEFUL_BUNKER": {
+    "name": "Baneful Bunker",
+    "ids": [
+      998
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_BanefulBunker",
+    "source": "rhh",
+    "source_line": 9099
+  },
+  "GEAR_UP": {
+    "name": "Gear Up",
+    "ids": [
+      999
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_GearUp",
+    "source": "rhh",
+    "source_line": 9593
+  },
+  "SPECTRAL_THIEF": {
+    "name": "Spectral Thief",
+    "ids": [
+      1000
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_SpectralThief",
+    "source": "rhh",
+    "source_line": 11027
+  },
+  "STOMPING_TANTRUM": {
+    "name": "Stomping Tantrum",
+    "ids": [
+      1001
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_StompingTantrum",
+    "source": "rhh",
+    "source_line": 10817
+  },
+  "CRAFTY_SHIELD": {
+    "name": "Crafty Shield",
+    "ids": [
+      1002
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_CraftyShield",
+    "source": "rhh",
+    "source_line": 7385
+  },
+  "MAT_BLOCK": {
+    "name": "Mat Block",
+    "ids": [
+      1003
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_MatBlock",
+    "source": "rhh",
+    "source_line": 6905
+  },
+  "QUICK_GUARD": {
+    "name": "Quick Guard",
+    "ids": [
+      1004
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_QuickGuard",
+    "source": "rhh",
+    "source_line": 4409
+  },
+  "WIDE_GUARD": {
+    "name": "Wide Guard",
+    "ids": [
+      1005
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_WideGuard",
+    "source": "rhh",
+    "source_line": 3654
+  },
+  "MAGNETIC_FLUX": {
+    "name": "Magnetic Flux",
+    "ids": [
+      1006
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_MagneticFlux",
+    "source": "rhh",
+    "source_line": 8225
+  },
+  "PHOTON_GEYSER": {
+    "name": "Photon Geyser",
+    "ids": [
+      1007
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_PhotonGeyser",
+    "source": "rhh",
+    "source_line": 11589
+  },
+  "FAIRY_LOCK": {
+    "name": "Fairy Lock",
+    "ids": [
+      1008
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_FairyLock",
+    "source": "rhh",
+    "source_line": 7703
+  },
+  "AFTER_YOU": {
+    "name": "After You",
+    "ids": [
+      1009
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_AfterYou",
+    "source": "rhh",
+    "source_line": 4284
+  },
+  "QUASH": {
+    "name": "Quash",
+    "ids": [
+      1010
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_Quash",
+    "source": "rhh",
+    "source_line": 4660
+  },
+  "OCTOLOCK": {
+    "name": "Octolock",
+    "ids": [
+      1011
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_Octolock",
+    "source": "rhh",
+    "source_line": 12264
+  },
+  "COURT_CHANGE": {
+    "name": "Court Change",
+    "ids": [
+      1012
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "CFRU_ANIM_COURT_CHANGE",
+    "source": "cfru",
+    "source_line": 16550,
+    "credit": "Skeli"
+  },
+  "OBSTRUCT": {
+    "name": "Obstruct",
+    "ids": [
+      1013
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_Obstruct",
+    "source": "rhh",
+    "source_line": 12984
+  },
+  "EXPANDING_FORCE": {
+    "name": "Expanding Force",
+    "ids": [
+      1014
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_ExpandingForce",
+    "source": "rhh",
+    "source_line": 13210
+  },
+  "METEOR_BEAM": {
+    "name": "Meteor Beam",
+    "ids": [
+      1015
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_MeteorBeam",
+    "source": "rhh",
+    "source_line": 13351
+  },
+  "SHELL_SIDE_ARM": {
+    "name": "Shell Side Arm",
+    "ids": [
+      1016
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "CFRU_ANIM_SHELL_SIDE_ARM",
+    "source": "cfru",
+    "source_line": 17794,
+    "credit": "Skeli"
+  },
+  "GRASSY_GLIDE": {
+    "name": "Grassy Glide",
+    "ids": [
+      1017
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_GrassyGlide",
+    "source": "rhh",
+    "source_line": 13467
+  },
+  "LASH_OUT": {
+    "name": "Lash Out",
+    "ids": [
+      1018
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_LashOut",
+    "source": "rhh",
+    "source_line": 13724
+  },
+  "RAGE_POWDER": {
+    "name": "Rage Powder",
+    "ids": [
+      1019
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_RagePowder",
+    "source": "rhh",
+    "source_line": 3879
+  },
+  "TECHNO_BLAST": {
+    "name": "Techno Blast",
+    "ids": [
+      1020
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_TechnoBlast",
+    "source": "rhh",
+    "source_line": 5834
+  },
+  "RELIC_SONG": {
+    "name": "Relic Song",
+    "ids": [
+      1021
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_RelicSong",
+    "source": "rhh",
+    "source_line": 6267
+  },
+  "PARTING_SHOT": {
+    "name": "Parting Shot",
+    "ids": [
+      1022
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_PartingShot",
+    "source": "rhh",
+    "source_line": 7333
+  },
+  "BEAK_BLAST": {
+    "name": "Beak Blast",
+    "ids": [
+      1023
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_BeakBlast",
+    "source": "rhh",
+    "source_line": 10407
+  },
+  "MULTI_ATTACK": {
+    "name": "Multi-Attack",
+    "ids": [
+      1024
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_MultiAttack",
+    "source": "rhh",
+    "source_line": 11423
+  },
+  "SHELL_TRAP": {
+    "name": "Shell Trap",
+    "ids": [
+      1025
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_ShellTrap",
+    "source": "rhh",
+    "source_line": 10563
+  },
+  "SPOTLIGHT": {
+    "name": "Spotlight",
+    "ids": [
+      1026
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_Spotlight",
+    "source": "rhh",
+    "source_line": 9527
+  },
+  "GRASS_PLEDGE": {
+    "name": "Grass Pledge",
+    "ids": [
+      1027
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_GrassPledge",
+    "source": "rhh",
+    "source_line": 5096
+  },
+  "FIRE_PLEDGE": {
+    "name": "Fire Pledge",
+    "ids": [
+      1028
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_FirePledge",
+    "source": "rhh",
+    "source_line": 4998
+  },
+  "WATER_PLEDGE": {
+    "name": "Water Pledge",
+    "ids": [
+      1029
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_WaterPledge",
+    "source": "rhh",
+    "source_line": 4880
+  },
+  "BELCH": {
+    "name": "Belch",
+    "ids": [
+      1030
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_Belch",
+    "source": "rhh",
+    "source_line": 6933
+  },
+  "FLYING_PRESS": {
+    "name": "Flying Press",
+    "ids": [
+      1031
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_FlyingPress",
+    "source": "rhh",
+    "source_line": 6874
+  },
+  "POWDER": {
+    "name": "Powder",
+    "ids": [
+      1032
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_Powder",
+    "source": "rhh",
+    "source_line": 8084
+  },
+  "TELEKINESIS": {
+    "name": "Telekinesis",
+    "ids": [
+      1033
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_Telekinesis",
+    "source": "rhh",
+    "source_line": 3899
+  },
+  "TRICK_OR_TREAT": {
+    "name": "Trick-or-Treat",
+    "ids": [
+      1034
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_TrickOrTreat",
+    "source": "rhh",
+    "source_line": 7102
+  },
+  "FORESTS_CURSE": {
+    "name": "Forest’s Curse",
+    "ids": [
+      1035
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_ForestsCurse",
+    "source": "rhh",
+    "source_line": 7214
+  },
+  "INSTRUCT": {
+    "name": "Instruct",
+    "ids": [
+      1036
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_Instruct",
+    "source": "rhh",
+    "source_line": 10372
+  },
+  "SKY_DROP": {
+    "name": "Sky Drop",
+    "ids": [
+      1037
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_SkyDrop",
+    "source": "rhh",
+    "source_line": 4560
+  },
+  "SNIPE_SHOT": {
+    "name": "Snipe Shot",
+    "ids": [
+      1038
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_SnipeShot",
+    "source": "rhh",
+    "source_line": 12135
+  },
+  "STUFF_CHEEKS": {
+    "name": "Stuff Cheeks",
+    "ids": [
+      1039
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_StuffCheeks",
+    "source": "rhh",
+    "source_line": 12170
+  },
+  "DRAGON_DARTS": {
+    "name": "Dragon Darts",
+    "ids": [
+      1040
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_DragonDarts",
+    "source": "rhh",
+    "source_line": 12242
+  },
+  "TEATIME": {
+    "name": "Teatime",
+    "ids": [
+      1041
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_Teatime",
+    "source": "rhh",
+    "source_line": 12252
+  },
+  "AURA_WHEEL": {
+    "name": "Aura Wheel",
+    "ids": [
+      1042
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_AuraWheel",
+    "source": "rhh",
+    "source_line": 12718
+  },
+  "DIRE_CLAW": {
+    "name": "Dire Claw",
+    "ids": [
+      1043
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_DireClaw",
+    "source": "rhh",
+    "source_line": 14502
+  },
+  "PSYSHIELD_BASH": {
+    "name": "Psyshield Bash",
+    "ids": [
+      1044
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_PsyshieldBash",
+    "source": "rhh",
+    "source_line": 14520
+  },
+  "POWER_SHIFT": {
+    "name": "Power Shift",
+    "ids": [
+      1045
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_PowerShift",
+    "source": "rhh",
+    "source_line": 14546
+  },
+  "STONE_AXE": {
+    "name": "Stone Axe",
+    "ids": [
+      1046
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_StoneAxe",
+    "source": "rhh",
+    "source_line": 14559
+  },
+  "MYSTICAL_POWER": {
+    "name": "Mystical Power",
+    "ids": [
+      1047
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_MysticalPower",
+    "source": "rhh",
+    "source_line": 14622
+  },
+  "RAGING_FURY": {
+    "name": "Raging Fury",
+    "ids": [
+      1048
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_RagingFury",
+    "source": "rhh",
+    "source_line": 14673
+  },
+  "WAVE_CRASH": {
+    "name": "Wave Crash",
+    "ids": [
+      1049
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_WaveCrash",
+    "source": "rhh",
+    "source_line": 14688
+  },
+  "CHLOROBLAST": {
+    "name": "Chloroblast",
+    "ids": [
+      1050
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_Chloroblast",
+    "source": "rhh",
+    "source_line": 14705
+  },
+  "MOUNTAIN_GALE": {
+    "name": "Mountain Gale",
+    "ids": [
+      1051
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_MountainGale",
+    "source": "rhh",
+    "source_line": 14763
+  },
+  "VICTORY_DANCE": {
+    "name": "Victory Dance",
+    "ids": [
+      1052
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_VictoryDance",
+    "source": "rhh",
+    "source_line": 14791
+  },
+  "HEADLONG_RUSH": {
+    "name": "Headlong Rush",
+    "ids": [
+      1053
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_HeadlongRush",
+    "source": "rhh",
+    "source_line": 14804
+  },
+  "BARB_BARRAGE": {
+    "name": "Barb Barrage",
+    "ids": [
+      1054
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_BarbBarrage",
+    "source": "rhh",
+    "source_line": 14886
+  },
+  "ESPER_WING": {
+    "name": "Esper Wing",
+    "ids": [
+      1055
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_EsperWing",
+    "source": "rhh",
+    "source_line": 14915
+  },
+  "BITTER_MALICE": {
+    "name": "Bitter Malice",
+    "ids": [
+      1056
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_BitterMalice",
+    "source": "rhh",
+    "source_line": 14949
+  },
+  "SHELTER": {
+    "name": "Shelter",
+    "ids": [
+      1057
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_Shelter",
+    "source": "rhh",
+    "source_line": 14979
+  },
+  "TRIPLE_ARROWS": {
+    "name": "Triple Arrows",
+    "ids": [
+      1058
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_TripleArrows",
+    "source": "rhh",
+    "source_line": 14992
+  },
+  "INFERNAL_PARADE": {
+    "name": "Infernal Parade",
+    "ids": [
+      1059
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_InfernalParade",
+    "source": "rhh",
+    "source_line": 15023
+  },
+  "CEASELESS_EDGE": {
+    "name": "Ceaseless Edge",
+    "ids": [
+      1060
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_CeaselessEdge",
+    "source": "rhh",
+    "source_line": 15066
+  },
+  "BLEAKWIND_STORM": {
+    "name": "Bleakwind Storm",
+    "ids": [
+      1061
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_BleakwindStorm",
+    "source": "rhh",
+    "source_line": 15102
+  },
+  "WILDBOLT_STORM": {
+    "name": "Wildbolt Storm",
+    "ids": [
+      1062
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_WildboltStorm",
+    "source": "rhh",
+    "source_line": 15139
+  },
+  "SANDSEAR_STORM": {
+    "name": "Sandsear Storm",
+    "ids": [
+      1063
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_SandsearStorm",
+    "source": "rhh",
+    "source_line": 15182
+  },
+  "SPRINGTIDE_STORM": {
+    "name": "Springtide Storm",
+    "ids": [
+      1064
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_SpringtideStorm",
+    "source": "rhh",
+    "source_line": 14586
+  },
+  "LUNAR_BLESSING": {
+    "name": "Lunar Blessing",
+    "ids": [
+      1065
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_LunarBlessing",
+    "source": "rhh",
+    "source_line": 15221
+  },
+  "TAKE_HEART": {
+    "name": "Take Heart",
+    "ids": [
+      1066
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_TakeHeart",
+    "source": "rhh",
+    "source_line": 15250
+  },
+  "BREAKNECK_BLITZ": {
+    "name": "Breakneck Blitz",
+    "ids": [
+      1100,
+      1101
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_BreakneckBlitz",
+    "source": "rhh",
+    "source_line": 29486
+  },
+  "ALL_OUT_PUMMELING": {
+    "name": "All-Out Pummeling",
+    "ids": [
+      1102,
+      1103
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_AllOutPummeling",
+    "source": "rhh",
+    "source_line": 29561
+  },
+  "SUPERSONIC_SKYSTRIKE": {
+    "name": "Supersonic Skystrike",
+    "ids": [
+      1104,
+      1105
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_SupersonicSkystrike",
+    "source": "rhh",
+    "source_line": 29646
+  },
+  "ACID_DOWNPOUR": {
+    "name": "Acid Downpour",
+    "ids": [
+      1106,
+      1107
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_AcidDownpour",
+    "source": "rhh",
+    "source_line": 29714
+  },
+  "TECTONIC_RAGE": {
+    "name": "Tectonic Rage",
+    "ids": [
+      1108,
+      1109
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_TectonicRage",
+    "source": "rhh",
+    "source_line": 29792
+  },
+  "CONTINENTAL_CRUSH": {
+    "name": "Continental Crush",
+    "ids": [
+      1110,
+      1111
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_ContinentalCrush",
+    "source": "rhh",
+    "source_line": 29901
+  },
+  "SAVAGE_SPIN_OUT": {
+    "name": "Savage Spin-Out",
+    "ids": [
+      1112,
+      1113
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_SavageSpinOut",
+    "source": "rhh",
+    "source_line": 30046
+  },
+  "NEVER_ENDING_NIGHTMARE": {
+    "name": "Never-Ending Nightmare",
+    "ids": [
+      1114,
+      1115
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_NeverEndingNightmare",
+    "source": "rhh",
+    "source_line": 30192
+  },
+  "CORKSCREW_CRASH": {
+    "name": "Corkscrew Crash",
+    "ids": [
+      1116,
+      1117
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_CorkscrewCrash",
+    "source": "rhh",
+    "source_line": 30370
+  },
+  "INFERNO_OVERDRIVE": {
+    "name": "Inferno Overdrive",
+    "ids": [
+      1118,
+      1119
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_InfernoOverdrive",
+    "source": "rhh",
+    "source_line": 30491
+  },
+  "HYDRO_VORTEX": {
+    "name": "Hydro Vortex",
+    "ids": [
+      1120,
+      1121
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_HydroVortex",
+    "source": "rhh",
+    "source_line": 30596
+  },
+  "BLOOM_DOOM": {
+    "name": "Bloom Doom",
+    "ids": [
+      1122,
+      1123
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_BloomDoom",
+    "source": "rhh",
+    "source_line": 30702
+  },
+  "GIGAVOLT_HAVOC": {
+    "name": "Gigavolt Havoc",
+    "ids": [
+      1124,
+      1125
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_GigavoltHavoc",
+    "source": "rhh",
+    "source_line": 30890
+  },
+  "SHATTERED_PSYCHE": {
+    "name": "Shattered Psyche",
+    "ids": [
+      1126,
+      1127
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_ShatteredPsyche",
+    "source": "rhh",
+    "source_line": 31054
+  },
+  "SUBZERO_SLAMMER": {
+    "name": "Subzero Slammer",
+    "ids": [
+      1128,
+      1129
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_SubzeroSlammer",
+    "source": "rhh",
+    "source_line": 31209
+  },
+  "DEVASTATING_DRAKE": {
+    "name": "Devastating Drake",
+    "ids": [
+      1130,
+      1131
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_DevastatingDrake",
+    "source": "rhh",
+    "source_line": 31356
+  },
+  "BLACK_HOLE_ECLIPSE": {
+    "name": "Black Hole Eclipse",
+    "ids": [
+      1132,
+      1133
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_BlackHoleEclipse",
+    "source": "rhh",
+    "source_line": 31571
+  },
+  "TWINKLE_TACKLE": {
+    "name": "Twinkle Tackle",
+    "ids": [
+      1134,
+      1135
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_TwinkleTackle",
+    "source": "rhh",
+    "source_line": 31711
+  },
+  "MAX_STRIKE": {
+    "name": "Max Strike",
+    "ids": [
+      1136,
+      1137
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "CFRU_ANIM_MAX_STRIKE",
+    "source": "cfru",
+    "source_line": 26522,
+    "credit": "Skeli"
+  },
+  "MAX_KNUCKLE": {
+    "name": "Max Knuckle",
+    "ids": [
+      1138,
+      1139
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "CFRU_ANIM_MAX_KNUCKLE",
+    "source": "cfru",
+    "source_line": 26553,
+    "credit": "Skeli"
+  },
+  "MAX_AIRSTREAM": {
+    "name": "Max Airstream",
+    "ids": [
+      1140,
+      1141
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "CFRU_ANIM_MAX_AIRSTREAM",
+    "source": "cfru",
+    "source_line": 27008,
+    "credit": "Skeli"
+  },
+  "MAX_OOZE": {
+    "name": "Max Ooze",
+    "ids": [
+      1142,
+      1143
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "CFRU_ANIM_MAX_OOZE",
+    "source": "cfru",
+    "source_line": 26808,
+    "credit": "Skeli"
+  },
+  "MAX_QUAKE": {
+    "name": "Max Quake",
+    "ids": [
+      1144,
+      1145
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "CFRU_ANIM_MAX_QUAKE",
+    "source": "cfru",
+    "source_line": 27385,
+    "credit": "Skeli"
+  },
+  "MAX_ROCKFALL": {
+    "name": "Max Rockfall",
+    "ids": [
+      1146,
+      1147
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "CFRU_ANIM_MAX_ROCKFALL",
+    "source": "cfru",
+    "source_line": 27313,
+    "credit": "Skeli"
+  },
+  "MAX_FLUTTERBY": {
+    "name": "Max Flutterby",
+    "ids": [
+      1148,
+      1149
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "CFRU_ANIM_MAX_FLUTTERBY",
+    "source": "cfru",
+    "source_line": 26354,
+    "credit": "Skeli"
+  },
+  "MAX_PHANTASM": {
+    "name": "Max Phantasm",
+    "ids": [
+      1150,
+      1151
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "CFRU_ANIM_MAX_PHANTASM",
+    "source": "cfru",
+    "source_line": 26631,
+    "credit": "Skeli"
+  },
+  "MAX_STEELSPIKE": {
+    "name": "Max Steelspike",
+    "ids": [
+      1152,
+      1153
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "CFRU_ANIM_MAX_STEELSPIKE",
+    "source": "cfru",
+    "source_line": 27707,
+    "credit": "Skeli"
+  },
+  "MAX_FLARE": {
+    "name": "Max Flare",
+    "ids": [
+      1154,
+      1155
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "CFRU_ANIM_MAX_FLARE",
+    "source": "cfru",
+    "source_line": 26246,
+    "credit": "Skeli"
+  },
+  "MAX_GEYSER": {
+    "name": "Max Geyser",
+    "ids": [
+      1156,
+      1157
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "CFRU_ANIM_MAX_GEYSER",
+    "source": "cfru",
+    "source_line": 26872,
+    "credit": "Skeli"
+  },
+  "MAX_OVERGROWTH": {
+    "name": "Max Overgrowth",
+    "ids": [
+      1158,
+      1159
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "CFRU_ANIM_MAX_OVERGROWTH",
+    "source": "cfru",
+    "source_line": 27572,
+    "credit": "Skeli"
+  },
+  "MAX_LIGHTNING": {
+    "name": "Max Lightning",
+    "ids": [
+      1160,
+      1161
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "CFRU_ANIM_MAX_LIGHTNING",
+    "source": "cfru",
+    "source_line": 26442,
+    "credit": "Skeli"
+  },
+  "MAX_MINDSTORM": {
+    "name": "Max Mindstorm",
+    "ids": [
+      1162,
+      1163
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "CFRU_ANIM_MAX_MINDSTORM",
+    "source": "cfru",
+    "source_line": 27201,
+    "credit": "Skeli"
+  },
+  "MAX_HAILSTORM": {
+    "name": "Max Hailstorm",
+    "ids": [
+      1164,
+      1165
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "CFRU_ANIM_MAX_HAILSTORM",
+    "source": "cfru",
+    "source_line": 26682,
+    "credit": "Skeli"
+  },
+  "MAX_WYRMWIND": {
+    "name": "Max Wyrmwind",
+    "ids": [
+      1166,
+      1167
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "CFRU_ANIM_MAX_WYRMWIND",
+    "source": "cfru",
+    "source_line": 27163,
+    "credit": "Skeli"
+  },
+  "MAX_DARKNESS": {
+    "name": "Max Darkness",
+    "ids": [
+      1168,
+      1169
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "CFRU_ANIM_MAX_DARKNESS",
+    "source": "cfru",
+    "source_line": 27491,
+    "credit": "Skeli"
+  },
+  "MAX_STARFALL": {
+    "name": "Max Starfall",
+    "ids": [
+      1170,
+      1171
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "CFRU_ANIM_MAX_STARFALL",
+    "source": "cfru",
+    "source_line": 27069,
+    "credit": "Skeli"
+  },
+  "MAX_GUARD": {
+    "name": "Max Guard",
+    "ids": [
+      1172
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "CFRU_ANIM_MAX_GUARD",
+    "source": "cfru",
+    "source_line": 26237,
+    "credit": "Skeli"
+  },
+  "G_MAX_VINE_LASH": {
+    "name": "G-Max Vine Lash",
+    "ids": [
+      1173,
+      1174
+    ],
+    "baseline": "diamond_plus_type_flash",
+    "entry": "CFRU_ANIM_G_MAX_VINE_LASH_MOVE",
+    "source": "cfru",
+    "source_line": 28599,
+    "credit": "Skeli"
+  },
+  "G_MAX_WILDFIRE": {
+    "name": "G-Max Wildfire",
+    "ids": [
+      1175,
+      1176
+    ],
+    "baseline": "diamond_plus_type_flash",
+    "entry": "CFRU_ANIM_G_MAX_WILDFIRE_MOVE",
+    "source": "cfru",
+    "source_line": 27731,
+    "credit": "Skeli"
+  },
+  "G_MAX_CANNONADE": {
+    "name": "G-Max Cannonade",
+    "ids": [
+      1177,
+      1178
+    ],
+    "baseline": "diamond_plus_type_flash",
+    "entry": "CFRU_ANIM_G_MAX_CANNONADE_MOVE",
+    "source": "cfru",
+    "source_line": 28643,
+    "credit": "Skeli"
+  },
+  "G_MAX_BEFUDDLE": {
+    "name": "G-Max Befuddle",
+    "ids": [
+      1179,
+      1180
+    ],
+    "baseline": "diamond_plus_type_flash",
+    "entry": "CFRU_ANIM_G_MAX_BEFUDDLE",
+    "source": "cfru",
+    "source_line": 27784,
+    "credit": "Skeli"
+  },
+  "G_MAX_VOLT_CRASH": {
+    "name": "G-Max Volt Crash",
+    "ids": [
+      1181,
+      1182
+    ],
+    "baseline": "diamond_plus_type_flash",
+    "entry": "CFRU_ANIM_G_MAX_VOLTCRASH",
+    "source": "cfru",
+    "source_line": 27790,
+    "credit": "Skeli"
+  },
+  "G_MAX_GOLD_RUSH": {
+    "name": "G-Max Gold Rush",
+    "ids": [
+      1183,
+      1184
+    ],
+    "baseline": "diamond_plus_type_flash",
+    "entry": "CFRU_ANIM_G_MAX_GOLDRUSH",
+    "source": "cfru",
+    "source_line": 27796,
+    "credit": "Skeli"
+  },
+  "G_MAX_CHI_STRIKE": {
+    "name": "G-Max Chi Strike",
+    "ids": [
+      1185,
+      1186
+    ],
+    "baseline": "diamond_plus_type_flash",
+    "entry": "CFRU_ANIM_G_MAX_CHISTRIKE",
+    "source": "cfru",
+    "source_line": 27873,
+    "credit": "Skeli"
+  },
+  "G_MAX_TERROR": {
+    "name": "G-Max Terror",
+    "ids": [
+      1187,
+      1188
+    ],
+    "baseline": "diamond_plus_type_flash",
+    "entry": "CFRU_ANIM_G_MAX_TERROR",
+    "source": "cfru",
+    "source_line": 27879,
+    "credit": "Skeli"
+  },
+  "G_MAX_FOAM_BURST": {
+    "name": "G-Max Foam Burst",
+    "ids": [
+      1189,
+      1190
+    ],
+    "baseline": "diamond_plus_type_flash",
+    "entry": "CFRU_ANIM_G_MAX_FOAMBURST",
+    "source": "cfru",
+    "source_line": 28582,
+    "credit": "Skeli"
+  },
+  "G_MAX_RESONANCE": {
+    "name": "G-Max Resonance",
+    "ids": [
+      1191,
+      1192
+    ],
+    "baseline": "diamond_plus_type_flash",
+    "entry": "CFRU_ANIM_G_MAX_RESONANCE",
+    "source": "cfru",
+    "source_line": 27929,
+    "credit": "Skeli"
+  },
+  "G_MAX_CUDDLE": {
+    "name": "G-Max Cuddle",
+    "ids": [
+      1193,
+      1194
+    ],
+    "baseline": "diamond_plus_type_flash",
+    "entry": "CFRU_ANIM_G_MAX_CUDDLE",
+    "source": "cfru",
+    "source_line": 27990,
+    "credit": "Skeli"
+  },
+  "G_MAX_REPLENISH": {
+    "name": "G-Max Replenish",
+    "ids": [
+      1195,
+      1196
+    ],
+    "baseline": "diamond_plus_type_flash",
+    "entry": "CFRU_ANIM_G_MAX_REPLENISH",
+    "source": "cfru",
+    "source_line": 28067,
+    "credit": "Skeli"
+  },
+  "G_MAX_MALODOR": {
+    "name": "G-Max Malodor",
+    "ids": [
+      1197,
+      1198
+    ],
+    "baseline": "diamond_plus_type_flash",
+    "entry": "CFRU_ANIM_G_MAX_MALODOR",
+    "source": "cfru",
+    "source_line": 28144,
+    "credit": "Skeli"
+  },
+  "G_MAX_MELTDOWN": {
+    "name": "G-Max Meltdown",
+    "ids": [
+      1199,
+      1200
+    ],
+    "baseline": "diamond_plus_type_flash",
+    "entry": "CFRU_ANIM_G_MAX_MELTDOWN",
+    "source": "cfru",
+    "source_line": 28574,
+    "credit": "Skeli"
+  },
+  "G_MAX_DRUM_SOLO": {
+    "name": "G-Max Drum Solo",
+    "ids": [
+      1201,
+      1202
+    ],
+    "baseline": "diamond_plus_type_flash",
+    "entry": "CFRU_ANIM_G_MAX_DRUM_SOLO",
+    "source": "cfru",
+    "source_line": 28741,
+    "credit": "Skeli"
+  },
+  "G_MAX_FIREBALL": {
+    "name": "G-Max Fireball",
+    "ids": [
+      1203,
+      1204
+    ],
+    "baseline": "diamond_plus_type_flash",
+    "entry": "CFRU_ANIM_G_MAX_FIREBALL",
+    "source": "cfru",
+    "source_line": 28747,
+    "credit": "Skeli"
+  },
+  "G_MAX_HYDROSNIPE": {
+    "name": "G-Max Hydrosnipe",
+    "ids": [
+      1205,
+      1206
+    ],
+    "baseline": "diamond_plus_type_flash",
+    "entry": "CFRU_ANIM_G_MAX_HYDROSNIPE",
+    "source": "cfru",
+    "source_line": 28753,
+    "credit": "Skeli"
+  },
+  "G_MAX_WIND_RAGE": {
+    "name": "G-Max Wind Rage",
+    "ids": [
+      1207,
+      1208
+    ],
+    "baseline": "diamond_plus_type_flash",
+    "entry": "CFRU_ANIM_G_MAX_WINDRAGE",
+    "source": "cfru",
+    "source_line": 28214,
+    "credit": "Skeli"
+  },
+  "G_MAX_GRAVITAS": {
+    "name": "G-Max Gravitas",
+    "ids": [
+      1209,
+      1210
+    ],
+    "baseline": "diamond_plus_type_flash",
+    "entry": "CFRU_ANIM_G_MAX_GRAVITAS",
+    "source": "cfru",
+    "source_line": 28273,
+    "credit": "Skeli"
+  },
+  "G_MAX_STONESURGE": {
+    "name": "G-Max Stonesurge",
+    "ids": [
+      1211,
+      1212
+    ],
+    "baseline": "diamond_plus_type_flash",
+    "entry": "CFRU_ANIM_G_MAX_STONESURGE",
+    "source": "cfru",
+    "source_line": 28208,
+    "credit": "Skeli"
+  },
+  "G_MAX_VOLCALITH": {
+    "name": "G-Max Volcalith",
+    "ids": [
+      1213,
+      1214
+    ],
+    "baseline": "diamond_plus_type_flash",
+    "entry": "CFRU_ANIM_G_MAX_VOLCALITH_MOVE",
+    "source": "cfru",
+    "source_line": 28287,
+    "credit": "Skeli"
+  },
+  "G_MAX_TARTNESS": {
+    "name": "G-Max Tartness",
+    "ids": [
+      1215,
+      1216
+    ],
+    "baseline": "diamond_plus_type_flash",
+    "entry": "CFRU_ANIM_G_MAX_TARTNESS",
+    "source": "cfru",
+    "source_line": 28394,
+    "credit": "Skeli"
+  },
+  "G_MAX_SWEETNESS": {
+    "name": "G-Max Sweetness",
+    "ids": [
+      1217,
+      1218
+    ],
+    "baseline": "diamond_plus_type_flash",
+    "entry": "CFRU_ANIM_G_MAX_SWEETNESS",
+    "source": "cfru",
+    "source_line": 28492,
+    "credit": "Skeli"
+  },
+  "G_MAX_SANDBLAST": {
+    "name": "G-Max Sandblast",
+    "ids": [
+      1219,
+      1220
+    ],
+    "baseline": "diamond_plus_type_flash",
+    "entry": "CFRU_ANIM_G_MAX_SANDBLAST",
+    "source": "cfru",
+    "source_line": 28293,
+    "credit": "Skeli"
+  },
+  "G_MAX_STUN_SHOCK": {
+    "name": "G-Max Stun Shock",
+    "ids": [
+      1221,
+      1222
+    ],
+    "baseline": "diamond_plus_type_flash",
+    "entry": "CFRU_ANIM_G_MAX_STUNSHOCK",
+    "source": "cfru",
+    "source_line": 28220,
+    "credit": "Skeli"
+  },
+  "G_MAX_CENTIFERNO": {
+    "name": "G-Max Centiferno",
+    "ids": [
+      1223,
+      1224
+    ],
+    "baseline": "diamond_plus_type_flash",
+    "entry": "CFRU_ANIM_G_MAX_CENTIFERNO",
+    "source": "cfru",
+    "source_line": 28592,
+    "credit": "Skeli"
+  },
+  "G_MAX_SMITE": {
+    "name": "G-Max Smite",
+    "ids": [
+      1225,
+      1226
+    ],
+    "baseline": "diamond_plus_type_flash",
+    "entry": "CFRU_ANIM_G_MAX_SMITE",
+    "source": "cfru",
+    "source_line": 28498,
+    "credit": "Skeli"
+  },
+  "G_MAX_SNOOZE": {
+    "name": "G-Max Snooze",
+    "ids": [
+      1227,
+      1228
+    ],
+    "baseline": "diamond_plus_type_flash",
+    "entry": "CFRU_ANIM_G_MAX_SNOOZE",
+    "source": "cfru",
+    "source_line": 28341,
+    "credit": "Skeli"
+  },
+  "G_MAX_FINALE": {
+    "name": "G-Max Finale",
+    "ids": [
+      1229,
+      1230
+    ],
+    "baseline": "diamond_plus_type_flash",
+    "entry": "CFRU_ANIM_G_MAX_FINALE",
+    "source": "cfru",
+    "source_line": 28232,
+    "credit": "Skeli"
+  },
+  "G_MAX_STEELSURGE": {
+    "name": "G-Max Steelsurge",
+    "ids": [
+      1231,
+      1232
+    ],
+    "baseline": "diamond_plus_type_flash",
+    "entry": "CFRU_ANIM_G_MAX_STEELSURGE",
+    "source": "cfru",
+    "source_line": 28566,
+    "credit": "Skeli"
+  },
+  "G_MAX_DEPLETION": {
+    "name": "G-Max Depletion",
+    "ids": [
+      1233,
+      1234
+    ],
+    "baseline": "diamond_plus_type_flash",
+    "entry": "CFRU_ANIM_G_MAX_DEPLETION",
+    "source": "cfru",
+    "source_line": 28238,
+    "credit": "Skeli"
+  },
+  "G_MAX_ONE_BLOW": {
+    "name": "G-Max One Blow",
+    "ids": [
+      1235,
+      1236
+    ],
+    "baseline": "diamond_plus_type_flash",
+    "entry": "CFRU_ANIM_G_MAX_ONE_BLOW",
+    "source": "cfru",
+    "source_line": 28759,
+    "credit": "Skeli"
+  },
+  "G_MAX_RAPID_FLOW": {
+    "name": "G-Max Rapid Flow",
+    "ids": [
+      1237,
+      1238
+    ],
+    "baseline": "diamond_plus_type_flash",
+    "entry": "CFRU_ANIM_G_MAX_RAPID_FLOW",
+    "source": "cfru",
+    "source_line": 28765,
+    "credit": "Skeli"
+  },
+  "CATASTROPIKA": {
+    "name": "Catastropika",
+    "ids": [
+      1239
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_Catastropika",
+    "source": "rhh",
+    "source_line": 31862
+  },
+  "10_000_000_VOLT_THUNDERBOLT": {
+    "name": "10,000,000 Volt Thunderbolt",
+    "ids": [
+      1240
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_10000000VoltThunderbolt",
+    "source": "rhh",
+    "source_line": 32031
+  },
+  "STOKED_SPARKSURFER": {
+    "name": "Stoked Sparksurfer",
+    "ids": [
+      1241
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_StokedSparksurfer",
+    "source": "rhh",
+    "source_line": 32291
+  },
+  "EXTREME_EVOBOOST": {
+    "name": "Extreme Evoboost",
+    "ids": [
+      1242
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_ExtremeEvoboost",
+    "source": "rhh",
+    "source_line": 32412
+  },
+  "PULVERIZING_PANCAKE": {
+    "name": "Pulverizing Pancake",
+    "ids": [
+      1243
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_PulverizingPancake",
+    "source": "rhh",
+    "source_line": 32543
+  },
+  "GENESIS_SUPERNOVA": {
+    "name": "Genesis Supernova",
+    "ids": [
+      1244
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_GenesisSupernova",
+    "source": "rhh",
+    "source_line": 32650
+  },
+  "SINISTER_ARROW_RAID": {
+    "name": "Sinister Arrow Raid",
+    "ids": [
+      1245
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_SinisterArrowRaid",
+    "source": "rhh",
+    "source_line": 32831
+  },
+  "MALICIOUS_MOONSAULT": {
+    "name": "Malicious Moonsault",
+    "ids": [
+      1246
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_MaliciousMoonsault",
+    "source": "rhh",
+    "source_line": 33134
+  },
+  "OCEANIC_OPERETTA": {
+    "name": "Oceanic Operetta",
+    "ids": [
+      1247
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_OceanicOperetta",
+    "source": "rhh",
+    "source_line": 33248
+  },
+  "GUARDIAN_OF_ALOLA": {
+    "name": "Guardian of Alola",
+    "ids": [
+      1248
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_GuardianOfAlola",
+    "source": "rhh",
+    "source_line": 34067
+  },
+  "SOUL_STEALING_7_STAR_STRIKE": {
+    "name": "Soul-Stealing 7-Star Strike",
+    "ids": [
+      1249
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_SoulStealing7StarStrike",
+    "source": "rhh",
+    "source_line": 34708
+  },
+  "CLANGOROUS_SOULBLAZE": {
+    "name": "Clangorous Soulblaze",
+    "ids": [
+      1250
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_ClangorousSoulblaze",
+    "source": "rhh",
+    "source_line": 33787
+  },
+  "SPLINTERED_STORMSHARDS": {
+    "name": "Splintered Stormshards",
+    "ids": [
+      1251
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_SplinteredStormshards",
+    "source": "rhh",
+    "source_line": 33428
+  },
+  "LET_S_SNUGGLE_FOREVER": {
+    "name": "Let’s Snuggle Forever",
+    "ids": [
+      1252
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_LetsSnuggleForever",
+    "source": "rhh",
+    "source_line": 33667
+  },
+  "SEARING_SUNRAZE_SMASH": {
+    "name": "Searing Sunraze Smash",
+    "ids": [
+      1253
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_SearingSunrazeSmash",
+    "source": "rhh",
+    "source_line": 34162
+  },
+  "MENACING_MOONRAZE_MAELSTROM": {
+    "name": "Menacing Moonraze Maelstrom",
+    "ids": [
+      1254
+    ],
+    "baseline": "shared_hg_default",
+    "entry": "gBattleAnimMove_MenacingMoonrazeMaelstrom",
+    "source": "rhh",
+    "source_line": 34369
+  },
+  "LIGHT_THAT_BURNS_THE_SKY": {
+    "name": "Light That Burns the Sky",
+    "ids": [
+      1255
+    ],
+    "baseline": "hg_adaptation",
+    "entry": "gBattleAnimMove_LightThatBurnsTheSky",
+    "source": "rhh",
+    "source_line": 34555
+  }
+}

@@ -8,6 +8,23 @@ cfru_resource_sources = []
 if get_option('cfru')
     cfru_resource_driver = [find_program('python3'), files('cfru_data/resources.py')]
     cfru_resource_sources = files('cfru_data/archive.py', 'cfru_data/catalog.zip', 'cfru_data/regional.inc')
+    cfru_move_animations = custom_target('expanded battle animations',
+        output: 'battle_animations.zip',
+        input: files(
+            'cfru_data/animation_sources/catalog.json',
+            'cfru_data/animation_sources/programs.json',
+            'cfru_data/animation_assets/task_sprites.json',
+            'cfru_data/animation_assets/palette_tags.json',
+            'cfru_data/animation_sources/sounds.json',
+            'cfru_data/animation_sources/retail_equivalents.json',
+            'cfru_data/animation_backgrounds.zip',
+            'cfru_data/animation_textures.zip',
+            'cfru_data/animation_motion.zip',
+            'cfru_data/catalog.zip',
+        ),
+        depend_files: files('../tools/cfru/animation_archive.py', '../tools/cfru/animation_render.py', '../tools/cfru/animation_textures.py', '../tools/cfru/animation_import.py', '../tools/cfru/animation_motion.py', '../tools/cfru/animation_tasks.py', 'cfru_data/archive.py'),
+        command: [find_program('python3'), files('../tools/cfru/compile_animations.py'), '@OUTPUT@'],
+    )
 endif
 
 ### PREBUILT FILES ###

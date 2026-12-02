@@ -391,7 +391,8 @@ def render_task(name, args, emit, callfunc, palette, audit=None):
         if a[0]:
             visible(emit, 0, False)
         else:
-            callfunc(67, 2, 2, 1)
+            # Func_BattlerPartialDraw takes two reserved words before its step and interval.
+            callfunc(67, 2, 0, 0, 2, 1)
         approximated(audit, name)
     elif name == 'AnimTask_SnatchOpposingMonMove':
         callfunc(71, 8)

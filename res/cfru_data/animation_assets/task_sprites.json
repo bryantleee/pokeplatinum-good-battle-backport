@@ -1,0 +1,89 @@
+{
+  "AnimTask_CentredFrozenIceCube": [
+    "sFrozenIceCubeSpriteTemplate"
+  ],
+  "AnimTask_CreateIons": [
+    "gIonSpriteTemplate"
+  ],
+  "AnimTask_CreateRaindrops": [
+    "gRainDropSpriteTemplate"
+  ],
+  "AnimTask_CreateSmallSolarBeamOrbs": [
+    "gSolarBeamSmallOrbSpriteTemplate"
+  ],
+  "AnimTask_CreateSmallSteelBeamOrbs": [
+    "gSteelBeamSmallOrbSpriteTemplate"
+  ],
+  "AnimTask_DestinyBondWhiteShadow": [
+    "gDarkVoidBlackHoleTemplate",
+    "gDestinyBondWhiteShadowSpriteTemplate"
+  ],
+  "AnimTask_DrillPeckHitSplats": [
+    "gFlashingHitSplatSpriteTemplate"
+  ],
+  "AnimTask_ElectricBolt": [
+    "gElectricBoltSegmentSpriteTemplate"
+  ],
+  "AnimTask_ElectricChargingParticles": [
+    "gLightOfRuinGrayChargeTemplate",
+    "gElectricChargingParticlesSpriteTemplate"
+  ],
+  "AnimTask_FrozenIceCube": [
+    "sFrozenIceCubeSpriteTemplate"
+  ],
+  "AnimTask_FrozenIceCubeAttacker": [
+    "sFrozenIceCubeSpriteTemplate"
+  ],
+  "AnimTask_GlareEyeDots": [
+    "gGlareEyeDotSpriteTemplate"
+  ],
+  "AnimTask_GrudgeFlames": [
+    "gGrudgeFlameSpriteTemplate"
+  ],
+  "AnimTask_Hail": [
+    "gHailParticleSpriteTemplate"
+  ],
+  "AnimTask_MaxSteelspike": [
+    "gMaxSteelspikeCurvedSpriteTemplate",
+    "gMaxSteelspikeSpriteTemplate"
+  ],
+  "AnimTask_PoltergeistItem": [
+    "gPoltergeistEffectTemplate"
+  ],
+  "AnimTask_PulverizingPancakeWhiteShadow": [
+    "gDestinyBondWhiteShadowSpriteTemplate"
+  ],
+  "AnimTask_PurpleFlamesOnTarget": [
+    "gGrudgeFlameSpriteTemplate"
+  ],
+  "AnimTask_Rollout": [
+    "gRolloutMudSpriteTemplate",
+    "gRolloutRockSpriteTemplate"
+  ],
+  "AnimTask_RolloutPathExplosions": [
+    "gRolloutExplosionSpriteTemplate"
+  ],
+  "AnimTask_ShockWaveLightning": [
+    "gLightningSpriteTemplate"
+  ],
+  "AnimTask_ShockWaveProgressingBolt": [
+    "gVoltTackleBoltSpriteTemplate",
+    "gShockWaveProgressingBoltSpriteTemplate"
+  ],
+  "AnimTask_SnatchOpposingMonMove": [
+    "sSpriteTemplates_MoveEffectMons"
+  ],
+  "AnimTask_TectonicRageRollout": [
+    "gRolloutMudSpriteTemplate",
+    "gRolloutRockSpriteTemplate"
+  ],
+  "AnimTask_VoltTackleBolt": [
+    "gFairyLockChainsSpriteTemplate",
+    "gCollisionCourseSpriteTemplate",
+    "gVoltTackleBoltSpriteTemplate"
+  ],
+  "Cmd_createdragondartsprite": [
+    "ANIM_TAG_DREEPY",
+    "ANIM_TAG_AIR_WAVE"
+  ]
+}

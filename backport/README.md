@@ -41,6 +41,10 @@ The optional Unbound profile enables Evaporate, Drill Beak, Grass Dash, Slippery
 
 For map authors, land cell 306 includes an editable three-layer prop placement matching the original Platinum geometry. The layout uses native 20.12 fixed-point coordinates. [Map layout](field/0306_layers.json) Platinum field scripts can configure trainer portraits, battle music, wild opponents and both Great Marsh counters. [Encounter script commands](field/encounter_scripts.md)
 
+## Move animations
+
+All three enhanced builds play expanded move animations during ordinary battles. The animation importer compiles 386 named moves. It installs 201 programs across 270 move IDs and keeps 185 distinct DS programs. The imports replace shared, recolored or stock effects, plus a Max Mindstorm script that stalled the battle. Z-Move variants can share one animation. Turn on **Battle Scene** in Options to see them. [Animation sources, rendering and regeneration](../res/cfru_data/animation_sources/README.md)
+
 ## Verification
 
 The tests run the compiled Platinum ARM9 and battle overlay in Unicorn and inspect archives from the built ROM. They require Python with ndspy and Unicorn, plus `arm-none-eabi-nm` on PATH.
